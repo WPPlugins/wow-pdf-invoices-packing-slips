@@ -1,0 +1,179 @@
+<?php // phpcs:ignore
+
+namespace WINV\Includes;
+
+use WINV\Includes\Documents\DocumentRegistry;
+use WINV\Includes\Documents\SequentialIdGenerator;
+use WINV\Traits\Singleton;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Database Class
+ */
+class DB {
+
+	use Singleton;
+
+	/**
+	 * WordPress option key for storing shipping rules.
+	 */
+	private const OPTION_KEY = 'winv-data';
+
+	/**
+	 * WordPress option key for storing plugin settings.
+	 */
+	private const SETTINGS_KEY = 'winv-settings';
+
+	/**
+	 * WordPress option key for storing plugin installation timestamp.
+	 */
+	private const INSTALL_TIMESTAMP_KEY = 'winv-install-timestamp';
+
+	/**
+	 * Update install timestamp.
+	 *
+	 * @return int
+	 */
+	public function update_install_timestamp() {
+		$curr_install_timestamp = get_option( self::INSTALL_TIMESTAMP_KEY, false );
+		if ( ! empty( $curr_install_timestamp ) || is_numeric( $curr_install_timestamp ) ) {
+			return $curr_install_timestamp;
+		}
+		$time = time();
+		update_option( self::INSTALL_TIMESTAMP_KEY, $time, true );
+		return $time;
+	}
+
+	/**
+	 * Get plugin installation timestamp.
+	 *
+	 * @return int
+	 */
+	public function get_install_timestamp() {
+		$timestamp = get_option( self::INSTALL_TIMESTAMP_KEY, null );
+
+		if ( empty( $timestamp ) || ! is_numeric( $timestamp ) ) {
+			$timestamp = $this->update_install_timestamp();
+		}
+
+		return $timestamp;
+	}
+
+	/**
+	 * Reset install timestamp
+	 *
+	 * @return void
+	 */
+	public function reset_install_timestamp() {
+		delete_option( self::INSTALL_TIMESTAMP_KEY );
+	}
+
+	/**
+	 * Get plugin settings
+	 *
+	 * @param string|null $type Document Type.
+	 * @return array
+	 */
+	public function get_data( $type = null ) {
+		$data = get_option( self::OPTION_KEY, array() );
+		$data = wp_parse_args( $data, DocumentRegistry::get_data_defaults() );
+
+		if ( $type ) {
+			return $data[ $type ] ?? null;
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Get plugin settings
+	 *
+	 * @param array $_data data.
+	 * @return bool
+	 */
+	public function update_data( $_data ) {
+		$existing_data = $this->get_data();
+
+		$doc_data   = $_data['data'] ?? array();
+		$store_data = $_data['store'] ?? array();
+
+		if ( ! empty( $doc_data ) ) {
+			$type = $doc_data['type'] ?? '';
+
+			if ( ! in_array( $type, DocumentRegistry::get_types(), true ) ) {
+				return false;
+			}
+
+			$previous_settings = $existing_data[ $type ] ?? array();
+
+			if ( 'inv' === $type ) {
+				$curr_start = isset( $existing_data['inv']['numberStart'] ) ? absint( $existing_data['inv']['numberStart'] ) : 0;
+
+				if ( ( $previous_settings['yearlyResetMonth'] ?? 'none' ) !== ( $doc_data['yearlyResetMonth'] ?? 'none' ) ) {
+					SequentialIdGenerator::sync_yearly_reset_marker( 'inv', $doc_data['yearlyResetMonth'] ?? 'none' );
+				}
+
+				if ( SequentialIdGenerator::get_next_sequence( 'inv', true ) !== $curr_start ) {
+					SequentialIdGenerator::set_starting_sequence( 'inv', $curr_start );
+				}
+			}
+
+			$existing_data[ $type ] = $doc_data;
+		}
+
+		if ( ! empty( $store_data ) ) {
+			if ( array_key_exists( 'storeTaxLabel', $store_data ) ) {
+				$store_data['storeTaxLabel'] = trim( wp_strip_all_tags( (string) $store_data['storeTaxLabel'] ) );
+			}
+
+			$existing_data['store'] = $store_data;
+		}
+
+		update_option( self::OPTION_KEY, $existing_data, true );
+
+		return true;
+	}
+
+	/**
+	 * Get store data
+	 *
+	 * @return array
+	 */
+	public function get_store_data() {
+		$data = $this->get_data();
+		return $data['store'] ?? array();
+	}
+
+	/**
+	 * Get plugin settings
+	 *
+	 * @return array
+	 */
+	public function get_settings() {
+		$settings = get_option( self::SETTINGS_KEY, array() );
+		return wp_parse_args(
+			$settings,
+			array(
+				'dateFormatting'              => 'YYYY-MM-DD',
+				'timeFormatting'              => 'HH:mm:ss',
+				'extendCurrencySymbolSupport' => false,
+				'fontSubSettings'             => false,
+				'isRTL'                       => false,
+				'debugMode'                   => false,
+			)
+		);
+	}
+
+	/**
+	 * Update plugin settings
+	 *
+	 * @param array $new_settings new settings.
+	 * @return void
+	 */
+	public function update_settings( $new_settings ) {
+		$args = wp_parse_args( $new_settings, self::get_settings() );
+
+		update_option( self::SETTINGS_KEY, $args, true );
+	}
+}
