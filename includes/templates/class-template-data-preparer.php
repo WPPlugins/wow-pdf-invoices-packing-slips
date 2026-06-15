@@ -8,6 +8,7 @@ use WC_Order_Refund;
 use WINV\Includes\DB;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\OrderMeta;
+use WINV\Includes\Integrations\Vat;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
 
@@ -68,9 +69,6 @@ class TemplateDataPreparer {
 		$doc_id         = $identity['id'];
 		$payment_method = method_exists( $order, 'get_payment_method_title' ) ? (string) $order->get_payment_method_title() : '';
 		$customer_note  = method_exists( $order, 'get_customer_note' ) ? (string) $order->get_customer_note() : '';
-
-		$billing_tax_id  = wp_strip_all_tags( (string) OrderHelper::get_meta_any( $order, array( '_billing_tax_id', 'billing_tax_id', '_vat_number', 'vat_number' ) ) );
-		$shipping_tax_id = wp_strip_all_tags( (string) OrderHelper::get_meta_any( $order, array( '_shipping_tax_id', 'shipping_tax_id', '_shipping_vat_number', 'shipping_vat_number' ) ) );
 
 		$flags = self::build_flags( $data, $settings );
 
@@ -145,13 +143,15 @@ class TemplateDataPreparer {
 				$order,
 				$flags,
 				$labels,
-				$billing_tax_id,
-				$shipping_tax_id
+				self::build_vat_config( $data, $type ),
+				self::normalize_meta_config( $data['billingAddressMeta'] ?? array() ),
+				self::normalize_meta_config( $data['shippingAddressMeta'] ?? array() )
 			),
 			'customer_info'   => self::build_customer_info_card(
 				$order,
 				$flags,
 				$labels,
+				self::build_vat_config( $data, $type ),
 				self::normalize_meta_config( $data['customerMeta'] ?? array() )
 			),
 			'terms_html'      => $terms_html,
@@ -223,6 +223,8 @@ class TemplateDataPreparer {
 			'addressLabel'             => self::get_label( $data, 'addressLabel' ),
 			'emailLabel'               => self::get_label( $data, 'emailLabel' ),
 			'phoneLabel'               => self::get_label( $data, 'phoneLabel' ),
+			'taxLabel'                 => self::get_label( $data, 'taxLabel', __( 'VAT / Tax ID', 'wow-pdf-invoices-packing-slips' ) ),
+			'vatLabel'                 => self::get_label( $data, 'vatLabel', __( 'VAT Number', 'wow-pdf-invoices-packing-slips' ) ),
 			'signatureLabel'           => self::get_label( $data, 'signatureLabel' ),
 			'fromLabel'                => self::get_label( $data, 'fromLabel' ),
 		);
@@ -244,6 +246,74 @@ class TemplateDataPreparer {
 		$label = trim( wp_strip_all_tags( (string) $data[ $key ] ) );
 
 		return '' !== $label ? $label : $fallback;
+	}
+
+	/**
+	 * Build normalized VAT settings.
+	 *
+	 * @param array $data Template settings.
+	 * @param string $type Document type.
+	 * @return array
+	 */
+	private static function build_vat_config( array $data, $type ) {
+		$placement = isset( $data['vatPlacement'] ) ? sanitize_key( (string) $data['vatPlacement'] ) : 'billing';
+
+		if ( ! in_array( $placement, array( 'billing', 'shipping', 'both' ), true ) ) {
+			$placement = 'billing';
+		}
+
+		$source_data = $data;
+
+		if ( 'cn' === $type ) {
+			$invoice_data = DB::get_instance()->get_data( 'inv' );
+
+			if ( is_array( $invoice_data ) ) {
+				$source_data = $invoice_data;
+			}
+		}
+
+		return array(
+			'enabled'   => ! empty( $data['enableVat'] ) && Flags::is_pro_or_previewing(),
+			'placement' => $placement,
+			'source'    => isset( $source_data['vatSource'] ) ? sanitize_key( (string) $source_data['vatSource'] ) : 'wow-pdf-invoices-packing-slips',
+			'key'       => isset( $source_data['vatSourceKey'] ) ? trim( wp_strip_all_tags( (string) $source_data['vatSourceKey'] ) ) : '',
+		);
+	}
+
+	/**
+	 * Whether VAT should be rendered in an address card.
+	 *
+	 * @param array  $vat_config VAT settings.
+	 * @param string $type Address type.
+	 * @return bool
+	 */
+	private static function should_render_vat_for_address( array $vat_config, $type ) {
+		if ( empty( $vat_config['enabled'] ) || ! Flags::is_pro_or_previewing() ) {
+			return false;
+		}
+
+		$placement = isset( $vat_config['placement'] ) ? (string) $vat_config['placement'] : 'billing';
+
+		return 'both' === $placement || $type === $placement;
+	}
+
+	/**
+	 * Read VAT from the configured source.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Order instance.
+	 * @param array                    $vat_config VAT settings.
+	 * @return string
+	 */
+	private static function get_configured_vat_id( $order, array $vat_config ) {
+		if ( empty( $vat_config['enabled'] ) ) {
+			return '';
+		}
+
+		return Vat::get_vat_id(
+			$order,
+			isset( $vat_config['source'] ) ? (string) $vat_config['source'] : '',
+			isset( $vat_config['key'] ) ? (string) $vat_config['key'] : ''
+		);
 	}
 
 	/**
@@ -360,11 +430,12 @@ class TemplateDataPreparer {
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
 	 * @param array                    $flags Prepared flags.
 	 * @param array                    $labels Configured labels.
-	 * @param string                   $billing_tax_id Billing tax id.
-	 * @param string                   $shipping_tax_id Shipping tax id.
+	 * @param array                    $vat_config VAT settings.
+	 * @param array                    $billing_meta_config Billing address meta config.
+	 * @param array                    $shipping_meta_config Shipping address meta config.
 	 * @return array
 	 */
-	private static function build_address_columns( $order, array $flags, array $labels, $billing_tax_id, $shipping_tax_id ) {
+	private static function build_address_columns( $order, array $flags, array $labels, array $vat_config, array $billing_meta_config = array(), array $shipping_meta_config = array() ) {
 		$billing_name  = OrderHelper::get_person_name( $order, 'billing' );
 		$shipping_name = OrderHelper::get_person_name( $order, 'shipping' );
 
@@ -404,10 +475,30 @@ class TemplateDataPreparer {
 				}
 			}
 
-			if ( ! empty( $flags['enableBillingTaxNumber'] ) && '' !== $billing_tax_id ) {
-				$billing_card['rows'][] = array(
-					'label' => esc_html__( 'Tax ID', 'wow-pdf-invoices-packing-slips' ),
-					'value' => $billing_tax_id,
+			// if ( Flags::is_pro_or_previewing() && ! empty( $flags['enableBillingTaxId'] ) ) {
+			// $tax_id = self::get_checkout_tax_id( $order );
+			// if ( '' !== $tax_id ) {
+			// $billing_card['rows'][] = array(
+			// 'label' => $labels['taxLabel'],
+			// 'value' => $tax_id,
+			// );
+			// }
+			// }
+
+			if ( self::should_render_vat_for_address( $vat_config, 'billing' ) ) {
+				$vat_id = self::get_configured_vat_id( $order, $vat_config );
+				if ( '' !== $vat_id ) {
+					$billing_card['rows'][] = array(
+						'label' => $labels['vatLabel'],
+						'value' => $vat_id,
+					);
+				}
+			}
+
+			if ( Flags::is_pro_or_previewing() ) {
+				$billing_card['rows'] = array_merge(
+					$billing_card['rows'],
+					self::build_configured_order_meta_rows( $order, $billing_meta_config )
 				);
 			}
 		}
@@ -448,10 +539,30 @@ class TemplateDataPreparer {
 				}
 			}
 
-			if ( ! empty( $flags['enableShippingTaxNumber'] ) && '' !== $shipping_tax_id ) {
-				$shipping_card['rows'][] = array(
-					'label' => esc_html__( 'Tax ID', 'wow-pdf-invoices-packing-slips' ),
-					'value' => $shipping_tax_id,
+			// if ( Flags::is_pro_or_previewing() && ! empty( $flags['enableShippingTaxId'] ) ) {
+			// $tax_id = self::get_checkout_tax_id( $order );
+			// if ( '' !== $tax_id ) {
+			// $shipping_card['rows'][] = array(
+			// 'label' => $labels['taxLabel'],
+			// 'value' => $tax_id,
+			// );
+			// }
+			// }
+
+			if ( self::should_render_vat_for_address( $vat_config, 'shipping' ) ) {
+				$vat_id = self::get_configured_vat_id( $order, $vat_config );
+				if ( '' !== $vat_id ) {
+					$shipping_card['rows'][] = array(
+						'label' => $labels['vatLabel'],
+						'value' => $vat_id,
+					);
+				}
+			}
+
+			if ( Flags::is_pro_or_previewing() ) {
+				$shipping_card['rows'] = array_merge(
+					$shipping_card['rows'],
+					self::build_configured_order_meta_rows( $order, $shipping_meta_config )
 				);
 			}
 		}
@@ -532,31 +643,46 @@ class TemplateDataPreparer {
 		}
 
 		if ( Flags::is_pro_or_previewing() ) {
-			foreach ( $order_meta_config as $config ) {
-				$key   = isset( $config['value'] ) ? trim( (string) $config['value'] ) : '';
-				$label = isset( $config['label'] ) ? trim( (string) $config['label'] ) : '';
-
-				if ( '' === $key ) {
-					continue;
-				}
-
-				$meta_value = OrderHelper::get_meta_any( $order, $key );
-				$meta_value = is_array( $meta_value )
-					? implode( ', ', array_map( 'wp_strip_all_tags', $meta_value ) )
-					: trim( wp_strip_all_tags( (string) $meta_value ) );
-
-				if ( '' === $meta_value ) {
-					continue;
-				}
-
-				$meta_rows[] = array(
-					'label' => '' !== $label ? $label : $key,
-					'value' => $meta_value,
-				);
-			}
+			$meta_rows = array_merge( $meta_rows, self::build_configured_order_meta_rows( $order, $order_meta_config ) );
 		}
 
 		return $meta_rows;
+	}
+
+	/**
+	 * Build configured order meta rows.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Order instance.
+	 * @param array                    $meta_config Selected order meta config.
+	 * @return array
+	 */
+	private static function build_configured_order_meta_rows( $order, array $meta_config = array() ) {
+		$rows = array();
+
+		foreach ( $meta_config as $config ) {
+			$key   = isset( $config['value'] ) ? trim( (string) $config['value'] ) : '';
+			$label = isset( $config['label'] ) ? trim( (string) $config['label'] ) : '';
+
+			if ( '' === $key ) {
+				continue;
+			}
+
+			$meta_value = OrderHelper::get_meta_any( $order, $key );
+			$meta_value = is_array( $meta_value )
+				? implode( ', ', array_map( 'wp_strip_all_tags', $meta_value ) )
+				: trim( wp_strip_all_tags( (string) $meta_value ) );
+
+			if ( '' === $meta_value ) {
+				continue;
+			}
+
+			$rows[] = array(
+				'label' => '' !== $label ? $label : $key,
+				'value' => $meta_value,
+			);
+		}
+
+		return $rows;
 	}
 
 	/**
@@ -695,10 +821,11 @@ class TemplateDataPreparer {
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
 	 * @param array                    $flags Enabled flags.
 	 * @param array                    $labels Configured labels.
+	 * @param array                    $vat_config VAT settings.
 	 * @param array                    $customer_meta_config Selected customer meta rows.
 	 * @return array
 	 */
-	private static function build_customer_info_card( $order, array $flags, array $labels, array $customer_meta_config = array() ) {
+	private static function build_customer_info_card( $order, array $flags, array $labels, array $vat_config, array $customer_meta_config = array() ) {
 		$card = array(
 			'title' => $labels['customerInfoLabel'],
 			'name'  => OrderHelper::get_person_name( $order, 'shipping' ),
@@ -738,6 +865,28 @@ class TemplateDataPreparer {
 			}
 		}
 
+		if ( self::should_render_vat_for_address( $vat_config, 'shipping' ) ) {
+			$vat_id = self::get_configured_vat_id( $order, $vat_config );
+
+			if ( '' !== $vat_id ) {
+				$card['rows'][] = array(
+					'label' => $labels['vatLabel'],
+					'value' => $vat_id,
+				);
+			}
+		}
+
+		if ( Flags::is_pro_or_previewing() && ! empty( $flags['enableCustomerTaxId'] ) ) {
+			$tax_id = self::get_checkout_tax_id( $order );
+
+			if ( '' !== $tax_id ) {
+				$card['rows'][] = array(
+					'label' => $labels['taxLabel'],
+					'value' => $tax_id,
+				);
+			}
+		}
+
 		if ( Flags::is_pro_or_previewing() ) {
 			foreach ( $customer_meta_config as $config ) {
 				$key   = isset( $config['value'] ) ? trim( (string) $config['value'] ) : '';
@@ -771,6 +920,20 @@ class TemplateDataPreparer {
 		}
 
 		return $card;
+	}
+
+	/**
+	 * Read the canonical checkout VAT/tax ID from order meta.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Order instance.
+	 * @return string
+	 */
+	private static function get_checkout_tax_id( $order ) {
+		if ( ! method_exists( $order, 'get_meta' ) ) {
+			return '';
+		}
+
+		return trim( wp_strip_all_tags( (string) $order->get_meta( '_winv_checkout_field', true ) ) );
 	}
 
 	/**
@@ -1024,8 +1187,9 @@ class TemplateDataPreparer {
 		$totals_data = OrderHelper::get_totals_data( $order );
 		$subtotal    = $totals_data['subtotal'];
 		$discount    = $totals_data['discount'];
-		$tax         = $totals_data['tax'];
 		$shipping    = $totals_data['shipping'];
+		$fees        = is_array( $totals_data['fees'] ?? null ) ? $totals_data['fees'] : array();
+		$tax         = $totals_data['tax'];
 		$total       = $totals_data['total'];
 		$refunded    = $totals_data['refunded'];
 		$paid        = $totals_data['paid'];
@@ -1046,17 +1210,27 @@ class TemplateDataPreparer {
 			);
 		}
 
-		if ( ! empty( $flags['enableOrderTaxVat'] ) ) {
-			$totals[] = array(
-				'label' => $labels['taxVatLabel'],
-				'value' => OrderHelper::format_money( $tax, $order ),
-			);
-		}
-
 		if ( ! empty( $flags['enableShipping'] ) ) {
 			$totals[] = array(
 				'label' => $labels['shippingLabel'],
 				'value' => OrderHelper::format_money( $shipping, $order ),
+			);
+		}
+
+		foreach ( $fees as $fee ) {
+			$fee_label  = isset( $fee['label'] ) ? (string) $fee['label'] : '';
+			$fee_amount = isset( $fee['amount'] ) ? (float) $fee['amount'] : 0.0;
+
+			$totals[] = array(
+				'label' => $fee_label,
+				'value' => OrderHelper::format_money( $fee_amount, $order ),
+			);
+		}
+
+		if ( ! empty( $flags['enableOrderTaxVat'] ) ) {
+			$totals[] = array(
+				'label' => $labels['taxVatLabel'],
+				'value' => OrderHelper::format_money( $tax, $order ),
 			);
 		}
 

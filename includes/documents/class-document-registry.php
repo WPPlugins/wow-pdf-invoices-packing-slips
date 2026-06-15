@@ -22,6 +22,11 @@ defined( 'ABSPATH' ) || exit;
 final class DocumentRegistry {
 
 	/**
+	 * Registered document types.
+	 */
+	private const TYPES = array( 'inv', 'cn', 'ps', 'pl', 'dn', 'sl' );
+
+	/**
 	 * Get document definitions keyed by type.
 	 *
 	 * @return array<string, array<string, mixed>>
@@ -99,7 +104,7 @@ final class DocumentRegistry {
 	 * @return array<int, string>
 	 */
 	public static function get_types() {
-		return array_keys( self::get_definitions() );
+		return self::TYPES;
 	}
 
 	/**

@@ -55,6 +55,8 @@ final class Invoice extends BaseNumberedDocument implements HistoricalSettingsDo
 			'enableGenerateForFreeOrder',
 			'enablePrintButtonInOrderEmail',
 			'emailPrintButtonLabel',
+			'checkoutFieldLabel',
+			'checkoutFieldRequired',
 			'yearlyResetMonth',
 			'numberStart',
 			'numberType',

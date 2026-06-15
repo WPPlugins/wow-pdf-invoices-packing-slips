@@ -744,7 +744,7 @@ class Notice {
 	 * @return void
 	 */
 	public function winv_dashboard_durbin_notice_callback() {
-		$durbin_key = 'winv_durbin_dc1';
+		$durbin_key = 'winv_durbin_dc2';
 
 		if (
 			isset( $_GET['winv_durbin_key'] ) || // phpcs:ignore
@@ -791,14 +791,14 @@ class Notice {
  
 				.winv-consent-accept {
 					background-color: #070707;
-					color: #fff;
+					color: #fff !important;
 					border: none;
 					padding: 6px 10px;
 					border-radius: 4px;
 					cursor: pointer;
 					font-size: 12px;
 					font-weight: 600;
-					text-decoration: none;
+					text-decoration: none !important;
 				}
 				.winv-consent-accept:hover {
 					background-color:rgb(38, 38, 38);

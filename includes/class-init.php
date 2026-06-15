@@ -10,6 +10,7 @@ use WINV\Includes\Admin\OrderEditWidget;
 use WINV\Includes\Admin\OrderList;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentVerification;
+use WINV\Includes\Frontend\CheckoutField;
 use WINV\Includes\Frontend\FrontendDownload;
 use WINV\Includes\Integrations\DocumentNotificationManager;
 use WINV\Includes\Utils\Logger;
@@ -22,6 +23,7 @@ use WINV\Includes\Integrations\EmailPlaceholders;
 use WINV\Includes\Rest\Rest;
 use WINV\Includes\Filesystem\CacheCleanup;
 use WINV\Includes\Filesystem\FontDownloader;
+use WINV\Includes\Integrations\Vat;
 use WINV\Includes\Utils\Deactive;
 use WINV\Includes\Utils\OurPlugins;
 use WINV\Includes\Utils\PluginActions;
@@ -40,6 +42,8 @@ class Init {
 	public function __construct() {
 		add_action( 'activated_plugin', array( $this, 'activation_redirect' ) );
 		add_action( 'plugins_loaded', array( $this, 'init' ) );
+
+		new CheckoutField();
 	}
 
 	/**
@@ -82,8 +86,72 @@ class Init {
 			new OrderEditWidget();
 			new OrderList();
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_dashboard_scripts' ) );
+			add_action( 'admin_enqueue_scripts', array( $this, 'load_order_list_bulk_actions_script' ) );
 		} else {
 			new FrontendDownload();
+		}
+	}
+
+	/**
+	 * Script for bulk actions in order list page.
+	 *
+	 * @return void
+	 */
+	public function load_order_list_bulk_actions_script() {
+		$page = sanitize_text_field( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		// Check for HPOS (High-Performance Order Storage) Screen.
+		if ( $page === 'wc-orders' && ! isset( $_GET['action'] ) ) {
+			Utils::enqueue_script(
+				'winv-order-list-bulk-actions',
+				'order-list-bulk-actions',
+				array(
+					'strategy' => 'defer',
+				)
+			);
+
+			wp_localize_script(
+				'winv-order-list-bulk-actions',
+				'winvOrderListBulkActions',
+				array(
+					'bulkPrintEndpoint' => add_query_arg(
+						array(
+							'action'   => 'winv_bulk_print_document',
+							'doc'      => 'inv',
+							'_wpnonce' => wp_create_nonce( 'winv_bulk_print_document:inv' ),
+						),
+						admin_url( 'admin-post.php' )
+					),
+					'strings'           => array(
+						'title'                  => __( 'Bulk Print Invoices', 'wow-pdf-invoices-packing-slips' ),
+						'preparing'              => __( 'Preparing print jobs...', 'wow-pdf-invoices-packing-slips' ),
+						'printing'               => __( 'Printing %1$d of %2$d...', 'wow-pdf-invoices-packing-slips' ),
+						'done'                   => __( 'Print jobs sent. You can close this dialog.', 'wow-pdf-invoices-packing-slips' ),
+						'cancelled'              => __( 'Printing cancelled.', 'wow-pdf-invoices-packing-slips' ),
+						'errorPrefix'            => __( 'Bulk print failed:', 'wow-pdf-invoices-packing-slips' ),
+						'close'                  => __( 'Close', 'wow-pdf-invoices-packing-slips' ),
+						'cancel'                 => __( 'Cancel', 'wow-pdf-invoices-packing-slips' ),
+						'printCurrent'           => __( 'Print Current PDF', 'wow-pdf-invoices-packing-slips' ),
+						'next'                   => __( 'Next PDF', 'wow-pdf-invoices-packing-slips' ),
+						'finish'                 => __( 'Finish', 'wow-pdf-invoices-packing-slips' ),
+						'starting'               => __( 'Starting...', 'wow-pdf-invoices-packing-slips' ),
+						'ready'                  => __( 'PDF %1$d of %2$d is ready. Print it, then continue to the next PDF.', 'wow-pdf-invoices-packing-slips' ),
+						'fetchFailed'            => __( 'Could not prepare print jobs.', 'wow-pdf-invoices-packing-slips' ),
+						'noOrders'               => __( 'Please select at least one order to print.', 'wow-pdf-invoices-packing-slips' ),
+						'noInvoices'             => __( 'No invoices available for selected orders.', 'wow-pdf-invoices-packing-slips' ),
+						'iframeLoadTimeout'      => __( 'Iframe load timeout.', 'wow-pdf-invoices-packing-slips' ),
+						'iframeLoadFailed'       => __( 'Iframe load failed.', 'wow-pdf-invoices-packing-slips' ),
+						'pdfRequestFailed'       => __( 'PDF request failed.', 'wow-pdf-invoices-packing-slips' ),
+						'pdfRequestEmpty'        => __( 'PDF request returned an empty file.', 'wow-pdf-invoices-packing-slips' ),
+						'selectedMeta'           => __( '%1$d selected', 'wow-pdf-invoices-packing-slips' ),
+						'printJobsReadyMeta'     => __( '%1$d print jobs ready', 'wow-pdf-invoices-packing-slips' ),
+						'completedSelectedMeta'  => __( '%1$d/%2$d completed - %3$d selected', 'wow-pdf-invoices-packing-slips' ),
+						'completedMeta'          => __( '%1$d/%2$d completed', 'wow-pdf-invoices-packing-slips' ),
+					),
+				)
+			);
+
+			wp_set_script_translations( 'winv-order-list-bulk-actions', 'wow-pdf-invoices-packing-slips', WINV_PATH . 'languages/' );
 		}
 	}
 
@@ -155,6 +223,7 @@ class Init {
 				'isWooMarketplace'                      => defined( 'WINV_WOO_MARKETPLACE' ) && WINV_WOO_MARKETPLACE === true ? 'true' : 'false',
 				'nextNumbers'                           => DocumentService::get_preview_next_number(),
 				'productPlaceholderImageLink'           => wc_placeholder_img_src(),
+				'vatPlugins'                            => Vat::get_supported_vat_plugins(),
 			)
 		);
 	}

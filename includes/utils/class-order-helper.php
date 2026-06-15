@@ -3,10 +3,12 @@
 namespace WINV\Includes\Utils;
 
 use WC_Order;
+use WC_Order_Item_Fee;
 use WC_Order_Item_Product;
 use WC_Order_Refund;
 use WINV\Includes\DB;
 use WINV\Includes\Documents\OrderMeta;
+use WINV\Includes\Integrations\Vat;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -390,6 +392,7 @@ class OrderHelper {
 		$discount = method_exists( $order, 'get_discount_total' ) ? (float) $order->get_discount_total() : 0;
 		$tax      = method_exists( $order, 'get_total_tax' ) ? (float) $order->get_total_tax() : 0;
 		$shipping = method_exists( $order, 'get_shipping_total' ) ? (float) $order->get_shipping_total() : 0;
+		$fees     = self::get_fee_totals_data( $order );
 		$total    = method_exists( $order, 'get_total' ) ? (float) $order->get_total() : 0;
 		$refunded = method_exists( $order, 'get_total_refunded' ) ? (float) $order->get_total_refunded() : 0;
 		$paid     = 0.0;
@@ -403,10 +406,44 @@ class OrderHelper {
 			'discount' => $discount,
 			'tax'      => $tax,
 			'shipping' => $shipping,
+			'fees'     => $fees,
 			'total'    => $total,
 			'refunded' => $refunded,
 			'paid'     => $paid,
 		);
+	}
+
+	/**
+	 * Get fee totals for an order.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Order instance.
+	 * @return array<int, array<string, float|string>>
+	 */
+	public static function get_fee_totals_data( $order ) {
+		$fee_items = method_exists( $order, 'get_items' ) ? $order->get_items( 'fee' ) : array();
+		$fees      = array();
+
+		foreach ( $fee_items as $fee_item ) {
+			if ( ! $fee_item instanceof WC_Order_Item_Fee ) {
+				continue;
+			}
+
+			$amount = (float) $fee_item->get_total();
+			$tax    = (float) $fee_item->get_total_tax();
+
+			if ( 0.0 === $amount && 0.0 === $tax ) {
+				continue;
+			}
+
+			$label = trim( wp_strip_all_tags( (string) $fee_item->get_name() ) );
+
+			$fees[] = array(
+				'label'  => '' !== $label ? $label : esc_html__( 'Fee', 'wow-pdf-invoices-packing-slips' ),
+				'amount' => $amount,
+			);
+		}
+
+		return $fees;
 	}
 
 	/**
@@ -593,14 +630,15 @@ class OrderHelper {
 		$payment_method   = method_exists( $order, 'get_payment_method_title' ) ? (string) $order->get_payment_method_title() : '';
 		$customer_note    = method_exists( $order, 'get_customer_note' ) ? (string) $order->get_customer_note() : '';
 		$billing_phone    = method_exists( $order, 'get_billing_phone' ) ? trim( (string) $order->get_billing_phone() ) : '';
-		$billing_tax_id   = trim( wp_strip_all_tags( (string) self::get_meta_any( $order, array( '_billing_tax_id', 'billing_tax_id', '_vat_number', 'vat_number' ) ) ) );
 		$shipping_name    = self::get_person_name( $order, 'shipping' );
 		$shipping_phone   = method_exists( $order, 'get_shipping_phone' ) ? trim( (string) $order->get_shipping_phone() ) : '';
-		$shipping_tax_id  = trim( wp_strip_all_tags( (string) self::get_meta_any( $order, array( '_shipping_tax_id', 'shipping_tax_id', '_shipping_vat_number', 'shipping_vat_number' ) ) ) );
 		$formatted_total  = self::format_money( $totals['total'], $order, true );
 		$total_weight     = self::format_quantity( self::get_total_weight( $order ) );
 		$billing_address  = self::build_order_address_line( $order, 'billing' );
 		$shipping_address = self::build_order_address_line( $order, 'shipping' );
+		$vat_id           = self::get_preview_vat_id( $order, $doc_type );
+		$billing_tax_id   = null !== $vat_id ? $vat_id : '';
+		$shipping_tax_id  = null !== $vat_id ? $vat_id : '';
 
 		$label = sprintf(
 			/* translators: 1: order number, 2: customer or company, 3: email */
@@ -645,6 +683,38 @@ class OrderHelper {
 			'currency'        => $currency,
 			'label'           => $label,
 		);
+	}
+
+	/**
+	 * Read the configured VAT id for preview data.
+	 *
+	 * @param WC_Order $order Order instance.
+	 * @param string   $doc_type Document type.
+	 * @return string|null Null when no VAT source setting exists.
+	 */
+	private static function get_preview_vat_id( WC_Order $order, $doc_type ) {
+		$doc_type     = sanitize_key( (string) $doc_type );
+		$doc_settings = DB::get_instance()->get_data( $doc_type );
+
+		if ( ! is_array( $doc_settings ) ) {
+			$doc_settings = array();
+		}
+
+		$invoice_settings = 'inv' === $doc_type ? $doc_settings : DB::get_instance()->get_data( 'inv' );
+
+		if ( is_array( $invoice_settings ) ) {
+			$doc_settings = wp_parse_args( $doc_settings, $invoice_settings );
+		}
+
+		$vat_source = isset( $doc_settings['vatSource'] ) ? sanitize_key( (string) $doc_settings['vatSource'] ) : '';
+
+		if ( '' === $vat_source ) {
+			return null;
+		}
+
+		$vat_source_key = isset( $doc_settings['vatSourceKey'] ) ? trim( wp_strip_all_tags( (string) $doc_settings['vatSourceKey'] ) ) : '';
+
+		return Vat::get_vat_id( $order, $vat_source, $vat_source_key );
 	}
 
 	/**

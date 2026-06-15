@@ -185,14 +185,10 @@ final class OrderList {
 	 * @return string
 	 */
 	public function handle_order_list_bulk_actions( $redirect_to, $action, $post_ids ) {
-		$mode = '';
-		if ( 'winv_bulk_download_invoice' === $action ) {
-			$mode = 'download';
-		} elseif ( 'winv_bulk_print_invoice' === $action ) {
-			$mode = 'print';
-		}
+		$is_download = 'winv_bulk_download_invoice' === $action;
+		$is_print    = 'winv_bulk_print_invoice' === $action;
 
-		if ( '' === $mode ) {
+		if ( ! $is_download && ! $is_print ) {
 			return $redirect_to;
 		}
 
@@ -201,7 +197,9 @@ final class OrderList {
 			return add_query_arg( 'winv_bulk_error', 'no_orders', $redirect_to );
 		}
 
-		$url = $this->build_bulk_action_url( $order_ids, 'inv', $mode, $redirect_to );
+		$url = $is_print
+			? $this->build_bulk_print_action_url( $order_ids, 'inv', $redirect_to )
+			: $this->build_bulk_action_url( $order_ids, 'inv', 'download', $redirect_to );
 		return $url ? $url : add_query_arg( 'winv_bulk_error', 'invalid_request', $redirect_to );
 	}
 
@@ -229,6 +227,37 @@ final class OrderList {
 			'doc'       => $doc,
 			'mode'      => $mode,
 			'_wpnonce'  => wp_create_nonce( 'winv_bulk_document_action:' . $mode . ':' . $doc . ':' . implode( ',', $order_ids ) ),
+		);
+
+		if ( '' !== $return_url ) {
+			$return_url          = remove_query_arg( array( 'action', 'action2' ), $return_url );
+			$args['winv_return'] = rawurlencode( (string) $return_url );
+		}
+
+		return add_query_arg( $args, admin_url( 'admin-post.php' ) );
+	}
+
+	/**
+	 * Build signed URL for bulk print action endpoint.
+	 *
+	 * @param array  $order_ids Order IDs.
+	 * @param string $doc Doc type.
+	 * @param string $return_url URL to return after action.
+	 * @return string|null
+	 */
+	private function build_bulk_print_action_url( $order_ids, $doc, $return_url = '' ) {
+		$order_ids = Utils::normalize_order_ids( $order_ids );
+		$doc       = sanitize_key( $doc );
+
+		if ( empty( $order_ids ) || '' === $doc ) {
+			return null;
+		}
+
+		$args = array(
+			'action'    => 'winv_bulk_print_document',
+			'order_ids' => implode( ',', $order_ids ),
+			'doc'       => $doc,
+			'_wpnonce'  => wp_create_nonce( 'winv_bulk_print_document:' . $doc ),
 		);
 
 		if ( '' !== $return_url ) {

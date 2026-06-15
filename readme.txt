@@ -4,7 +4,7 @@ Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, shipping l
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,7 +21,7 @@ Stop juggling multiple plugins. With WowInvoice, you can immediately manage all 
 
 🔥 [WowInvoice Pro](https://www.wpxpo.com/product/wowinvoice/) | [📃 Documentation](https://www.wpxpo.com/docs/wowinvoice/)
 
-== All-in-One PDF Invoices & Packing Slips Plugin for WooCommerce ==
+== All-in-One WooCommerce PDF Invoices & Packing Slips Plugin for WooCommerce with EU VAT Support ==
 
 [youtube https://www.youtube.com/watch?v=u0-vDQtC-XI&feature=youtu.be]
 
@@ -57,6 +57,7 @@ Beyond invoices, it creates a complete order fulfillment system, where picklists
 
 ✅ Add order notes, terms & conditions, and extra invoice elements.
 
+✅ Display EU VAT numbers and Tax IDs on PDF invoices for legal compliance.
 
 == PDF Invoices for WooCommerce ==
 
@@ -87,6 +88,21 @@ WowInvoice makes it easy to automatically create and manage PDF invoices for you
 **Bulk Export:** Export multiple invoices, packing slips, delivery notes, picklists, and more in a single click, making it easy to handle high order volumes and streamline your WooCommerce store’s order workflow.
 
 **RTL Support:** WowInvoice supports right-to-left languages such as Arabic, Hebrew, Persian, and Urdu, allowing you to effortlessly adjust the layout and language formatting.
+
+== Generate EU VAT Compliant PDF Invoices for Your WooCommerce Store ==
+
+[youtube https://youtu.be/cw4aDi0Ihvc]
+
+WowInvoice makes EU VAT compliance easy. You can automatically fetch EU VAT numbers from the popular VAT plugins. Or, you can also use our built-in checkout field to collect and show VAT numbers on invoices. Currently, we support integrations with the following plugins:
+
+- Germanized for WooCommerce
+- EU/UK VAT Validation Manager for WooCommerce
+- EU VAT Assistant for WooCommerce
+- European VAT Compliance Assistant for WooCommerce 
+- EU VAT Guard for WooCommerce
+- EU VAT Number for WooCommerce
+
+If you use a different plugin, WowInvoice can still display VAT numbers via custom meta fields, ensuring broader compatibility for your WooCommerce store.
 
 == Other Important Documents of WowInvoice ==
 
@@ -196,7 +212,7 @@ WowInvoice is an all-in-one solution offering all important document types, incl
 
 Thank you for considering using WowInvoice. We have more WooCommerce plugins that can help you grow your WooCommerce stores. Explore them below and choose the ones that suit your needs.
 
-🚚 **[WowShipping 🔥](https://wordpress.org/plugins/wow-table-rate-shipping/): The most advanced table rate shipping plugin for WooCommerce. It comes with 30+ conditional parameters and integration with popular shipping carriers.
+🚚 **[WowShipping 🔥](https://wordpress.org/plugins/wow-table-rate-shipping/)**: The most advanced table rate shipping plugin for WooCommerce. It comes with 30+ conditional parameters and integration with popular shipping carriers.
 
 ➕ **[WowAddons 🔥](https://wordpress.org/plugins/product-addons/)**: The ultimate product addons plugins for WooCommerce with 30+ extra product fields. It helps you to sell customizable products while making your customers happy.
 
@@ -248,6 +264,10 @@ Developed by [WPXPO](https://www.wpxpo.com). [Contribute to WowInvoice on Bitbuc
 This plugin uses [IPInfo](https://ipinfo.io/) to determine the user’s country only for analytics purposes. The request is made only after the user gives consent (e.g., admin notice banner, plugin deactivation survey). Only the country code is logged for analytics.
 
 == Changelog ==
+
+= 1.0.1 - 15 Jun 2026 =
+* New: Added support for customer VAT/Tax numbers.
+* Fix: Style fixes.
 
 = 1.0.0 - 04 Jun 2026 =
 * New: Initial release.

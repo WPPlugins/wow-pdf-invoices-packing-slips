@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.0\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.1-alphatwo\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-04T08:50:22+00:00\n"
+"POT-Creation-Date: 2026-06-14T05:43:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -485,6 +485,17 @@ msgstr ""
 msgid "Fonts downloaded successfully."
 msgstr ""
 
+#: includes/frontend/class-checkout-field.php:364
+#: includes/templates/class-template-data-preparer.php:226
+#: assets/js/winv-backend.js:11
+msgid "VAT / Tax ID"
+msgstr ""
+
+#. translators: %s: Checkout VAT/tax field label.
+#: includes/frontend/class-checkout-field.php:427
+msgid "Please enter %s."
+msgstr ""
+
 #. translators: %s: document label, e.g. Invoice
 #: includes/frontend/class-customer-document-access.php:153
 #: includes/frontend/class-customer-document-access.php:165
@@ -927,15 +938,17 @@ msgstr ""
 msgid "%1$s (%2$d%%)"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:299
+#: includes/templates/class-template-data-preparer.php:227
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:7
+#: assets/js/winv-backend.js:11
+msgid "VAT Number"
+msgstr ""
+
+#: includes/templates/class-template-data-preparer.php:369
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:11
 msgid "Tax"
-msgstr ""
-
-#: includes/templates/class-template-data-preparer.php:409
-#: includes/templates/class-template-data-preparer.php:453
-msgid "Tax ID"
 msgstr ""
 
 #: includes/templates/raw/class-cn1.php:32
@@ -1242,26 +1255,26 @@ msgstr ""
 msgid "Follow Us"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:194
+#: includes/utils/class-order-helper.php:195
 #: assets/js/winv-backend.js:21
 msgid "Customer"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:205
+#: includes/utils/class-order-helper.php:206
 #: assets/js/winv-backend.js:1
 msgid "Paid"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:220
+#: includes/utils/class-order-helper.php:221
 msgid "Unavailable"
 msgstr ""
 
 #. translators: 1: order number, 2: customer or company, 3: email
-#: includes/utils/class-order-helper.php:607
+#: includes/utils/class-order-helper.php:609
 msgid "#%1$s - %2$s%3$s"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:609
+#: includes/utils/class-order-helper.php:611
 msgid "Unknown customer"
 msgstr ""
 
@@ -1566,6 +1579,19 @@ msgstr ""
 
 #: assets/js/winv-backend.js:1
 msgid "Never"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Both"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "WowInvoice (Custom Checkout Field)"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:11
+msgid "Other"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -2264,6 +2290,18 @@ msgid "General Settings"
 msgstr ""
 
 #: assets/js/winv-backend.js:2
+msgid "useBuilderOptions must be used within a BuilderOptionProvider"
+msgstr ""
+
+#: assets/js/winv-backend.js:2
+msgid "Error fetching builder options"
+msgstr ""
+
+#: assets/js/winv-backend.js:2
+msgid "Error fetching metadata values."
+msgstr ""
+
+#: assets/js/winv-backend.js:2
 msgid "Numbering Strategy"
 msgstr ""
 
@@ -2335,18 +2373,6 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 msgid "Select files to attach to credit note emails"
-msgstr ""
-
-#: assets/js/winv-backend.js:7
-msgid "useBuilderOptions must be used within a BuilderOptionProvider"
-msgstr ""
-
-#: assets/js/winv-backend.js:7
-msgid "Error fetching builder options"
-msgstr ""
-
-#: assets/js/winv-backend.js:7
-msgid "Error fetching metadata values."
 msgstr ""
 
 #: assets/js/winv-backend.js:7
@@ -2444,11 +2470,19 @@ msgid "CIUS-RO"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
+msgid "Layout Settings"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
 msgid "Layout Size"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
 msgid "Font Size Multiplier"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Automation"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -2461,23 +2495,15 @@ msgid "Select order status"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
-msgid "ATTACH PDF INVOICES TO EMAILS"
+msgid "Email Settings"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Attach PDF Invoices to Emails"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
 msgid "Select email types"
-msgstr ""
-
-#: assets/js/winv-backend.js:11
-msgid "Allow customers to download invoice"
-msgstr ""
-
-#: assets/js/winv-backend.js:11
-msgid "Download button label"
-msgstr ""
-
-#: assets/js/winv-backend.js:11
-msgid "Customer download order statuses"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -2493,19 +2519,19 @@ msgid "Print button label in emails"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
-msgid "Generate invoices for old orders"
+msgid "Download/Print"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
-msgid "Enable this option to generate invoices for orders placed before WowInvoice was installed."
+msgid "Allow customers to download invoice"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
-msgid "Generate invoices for orders with no cost"
+msgid "Download button label"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
-msgid "Enable this option to generate invoices for zero-dollar (free) orders."
+msgid "Customer download order statuses"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -2553,7 +2579,63 @@ msgid "Select a month; the invoice number will reset on the first day of that mo
 msgstr ""
 
 #: assets/js/winv-backend.js:11
+msgid "Customer VAT/Tax Number"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Show Customer VAT/Tax Number"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Show Customer VAT/Tax Number on the invoice."
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Customer VAT/Tax Number Placement on Invoice"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Customer VAT/Tax Number Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Source of Customer VAT/Tax Number"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Checkout Field label"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Make checkout field required"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Order Meta Key"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Enter the order meta key where the VAT/Tax ID is stored."
+msgstr ""
+
+#: assets/js/winv-backend.js:11
 msgid "Advanced"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Generate invoices for old orders"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Enable this option to generate invoices for orders placed before WowInvoice was installed."
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Generate invoices for orders with no cost"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Enable this option to generate invoices for zero-dollar (free) orders."
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -2653,7 +2735,23 @@ msgid "Show Billing Address"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
+msgid "VAT/Tax ID"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
 msgid "Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Billing address meta fields"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Select billing address meta fields"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Billing Address Meta"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -2662,6 +2760,18 @@ msgstr ""
 
 #: assets/js/winv-backend.js:11
 msgid "Show Shipping Address"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Shipping address meta fields"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Select shipping address meta fields"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Shipping Address Meta"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -2678,6 +2788,10 @@ msgstr ""
 
 #: assets/js/winv-backend.js:11
 msgid "Phone Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "VAT/Tax ID Label"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -2945,7 +3059,19 @@ msgid "Attach credit note PDF With Email"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
+msgid "Download Settings"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
 msgid "Allow customers to download credit note"
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Show Customer VAT/Tax Number on the Credit Note."
+msgstr ""
+
+#: assets/js/winv-backend.js:11
+msgid "Customer VAT/Tax Number Placement on Credit Note"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
@@ -3026,10 +3152,6 @@ msgstr ""
 
 #: assets/js/winv-backend.js:11
 msgid "Show Customer Information"
-msgstr ""
-
-#: assets/js/winv-backend.js:11
-msgid "Other"
 msgstr ""
 
 #: assets/js/winv-backend.js:11
