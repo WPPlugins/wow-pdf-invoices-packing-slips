@@ -101,6 +101,7 @@ class Sl1 extends BaseTemplate {
 		">
 			<?php do_action( 'winv_invoice_body_open', $this ); ?>
 
+			<?php if ( ( ! empty( $flags['enableLogo'] ) && '' !== $logo_url ) || ( ! empty( $flags['enableBarCode'] ) && '' !== $barcode_code ) ) : ?>
 			<div style="border-bottom: 1px solid #CCCCCC; margin-bottom: 12px; padding-bottom: 12px;">
 				<table style="width: 100%; border-collapse: collapse;">
 					<tr>
@@ -129,6 +130,7 @@ class Sl1 extends BaseTemplate {
 					</tr>
 				</table>
 			</div>
+			<?php endif; ?>
 
 			<table style="width: 100%; border-collapse: collapse;">
 

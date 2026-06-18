@@ -123,6 +123,11 @@ class DB {
 				}
 			}
 
+			if ( 'sl' === $type ) {
+				$doc_data['customWidth']  = isset( $doc_data['customWidth'] ) ? max( 0.1, min( 100, (float) $doc_data['customWidth'] ) ) : 4;
+				$doc_data['customHeight'] = isset( $doc_data['customHeight'] ) ? max( 0.1, min( 100, (float) $doc_data['customHeight'] ) ) : 6;
+			}
+
 			$existing_data[ $type ] = $doc_data;
 		}
 

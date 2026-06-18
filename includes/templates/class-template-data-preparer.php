@@ -56,7 +56,8 @@ class TemplateDataPreparer {
 		$brand_color = $brand_color ? $brand_color : '#202020';
 
 		$layout = strtolower( (string) ( $data['layout'] ?? 'a4' ) );
-		if ( ! in_array( $layout, array( 'a4', 'a5', 'letter' ), true ) ) {
+		$allowed_layouts = 'sl' === $type ? array( 'a4', 'a5', 'letter', 'custom' ) : array( 'a4', 'a5', 'letter' );
+		if ( ! in_array( $layout, $allowed_layouts, true ) ) {
 			$layout = 'a4';
 		}
 

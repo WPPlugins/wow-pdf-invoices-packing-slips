@@ -7,6 +7,7 @@
 
 namespace WINV\Includes\Rest;
 
+use WINV\Includes\Documents\BulkExportPdfCombiner;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Utils\Flags;
@@ -515,7 +516,42 @@ class BulkExportRest extends BaseRest {
 				return;
 			}
 
-			$zip_payload = self::create_zip_archive( $job, $documents );
+			if ( self::should_combine_documents( $job ) ) {
+				$combined = BulkExportPdfCombiner::combine(
+					$documents,
+					array(
+						'doc_type'      => (string) $job['doc_type'],
+						'rows_per_page' => self::get_rows_per_page( $job ),
+						'job_id'        => (string) $job['job_id'],
+					)
+				);
+				$combine_errors = BulkExportPdfCombiner::get_last_errors();
+
+				foreach ( $combine_errors as $combine_error ) {
+					++$failed;
+					$errors[] = array(
+						'orderId' => 0,
+						'message' => sprintf(
+							/* translators: 1: PDF filename, 2: error message. */
+							__( 'Could not import %1$s into the combined PDF: %2$s', 'wow-pdf-invoices-packing-slips' ),
+							(string) ( $combine_error['filename'] ?? '' ),
+							(string) ( $combine_error['message'] ?? '' )
+						),
+					);
+				}
+
+				$zip_payload = self::create_zip_archive(
+					$job,
+					array(
+						array(
+							'filename' => self::build_combined_pdf_filename( $job ),
+							'bytes'    => $combined,
+						),
+					)
+				);
+			} else {
+				$zip_payload = self::create_zip_archive( $job, $documents );
+			}
 
 			self::update_job_state(
 				$job_id,
@@ -674,13 +710,25 @@ class BulkExportRest extends BaseRest {
 			)
 		);
 
+		$multiple_documents_per_page = rest_sanitize_boolean( $request->get_param( 'multiple_documents_per_page' ) );
+		$rows_per_page               = absint( $request->get_param( 'rows_per_page' ) );
+		$rows_per_page               = max( 1, min( 10, $rows_per_page ) );
+
+		if ( ! $multiple_documents_per_page ) {
+			$rows_per_page = 1;
+		} elseif ( $rows_per_page < 2 ) {
+			$rows_per_page = 2;
+		}
+
 		return array(
-			'date_from'      => sanitize_text_field( (string) $request->get_param( 'date_from' ) ),
-			'date_to'        => sanitize_text_field( (string) $request->get_param( 'date_to' ) ),
-			'user_ids'       => $user_ids,
-			'statuses'       => $statuses,
-			'payment_method' => sanitize_text_field( (string) $request->get_param( 'payment_method' ) ),
-			'skip_free'      => rest_sanitize_boolean( $request->get_param( 'skip_free' ) ),
+			'date_from'                   => sanitize_text_field( (string) $request->get_param( 'date_from' ) ),
+			'date_to'                     => sanitize_text_field( (string) $request->get_param( 'date_to' ) ),
+			'user_ids'                    => $user_ids,
+			'statuses'                    => $statuses,
+			'payment_method'              => sanitize_text_field( (string) $request->get_param( 'payment_method' ) ),
+			'skip_free'                   => rest_sanitize_boolean( $request->get_param( 'skip_free' ) ),
+			'multiple_documents_per_page' => $multiple_documents_per_page,
+			'rows_per_page'               => $rows_per_page,
 		);
 	}
 
@@ -921,6 +969,53 @@ class BulkExportRest extends BaseRest {
 		);
 
 		return sanitize_file_name( implode( '-', $parts ) . '.zip' );
+	}
+
+	/**
+	 * Check whether a bulk export should create a combined PDF.
+	 *
+	 * @param array<string, mixed> $job Job.
+	 * @return bool
+	 */
+	private static function should_combine_documents( array $job ) {
+		return ! empty( $job['filters']['multiple_documents_per_page'] ) && self::get_rows_per_page( $job ) > 1;
+	}
+
+	/**
+	 * Get normalized document count per row for a bulk export job.
+	 *
+	 * @param array<string, mixed> $job Job.
+	 * @return int
+	 */
+	private static function get_rows_per_page( array $job ) {
+		$rows_per_page = max( 1, min( 10, absint( $job['filters']['rows_per_page'] ?? 1 ) ) );
+
+		if ( empty( $job['filters']['multiple_documents_per_page'] ) ) {
+			return 1;
+		}
+
+		return max( 2, $rows_per_page );
+	}
+
+	/**
+	 * Build the combined PDF filename.
+	 *
+	 * @param array<string, mixed> $job Job.
+	 * @return string
+	 */
+	private static function build_combined_pdf_filename( array $job ) {
+		$filters = is_array( $job['filters'] ?? null ) ? $job['filters'] : array();
+		$parts   = array_filter(
+			array(
+				'bulk-export',
+				sanitize_key( (string) ( $job['doc_type'] ?? '' ) ),
+				! empty( $filters['date_from'] ) ? preg_replace( '/[^0-9\-]/', '', (string) $filters['date_from'] ) : '',
+				! empty( $filters['date_to'] ) ? preg_replace( '/[^0-9\-]/', '', (string) $filters['date_to'] ) : '',
+				'combined',
+			)
+		);
+
+		return sanitize_file_name( implode( '-', $parts ) . '.pdf' );
 	}
 
 	/**

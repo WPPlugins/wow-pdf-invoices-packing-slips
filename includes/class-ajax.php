@@ -7,8 +7,10 @@
 
 namespace WINV\Includes;
 
+use WINV\Includes\Documents\BulkExportPdfCombiner;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentVerification;
+use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
 use WINV\Includes\Utils\Utils;
@@ -39,6 +41,7 @@ final class Ajax {
 		// Bulk order-list actions: Download/print invoices.
 		add_action( 'admin_post_winv_bulk_document_action', array( $this, 'handle_bulk_document_action' ) );
 		add_action( 'admin_post_winv_bulk_print_document', array( $this, 'handle_bulk_print_document_action' ) );
+		add_action( 'admin_post_winv_bulk_print_combined_document', array( $this, 'handle_bulk_print_combined_document' ) );
 	}
 
 	/**
@@ -351,6 +354,10 @@ final class Ajax {
 		$doc       = sanitize_key( wp_unslash( $_GET['doc'] ?? 'inv' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$order_ids = Utils::normalize_order_ids( explode( ',', sanitize_text_field( wp_unslash( $_GET['order_ids'] ?? '' ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$nonce     = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$options   = $this->sanitize_document_packing_options(
+			wp_unslash( $_GET['multiple_documents_per_page'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			wp_unslash( $_GET['rows_per_page'] ?? 1 ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		);
 
 		if ( empty( $order_ids ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'No orders selected.', 'wow-pdf-invoices-packing-slips' ) ), 400 );
@@ -376,7 +383,15 @@ final class Ajax {
 			wp_send_json_error( array( 'message' => esc_html__( 'Invoice is not published.', 'wow-pdf-invoices-packing-slips' ) ), 400 );
 		}
 
-		$urls = $this->collect_bulk_document_urls( $order_ids, $doc );
+		try {
+			if ( ! empty( $options['multiple_documents_per_page'] ) ) {
+				$urls = $this->collect_combined_bulk_print_urls( $order_ids, $doc, (int) $options['rows_per_page'] );
+			} else {
+				$urls = $this->collect_bulk_document_urls( $order_ids, $doc );
+			}
+		} catch ( \Throwable $exception ) {
+			wp_send_json_error( array( 'message' => $exception->getMessage() ), 500 );
+		}
 
 		if ( empty( $urls ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'No invoices available for selected orders.', 'wow-pdf-invoices-packing-slips' ) ), 400 );
@@ -390,6 +405,53 @@ final class Ajax {
 				'urls'  => array_values( $urls ),
 			)
 		);
+	}
+
+	/**
+	 * Handle a signed combined bulk print PDF request.
+	 *
+	 * @return void
+	 */
+	public function handle_bulk_print_combined_document() {
+		$token = sanitize_key( wp_unslash( $_GET['token'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( '' === $token || ! wp_verify_nonce( $nonce, 'winv_bulk_print_combined_document:' . $token ) ) {
+			wp_die( esc_html__( 'Invalid nonce.', 'wow-pdf-invoices-packing-slips' ), 403 );
+		}
+
+		if ( ! Flags::is_user_admin() ) {
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'wow-pdf-invoices-packing-slips' ), 403 );
+		}
+
+		$payload = get_transient( $this->combined_print_transient_key( $token ) );
+		if ( ! is_array( $payload ) || (int) ( $payload['user_id'] ?? 0 ) !== get_current_user_id() ) {
+			wp_die( esc_html__( 'Combined print document not found.', 'wow-pdf-invoices-packing-slips' ), 404 );
+		}
+
+		$path     = isset( $payload['path'] ) ? (string) $payload['path'] : '';
+		$filename = isset( $payload['filename'] ) ? (string) $payload['filename'] : 'combined-invoices.pdf';
+		$base_dir = untrailingslashit( TempDirs::ensure_subdir( 'bulk-export' ) ) . '/';
+
+		if ( '' === $path || 0 !== strpos( $path, $base_dir ) || ! file_exists( $path ) || ! is_readable( $path ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
+			delete_transient( $this->combined_print_transient_key( $token ) );
+			wp_die( esc_html__( 'Combined print document not found.', 'wow-pdf-invoices-packing-slips' ), 404 );
+		}
+
+		if ( headers_sent() ) {
+			return;
+		}
+
+		nocache_headers();
+		header( 'Content-Type: application/pdf' );
+		header( 'Content-Disposition: inline; filename="' . sanitize_file_name( $filename ) . '"' );
+		header( 'Content-Length: ' . filesize( $path ) );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+		readfile( $path );
+
+		wp_delete_file( $path );
+		delete_transient( $this->combined_print_transient_key( $token ) );
+		exit;
 	}
 
 	/**
@@ -466,5 +528,98 @@ final class Ajax {
 		}
 
 		return array_values( array_unique( $urls ) );
+	}
+
+	/**
+	 * Collect a signed combined PDF URL for bulk print.
+	 *
+	 * @param array  $order_ids Order IDs.
+	 * @param string $doc Doc type.
+	 * @param int    $rows_per_page Documents per row.
+	 * @return array<int,string>
+	 */
+	private function collect_combined_bulk_print_urls( $order_ids, $doc, $rows_per_page ) {
+		$documents = $this->collect_bulk_document_bytes( $order_ids, $doc );
+
+		if ( empty( $documents ) ) {
+			return array();
+		}
+
+		$token    = sanitize_key( wp_generate_password( 32, false, false ) );
+		$filename = sanitize_file_name( 'bulk-print-' . $doc . '-' . gmdate( 'Ymd-His' ) . '-combined.pdf' );
+		$bytes    = BulkExportPdfCombiner::combine(
+			$documents,
+			array(
+				'doc_type'      => $doc,
+				'rows_per_page' => $rows_per_page,
+				'job_id'        => 'print-' . $token,
+			)
+		);
+
+		if ( '' === $bytes ) {
+			return array();
+		}
+
+		$dir  = TempDirs::ensure_subdir( 'bulk-export' );
+		$path = untrailingslashit( $dir ) . '/' . sanitize_file_name( $token . '-' . $filename );
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		if ( ! wp_is_writable( $dir ) || false === file_put_contents( $path, $bytes ) ) {
+			return array();
+		}
+
+		set_transient(
+			$this->combined_print_transient_key( $token ),
+			array(
+				'path'     => $path,
+				'filename' => $filename,
+				'user_id'  => get_current_user_id(),
+			),
+			HOUR_IN_SECONDS
+		);
+
+		return array(
+			add_query_arg(
+				array(
+					'action'   => 'winv_bulk_print_combined_document',
+					'token'    => $token,
+					'_wpnonce' => wp_create_nonce( 'winv_bulk_print_combined_document:' . $token ),
+				),
+				admin_url( 'admin-post.php' )
+			),
+		);
+	}
+
+	/**
+	 * Sanitize document packing options.
+	 *
+	 * @param mixed $multiple_documents_per_page Multiple documents flag.
+	 * @param mixed $rows_per_page Documents per row.
+	 * @return array{multiple_documents_per_page:bool,rows_per_page:int}
+	 */
+	private function sanitize_document_packing_options( $multiple_documents_per_page, $rows_per_page ) {
+		$multiple_documents_per_page = rest_sanitize_boolean( $multiple_documents_per_page );
+		$rows_per_page               = max( 1, min( 10, absint( $rows_per_page ) ) );
+
+		if ( ! $multiple_documents_per_page ) {
+			$rows_per_page = 1;
+		} elseif ( $rows_per_page < 2 ) {
+			$rows_per_page = 2;
+		}
+
+		return array(
+			'multiple_documents_per_page' => $multiple_documents_per_page,
+			'rows_per_page'               => $rows_per_page,
+		);
+	}
+
+	/**
+	 * Build combined print transient key.
+	 *
+	 * @param string $token Token.
+	 * @return string
+	 */
+	private function combined_print_transient_key( $token ) {
+		return 'winv_bulk_print_combined_' . sanitize_key( $token );
 	}
 }

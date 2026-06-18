@@ -147,6 +147,10 @@ class Init {
 						'printJobsReadyMeta'     => __( '%1$d print jobs ready', 'wow-pdf-invoices-packing-slips' ),
 						'completedSelectedMeta'  => __( '%1$d/%2$d completed - %3$d selected', 'wow-pdf-invoices-packing-slips' ),
 						'completedMeta'          => __( '%1$d/%2$d completed', 'wow-pdf-invoices-packing-slips' ),
+						'optionsMessage'         => __( 'Choose print layout options.', 'wow-pdf-invoices-packing-slips' ),
+						'multipleDocumentsPerPage' => __( 'Multiple documents in one page', 'wow-pdf-invoices-packing-slips' ),
+						'rowsPerPage'            => __( 'Documents per row', 'wow-pdf-invoices-packing-slips' ),
+						'continue'               => __( 'Continue', 'wow-pdf-invoices-packing-slips' ),
 					),
 				)
 			);
