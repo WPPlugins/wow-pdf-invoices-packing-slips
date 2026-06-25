@@ -7,6 +7,8 @@
 
 namespace WINV\Includes\Documents\Impl;
 
+use WC_Order;
+use WC_Order_Refund;
 use WINV\Includes\Documents\Abstracts\EmailAttachableDocument;
 use WINV\Includes\Documents\Abstracts\BaseNumberedDocument;
 use WINV\Includes\Utils\Flags;
@@ -78,7 +80,19 @@ final class CreditNote extends BaseNumberedDocument implements EmailAttachableDo
 	 * @return boolean
 	 */
 	public function should_generate(): bool {
-		return $this->order->get_total_refunded() > 0;
+		if ( $this->order instanceof WC_Order ) {
+			return method_exists( $this->order, 'get_total_refunded' ) && $this->order->get_total_refunded() > 0;
+		}
+
+		if ( $this->order instanceof WC_Order_Refund ) {
+			if ( method_exists( $this->order, 'get_amount' ) ) {
+				return (float) $this->order->get_amount() > 0;
+			}
+
+			return method_exists( $this->order, 'get_total' ) && abs( (float) $this->order->get_total() ) > 0;
+		}
+
+		return false;
 	}
 
 	/**

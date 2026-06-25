@@ -7,6 +7,8 @@
 
 namespace WINV\Includes\Integrations;
 
+use WC_Order;
+use WC_Order_Refund;
 use WINV\Includes\Documents\DocumentService;
 
 defined( 'ABSPATH' ) || exit;
@@ -28,14 +30,14 @@ final class EmailAttachments {
 	 *
 	 * @param array     $attachments Attachments.
 	 * @param string    $email_id Email id.
-	 * @param \WC_Order $order Order.
+	 * @param WC_Order|WC_Order_Refund $order Order.
 	 * @param \WC_Email $email Email.
 	 * @return array
 	 */
 	public function add_attachments( $attachments, $email_id, $order, $email ) {
 		unset( $email );
 
-		if ( ! $order || ! is_object( $order ) || ! method_exists( $order, 'get_id' ) ) {
+		if ( ! $order instanceof WC_Order && ! $order instanceof WC_Order_Refund ) {
 			return $attachments;
 		}
 

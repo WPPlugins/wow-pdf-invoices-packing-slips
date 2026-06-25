@@ -241,6 +241,10 @@ final class DocumentService {
 	 * @return boolean
 	 */
 	public static function should_skip_order_for_document( $order, $doc_type ) {
+		if ( ! $order instanceof WC_Order && ! $order instanceof WC_Order_Refund ) {
+			return true;
+		}
+
 		$document = self::instantiate_document( $order, $doc_type );
 
 		if ( is_null( $document ) ) {
@@ -288,6 +292,10 @@ final class DocumentService {
 	 */
 	public static function get_email_attachable_documents( $order ) {
 		$documents = array();
+
+		if ( ! $order instanceof WC_Order && ! $order instanceof WC_Order_Refund ) {
+			return $documents;
+		}
 
 		foreach ( self::get_registered_document_types() as $doc_type ) {
 			if ( self::should_skip_document( $order, $doc_type ) ) {
