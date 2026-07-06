@@ -68,7 +68,7 @@ class Inv1 extends BaseTemplate {
 			<style>
 				@page {
 					size: auto;
-					margin: <?php $css->e( $css->page_margin( '0mm', '10mm', '0mm', '10mm' ) ); ?>;
+					margin: <?php $css->e( $css->page_margin( '8.5mm', '8.5mm', '8.5mm', '8.5mm' ) ); ?>;
 					footer: html_myFooter1;
 				}
 
@@ -116,7 +116,10 @@ class Inv1 extends BaseTemplate {
 			<?php do_action( 'winv_invoice_body_open', $this ); ?>
 
 			<htmlpagefooter name="myFooter1">
-				<div style="width:100%;color:#555555;" class="fs-body-small">
+				<div style="
+					width:100%;
+					color:#2F2F2F;
+				" class="fs-body-small">
 					<?php echo $footer_html; // phpcs:ignore ?>
 				</div>
 			</htmlpagefooter>
@@ -413,12 +416,32 @@ class Inv1 extends BaseTemplate {
 					<td style="width: 36%; vertical-align: top;">
 						<table style="width: 100%; border-collapse: collapse;">
 							<?php foreach ( $totals as $idx => $row ) : ?>
+								<?php $total_row_style = ( ( 'total' === $row['key'] ?? '' ) ? 'border-top: 1px solid #dddddd; padding-top: 6px;' : '' ); ?>
 								<tr>
-									<td style="width: 44%; padding-bottom: 10px; color: #2f2f2f;" class="fs-body-small">
+									<td style="
+										width: 44%; 
+										padding-bottom: 6px; 
+										color: #2f2f2f;
+										<?php echo $total_row_style; // phpcs:ignore ?>
+									" class="fs-body-small">
 										<?php echo esc_html( $row['label'] ); ?>
 									</td>
-									<td style="width: 8%; padding-bottom: 10px; color: #2f2f2f;" class="winv-center fs-body-small">:</td>
-									<td style="padding-bottom: 10px; color: #242424; <?php echo ( count( $totals ) - 1 === $idx ) ? 'font-weight: bold;' : ''; ?>" class="winv-right fs-body-small">
+									<td style="
+										width: 8%; 
+										padding-bottom: 6px; 
+										color: #2f2f2f;
+										<?php echo $total_row_style; // phpcs:ignore ?>
+										" 
+										class="winv-center fs-body-small"
+									>:</td>
+									<td style="
+										padding-bottom: 6px; 
+										color: #242424; 
+										<?php echo $total_row_style; // phpcs:ignore ?>
+										<?php echo ( count( $totals ) - 1 === $idx ) ? 'font-weight: bold;' : ''; ?>
+										" 
+										class="winv-right fs-body-small"
+									>
 										<?php echo $row['value']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									</td>
 								</tr>

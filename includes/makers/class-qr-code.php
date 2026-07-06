@@ -7,11 +7,10 @@
 
 namespace WINV\Includes\Makers;
 
-use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentVerification;
 use WINV\Includes\Utils\Logger;
-use WINV_Vendor\Mpdf\QrCode\QrCode as VendorQrCode;
-use WINV_Vendor\Mpdf\QrCode\Output\Svg as SvgOutput;
+use WINV_PRO_Vendor\Mpdf\QrCode\QrCode as VendorQrCode;
+use WINV_PRO_Vendor\Mpdf\QrCode\Output\Svg as SvgOutput;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -56,7 +55,7 @@ final class QrCode {
 			return '';
 		}
 
-		if ( ! class_exists( '\\WINV_Vendor\\Mpdf\\QrCode\\QrCode' ) || ! class_exists( '\\WINV_Vendor\\Mpdf\\QrCode\\Output\\Svg' ) ) {
+		if ( ! class_exists( '\\WINV_PRO_Vendor\\Mpdf\\QrCode\\QrCode' ) || ! class_exists( '\\WINV_PRO_Vendor\\Mpdf\\QrCode\\Output\\Svg' ) ) {
 			return '';
 		}
 

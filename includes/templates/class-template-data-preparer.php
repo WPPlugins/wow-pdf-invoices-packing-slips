@@ -6,6 +6,7 @@ use WC_Order;
 use WC_Order_Item_Product;
 use WC_Order_Refund;
 use WINV\Includes\DB;
+use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\OrderMeta;
 use WINV\Includes\Integrations\Vat;
@@ -378,15 +379,21 @@ class TemplateDataPreparer {
 			array_filter(
 				array(
 					array(
+						'key'   => 'name',
 						'type'  => 'name',
 						'value' => $store_name,
 					),
 					array(
-						'type'  => 'text',
-						'value' => '' !== $store_tax_id ? sprintf( '%s: %s', $store_tax_label, $store_tax_id ) : '',
+						'key'       => 'tax',
+						'type'      => 'text',
+						'label'     => $store_tax_label,
+						'raw_value' => $store_tax_id,
+						'value'     => '' !== $store_tax_id ? sprintf( '%s: %s', $store_tax_label, $store_tax_id ) : '',
 					),
 					array(
+						'key'   => 'address',
 						'type'  => 'text',
+						'label' => (string) ( $data['addressLabel'] ?? esc_html__( 'Address', 'wow-pdf-invoices-packing-slips' ) ),
 						'value' => OrderHelper::build_address_line(
 							array(
 								self::get_store_value( $store_data, $data, 'storeAddress1' ),
@@ -395,7 +402,9 @@ class TemplateDataPreparer {
 						),
 					),
 					array(
+						'key'   => 'location',
 						'type'  => 'text',
+						'label' => '',
 						'value' => OrderHelper::build_address_line(
 							array(
 								self::get_store_value( $store_data, $data, 'storeCity' ),
@@ -406,14 +415,19 @@ class TemplateDataPreparer {
 						),
 					),
 					array(
+						'key'   => 'phone',
 						'type'  => 'text',
+						'label' => (string) ( $data['phoneLabel'] ?? esc_html__( 'Phone', 'wow-pdf-invoices-packing-slips' ) ),
 						'value' => trim( (string) self::get_store_value( $store_data, $data, 'storePhoneNumber' ) ),
 					),
 					array(
+						'key'   => 'email',
 						'type'  => 'text',
+						'label' => (string) ( $data['emailLabel'] ?? esc_html__( 'Email', 'wow-pdf-invoices-packing-slips' ) ),
 						'value' => $store_email,
 					),
 					array(
+						'key'   => 'additional_info',
 						'type'  => 'html',
 						'value' => self::render_rich_text( self::get_store_value( $store_data, $data, 'additionalInfo' ) ),
 					),
@@ -710,7 +724,8 @@ class TemplateDataPreparer {
 		);
 
 		// Product total column is always shown except for Packing Slip and Delivery notes.
-		$show_product_total = true;
+		// Total column in hidden in Pick lists.
+		$show_product_total = 'pl' !== $doc_type;
 
 		if ( in_array( $doc_type, array( 'ps', 'dn' ), true ) ) {
 			$show_product_total = ! empty( $flags['enableProductTotal'] );
@@ -1251,6 +1266,7 @@ class TemplateDataPreparer {
 
 		if ( ! empty( $flags['enableTotalAmount'] ) ) {
 			$totals[] = array(
+				'key'   => 'total',
 				'label' => $labels['totalLabel'],
 				'value' => OrderHelper::format_money( $total, $order ),
 			);

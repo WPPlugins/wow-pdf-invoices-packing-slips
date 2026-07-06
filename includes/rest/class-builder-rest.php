@@ -558,15 +558,6 @@ class BuilderRest extends BaseRest {
 	}
 
 	/**
-	 * Get the latest WooCommerce order.
-	 *
-	 * @return \WC_Order|false
-	 */
-	private static function get_latest_order() {
-		return OrderHelper::get_latest_order();
-	}
-
-	/**
 	 * Search orders for preview selection.
 	 *
 	 * @param string  $search Search term.

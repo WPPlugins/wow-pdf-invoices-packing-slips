@@ -9,7 +9,6 @@ return array(
     'WINV_Vendor\\setasign\\Fpdi\\' => array($vendorDir . '/setasign/fpdi/src'),
     'WINV_Vendor\\Psr\\Log\\' => array($vendorDir . '/psr/log/Psr/Log'),
     'WINV_Vendor\\Psr\\Http\\Message\\' => array($vendorDir . '/psr/http-message/src'),
-    'WINV_Vendor\\Mpdf\\QrCode\\' => array($vendorDir . '/mpdf/qrcode/src'),
     'WINV_Vendor\\Mpdf\\PsrLogAwareTrait\\' => array($vendorDir . '/mpdf/psr-log-aware-trait/src'),
     'WINV_Vendor\\Mpdf\\PsrHttpMessageShim\\' => array($vendorDir . '/mpdf/psr-http-message-shim/src'),
     'WINV_Vendor\\Mpdf\\' => array($vendorDir . '/mpdf/mpdf/src'),

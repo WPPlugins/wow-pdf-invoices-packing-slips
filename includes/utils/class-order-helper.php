@@ -42,9 +42,22 @@ class OrderHelper {
 	 * @return WC_Order|false
 	 */
 	public static function get_latest_order() {
+		$statuses = array_diff(
+			array_keys( wc_get_order_statuses() ),
+			array(
+				'wc-checkout-draft',
+				'checkout-draft',
+				'draft',
+				'auto-draft',
+				'new',
+				'trash',
+			)
+		);
+
 		$order_ids = wc_get_orders(
 			array(
 				'type'    => 'shop_order',
+				'status'  => array_values( $statuses ),
 				'limit'   => 1,
 				'orderby' => 'date',
 				'order'   => 'DESC',
@@ -485,6 +498,8 @@ class OrderHelper {
 			'qty_display'      => self::format_quantity( $qty ),
 			'tax_percent'      => self::format_percent( $tax_percentage ),
 			'total'            => self::format_money( $line_total + $line_tax, $order, true ),
+			'weight'           => self::get_product_weight_display( $product ),
+			'dimensions'       => self::get_product_dimensions_display( $product ),
 		);
 	}
 
@@ -507,6 +522,72 @@ class OrderHelper {
 		}
 
 		return esc_url_raw( (string) wp_get_attachment_image_url( $image_id, $size ) );
+	}
+
+	/**
+	 * Get formatted product weight for preview table output.
+	 *
+	 * @param object|null $product Product object.
+	 * @return string
+	 */
+	private static function get_product_weight_display( $product ) {
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_weight' ) ) {
+			return '';
+		}
+
+		$weight = trim( (string) $product->get_weight() );
+
+		if ( '' === $weight ) {
+			return '';
+		}
+
+		if ( function_exists( 'wc_format_weight' ) ) {
+			return trim( wp_strip_all_tags( (string) wc_format_weight( $weight ) ) );
+		}
+
+		return $weight;
+	}
+
+	/**
+	 * Get formatted product dimensions for preview table output.
+	 *
+	 * @param object|null $product Product object.
+	 * @return string
+	 */
+	private static function get_product_dimensions_display( $product ) {
+		if ( ! is_object( $product ) || ! method_exists( $product, 'get_dimensions' ) ) {
+			return '';
+		}
+
+		$dimensions = $product->get_dimensions( false );
+
+		if (
+			! is_array( $dimensions ) ||
+			empty(
+				array_filter(
+					$dimensions,
+					static function ( $value ) {
+						return '' !== trim( (string) $value );
+					}
+				)
+			)
+		) {
+			return '';
+		}
+
+		if ( function_exists( 'wc_format_dimensions' ) ) {
+			return trim( html_entity_decode( wp_strip_all_tags( (string) wc_format_dimensions( $dimensions ) ), ENT_QUOTES | ENT_HTML5, get_bloginfo( 'charset' ) ) );
+		}
+
+		return implode(
+			' x ',
+			array_values(
+				array_filter(
+					array_map( 'strval', $dimensions ),
+					'strlen'
+				)
+			)
+		);
 	}
 
 	/**
@@ -673,6 +754,15 @@ class OrderHelper {
 			'discount'        => self::format_money( $totals['discount'], $order, true ),
 			'tax'             => self::format_money( $totals['tax'], $order, true ),
 			'shippingAmount'  => self::format_money( $totals['shipping'], $order, true ),
+			'fees'            => array_map(
+				static function ( $fee ) use ( $order ) {
+					return array(
+						'label'  => (string) ( $fee['label'] ?? '' ),
+						'amount' => self::format_money( (float) ( $fee['amount'] ?? 0 ), $order, true ),
+					);
+				},
+				$totals['fees']
+			),
 			'paid'            => self::format_money( $totals['paid'], $order, true ),
 			'refunded'        => self::format_money( $totals['refunded'], $order, true ),
 			'status'          => $status,
@@ -744,6 +834,8 @@ class OrderHelper {
 				'qty'           => $item_data['qty_display'],
 				'taxRate'       => $item_data['tax_percent'],
 				'total'         => $item_data['total'],
+				'weight'        => $item_data['weight'],
+				'dimensions'    => $item_data['dimensions'],
 			);
 		}
 
@@ -785,6 +877,8 @@ class OrderHelper {
 				'qty'           => $item_data['qty_display'],
 				'taxRate'       => $item_data['tax_percent'],
 				'total'         => $item_data['total'],
+				'weight'        => $item_data['weight'],
+				'dimensions'    => $item_data['dimensions'],
 			);
 		}
 

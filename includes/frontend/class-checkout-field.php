@@ -339,7 +339,7 @@ class CheckoutField {
 	 */
 	private function is_enabled(): bool {
 		$settings = $this->get_settings();
-		return ( $settings['vatSource'] ?? '' ) === 'wow-pdf-invoices-packing-slips';
+		return ! empty( $settings['enableVat'] ) && ( $settings['vatSource'] ?? '' ) === 'wow-pdf-invoices-packing-slips';
 	}
 
 	/**

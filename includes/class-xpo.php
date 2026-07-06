@@ -46,6 +46,15 @@ class Xpo {
 	}
 
 	/**
+	 * Get renew link
+	 *
+	 * @return string
+	 */
+	public static function get_renew_link() {
+		return 'https://account.wpxpo.com/checkout/?edd_license_key=' . self::get_lc_key() . '&renew=1';
+	}
+
+	/**
 	 * Get Option Value bypassing cache
 	 * Inspired By WordPress Core get_option
 	 *

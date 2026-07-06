@@ -17,7 +17,6 @@ class ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58
             'WINV_Vendor\\setasign\\Fpdi\\' => 26,
             'WINV_Vendor\\Psr\\Log\\' => 20,
             'WINV_Vendor\\Psr\\Http\\Message\\' => 29,
-            'WINV_Vendor\\Mpdf\\QrCode\\' => 24,
             'WINV_Vendor\\Mpdf\\PsrLogAwareTrait\\' => 34,
             'WINV_Vendor\\Mpdf\\PsrHttpMessageShim\\' => 36,
             'WINV_Vendor\\Mpdf\\' => 17,
@@ -37,10 +36,6 @@ class ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58
         'WINV_Vendor\\Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-message/src',
-        ),
-        'WINV_Vendor\\Mpdf\\QrCode\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/mpdf/qrcode/src',
         ),
         'WINV_Vendor\\Mpdf\\PsrLogAwareTrait\\' =>
         array (
@@ -193,12 +188,6 @@ class ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58
         'WINV_Vendor\\Mpdf\\PsrHttpMessageShim\\Uri' => __DIR__ . '/..' . '/mpdf/psr-http-message-shim/src/Uri.php',
         'WINV_Vendor\\Mpdf\\PsrLogAwareTrait\\MpdfPsrLogAwareTrait' => __DIR__ . '/..' . '/mpdf/psr-log-aware-trait/src/MpdfPsrLogAwareTrait.php',
         'WINV_Vendor\\Mpdf\\PsrLogAwareTrait\\PsrLogAwareTrait' => __DIR__ . '/..' . '/mpdf/psr-log-aware-trait/src/PsrLogAwareTrait.php',
-        'WINV_Vendor\\Mpdf\\QrCode\\Output\\Html' => __DIR__ . '/..' . '/mpdf/qrcode/src/Output/Html.php',
-        'WINV_Vendor\\Mpdf\\QrCode\\Output\\Mpdf' => __DIR__ . '/..' . '/mpdf/qrcode/src/Output/Mpdf.php',
-        'WINV_Vendor\\Mpdf\\QrCode\\Output\\Png' => __DIR__ . '/..' . '/mpdf/qrcode/src/Output/Png.php',
-        'WINV_Vendor\\Mpdf\\QrCode\\Output\\Svg' => __DIR__ . '/..' . '/mpdf/qrcode/src/Output/Svg.php',
-        'WINV_Vendor\\Mpdf\\QrCode\\QrCode' => __DIR__ . '/..' . '/mpdf/qrcode/src/QrCode.php',
-        'WINV_Vendor\\Mpdf\\QrCode\\QrCodeException' => __DIR__ . '/..' . '/mpdf/qrcode/src/QrCodeException.php',
         'WINV_Vendor\\Mpdf\\ServiceFactory' => __DIR__ . '/..' . '/mpdf/mpdf/src/ServiceFactory.php',
         'WINV_Vendor\\Mpdf\\Shaper\\Indic' => __DIR__ . '/..' . '/mpdf/mpdf/src/Shaper/Indic.php',
         'WINV_Vendor\\Mpdf\\Shaper\\Myanmar' => __DIR__ . '/..' . '/mpdf/mpdf/src/Shaper/Myanmar.php',

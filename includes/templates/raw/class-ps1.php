@@ -56,7 +56,7 @@ class Ps1 extends BaseTemplate {
 			<style>
 				@page {
 					size: auto;
-					margin: <?php $css->e( $css->page_margin( '32px', '32px', '32px', '24px' ) ); ?>;
+					margin: <?php $css->e( $css->page_margin( '8.5mm', '8.5mm', '8.5mm', '8.5mm' ) ); ?>;
 					footer: html_myFooter1;
 				}
 

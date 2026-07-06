@@ -50,7 +50,7 @@ class Dn1 extends BaseTemplate {
 			<style>
 				@page {
 					size: auto;
-					margin: <?php $css->e( $css->page_margin( '10mm', '10mm', '10mm', '10mm' ) ); ?>;
+					margin: <?php $css->e( $css->page_margin( '8.5mm', '8.5mm', '8.5mm', '8.5mm' ) ); ?>;
 				}
 
 				<?php $css->output_text_align_classes(); ?>

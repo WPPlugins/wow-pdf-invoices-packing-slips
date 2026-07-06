@@ -85,7 +85,7 @@ class Inv2 extends BaseTemplate {
 			<style>
 				@page {
 					size: auto;
-					margin: <?php $css->e( $css->page_margin( '0mm', '10mm', '0mm', '10mm' ) ); ?>;
+					margin: <?php $css->e( $css->page_margin( '5.2mm', '6.35mm', '5.2mm', '6.35mm' ) ); ?>;
 					footer: html_myFooter1;
 				}
 
@@ -132,7 +132,7 @@ class Inv2 extends BaseTemplate {
 				</div>
 			</htmlpagefooter>
 
-			<div style="background: #f6f6f6; padding: 24px 32px 16px 32px; ">
+			<div style="background: #f6f6f6; padding: 12px; ">
 				<table style="width: 100%; border-collapse: collapse;">
 					<tr>
 						<td class="winv-header-main-col">
@@ -185,7 +185,7 @@ class Inv2 extends BaseTemplate {
 								<?php endif; ?>
 								<?php if ( '' !== $store_additional ) : ?>
 									<tr>
-										<td style="max-width: 200px; padding-top: 16px; border-top: 1px solid rgba(0, 0, 0, 0.1); color: #737373;" class="winv-right fs-body-small">
+										<td style="max-width: 200px; padding-top: 16px; border-top: 1px solid #cccccc; color: #737373;" class="winv-right fs-body-small">
 											<?php echo $store_additional; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</td>
 									</tr>
@@ -306,10 +306,8 @@ class Inv2 extends BaseTemplate {
 						}
 						?>
 						<?php if ( ! empty( $all_items ) ) : ?>
-							<?php foreach ( $all_items as $item ) : ?>
-								<tr style="vertical-align: top; 
-									<?php echo count( $all_items ) > 2 ? 'border-bottom: 1px solid #dddddd;' : ''; ?>
-								">
+							<?php foreach ( $all_items as $item_index => $item ) : ?>
+								<tr style="vertical-align: top;">
 									<?php foreach ( $product_columns as $column ) : ?>
 										<?php $column_key = (string) ( $column['key'] ?? '' ); ?>
 										<td 
@@ -318,6 +316,7 @@ class Inv2 extends BaseTemplate {
 												vertical-align: middle; 
 												color: #555555; 
 												line-height: 1;
+												<?php echo $item_index + 1 < count( $all_items ) ? 'border-bottom: 1px solid #dddddd;' : ''; ?>
 											"
 											class="fs-body-small"
 										>
@@ -413,7 +412,7 @@ class Inv2 extends BaseTemplate {
 
 								<?php if ( ! empty( $flags['enableTermsConditionsNote'] ) && '' !== trim( wp_strip_all_tags( $terms_html ) ) ) : ?>
 									<tr>
-										<td style="padding-bottom: <?php echo '' !== $qr_code_html ? '8' : '0'; ?>px; border-bottom: 1px solid #dddddd;">
+										<td style="<?php echo '' !== $qr_code_html ? 'padding-bottom: 8px; border-bottom: 1px solid #dddddd;' : 'padding-bottom: 0px'; ?>">
 											<table style="width: 100%; border-collapse: collapse;">
 												<?php if ( ! empty( $terms_conditions_label ) ) : ?>
 												<tr>

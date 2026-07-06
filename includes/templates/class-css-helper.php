@@ -145,6 +145,26 @@ final class CssHelper {
 	}
 
 	/**
+	 * Build a border declaration for logical inline start.
+	 *
+	 * @param string $value CSS value.
+	 * @return string
+	 */
+	public function border_start( $value ) {
+		return $this->declaration( 'border-' . $this->inline_start(), $value );
+	}
+
+	/**
+	 * Build a border declaration for logical inline end.
+	 *
+	 * @param string $value CSS value.
+	 * @return string
+	 */
+	public function border_end( $value ) {
+		return $this->declaration( 'border-' . $this->inline_end(), $value );
+	}
+
+	/**
 	 * Build text-align declaration for logical inline start.
 	 *
 	 * @return string
