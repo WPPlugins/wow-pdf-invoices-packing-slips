@@ -31,6 +31,7 @@ final class CacheCleanup {
 	 */
 	public static function register_hooks(): void {
 		add_action( self::CLEANUP_HOOK, array( TempDirs::class, 'cleanup_attachments' ) );
+		add_action( self::CLEANUP_HOOK, array( TempDirs::class, 'cleanup_bulk_export' ) );
 	}
 
 	/**

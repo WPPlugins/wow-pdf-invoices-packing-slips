@@ -4,7 +4,7 @@ Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, shipping l
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -265,6 +265,12 @@ This plugin uses [IPInfo](https://ipinfo.io/) to determine the user’s country 
 
 == Changelog ==
 
+= 1.0.5 - 30 Jul 2026 =
+* Fix: Reduced generated invoice file size for faster loading and lower storage usage.
+* Fix: Bulk export now auto-cleans stale/orphaned files, preventing unnecessary disk usage buildup.
+* Fix: Free line items no longer duplicate in the main product table when using WholeSaleX "Buy X Get Y" campaigns, keeping order totals accurate.
+* Fix: Resolved bulk export getting stuck/frozen on large order batches, improving export success rate.
+
 = 1.0.4 - 06 Jul 2026 =
 * New: Templates for all documents.
 * Fix: Plugin size optimization.
@@ -280,8 +286,5 @@ This plugin uses [IPInfo](https://ipinfo.io/) to determine the user’s country 
 = 1.0.1 - 15 Jun 2026 =
 * New: Added support for customer VAT/Tax numbers.
 * Fix: Style fixes.
-
-= 1.0.0 - 04 Jun 2026 =
-* New: Initial release.
 
 [View the changelogs for older versions.](https://bitbucket.org/wpstabon/wow-pdf-invoices-packing-slips/src/release/changelog.txt)

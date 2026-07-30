@@ -11,6 +11,7 @@ use WINV\Includes\Documents\BulkExportPdfCombiner;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Utils\Flags;
+use WINV\Includes\Utils\Logger;
 use WP_Error;
 use WP_REST_Request;
 
@@ -156,6 +157,11 @@ class BulkExportRest extends BaseRest {
 		$current_job_id = $this->get_current_job_id();
 		$current_job    = $current_job_id ? self::get_job_state( $current_job_id ) : null;
 
+		if ( $this->is_stale_active_job( $current_job ) ) {
+			self::reset_job_state( $current_job );
+			$current_job = null;
+		}
+
 		if ( ! empty( $current_job ) && $this->is_active_status( $current_job['status'] ?? '' ) ) {
 			return new WP_Error( 'bulk_export_in_progress', __( 'A bulk export is already in progress.', 'wow-pdf-invoices-packing-slips' ), array( 'status' => 409 ) );
 		}
@@ -199,6 +205,9 @@ class BulkExportRest extends BaseRest {
 			if ( ! $this->user_owns_job( $job ) ) {
 				$this->clear_current_job_id();
 				$job = null;
+			} elseif ( $this->is_stale_active_job( $job ) ) {
+				self::reset_job_state( $job );
+				$job = null;
 			} elseif ( 'cancelled' === ( $job['status'] ?? '' ) ) {
 				$this->clear_current_job_id();
 				$job = null;
@@ -223,6 +232,25 @@ class BulkExportRest extends BaseRest {
 		$job = $this->get_owned_job_or_error( $request->get_param( 'job_id' ) );
 		if ( is_wp_error( $job ) ) {
 			return $job;
+		}
+
+		if ( $this->is_stale_active_job( $job ) ) {
+			self::update_job_state(
+				$job['job_id'],
+				array(
+					'status'       => 'failed',
+					'errors'       => array(
+						array(
+							'orderId' => 0,
+							'message' => __( 'The bulk export stopped unexpectedly. Please try again.', 'wow-pdf-invoices-packing-slips' ),
+						),
+					),
+					'updated_at'   => time(),
+					'completed_at' => time(),
+				)
+			);
+			$this->clear_current_job_id_for_user( (int) ( $job['user_id'] ?? 0 ), $job['job_id'] );
+			$job = self::get_job_state( $job['job_id'] );
 		}
 
 		return rest_ensure_response(
@@ -517,7 +545,7 @@ class BulkExportRest extends BaseRest {
 			}
 
 			if ( self::should_combine_documents( $job ) ) {
-				$combined = BulkExportPdfCombiner::combine(
+				$combined       = BulkExportPdfCombiner::combine(
 					$documents,
 					array(
 						'doc_type'      => (string) $job['doc_type'],
@@ -566,7 +594,16 @@ class BulkExportRest extends BaseRest {
 					'completed_at' => time(),
 				)
 			);
-		} catch ( \Exception $exception ) {
+		} catch ( \Throwable $exception ) {
+			Logger::log_exception(
+				'Bulk export job failed.',
+				$exception,
+				array(
+					'source' => __METHOD__,
+					'job_id' => $job_id,
+				)
+			);
+
 			self::update_job_state(
 				$job_id,
 				array(
@@ -826,6 +863,22 @@ class BulkExportRest extends BaseRest {
 	 */
 	private function is_active_status( $status ) {
 		return in_array( $status, array( 'queued', 'pending', 'processing', 'cancelling' ), true );
+	}
+
+	/**
+	 * Check whether an active job has no queued or running action.
+	 *
+	 * @param array<string, mixed>|null $job Job state.
+	 * @return bool
+	 */
+	private function is_stale_active_job( $job ) {
+		if ( ! is_array( $job ) || ! $this->is_active_status( $job['status'] ?? '' ) || ! function_exists( 'as_has_scheduled_action' ) ) {
+			return false;
+		}
+
+		$job_id = sanitize_key( (string) ( $job['job_id'] ?? '' ) );
+
+		return '' !== $job_id && ! as_has_scheduled_action( self::ACTION_HOOK, array( $job_id ), self::ACTION_GROUP );
 	}
 
 	/**

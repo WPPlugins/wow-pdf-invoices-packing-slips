@@ -506,11 +506,15 @@ class OrderHelper {
 	/**
 	 * Get a thumbnail URL for a product.
 	 *
+	 * Uses a small dedicated PDF thumbnail size (registered in Init) instead of
+	 * the site's global 'thumbnail' setting, which can be arbitrarily large and
+	 * bloats the generated PDF file size.
+	 *
 	 * @param mixed  $product Product object.
 	 * @param string $size Image size.
 	 * @return string
 	 */
-	public static function get_product_image_url( $product, $size = 'thumbnail' ) {
+	public static function get_product_image_url( $product, $size = 'winv_pdf_product_thumb' ) {
 		if ( ! $product || ! method_exists( $product, 'get_image_id' ) || ! function_exists( 'wp_get_attachment_image_url' ) ) {
 			return '';
 		}
@@ -521,7 +525,48 @@ class OrderHelper {
 			return '';
 		}
 
-		return esc_url_raw( (string) wp_get_attachment_image_url( $image_id, $size ) );
+		$url = wp_get_attachment_image_url( $image_id, $size );
+
+		// If the small size hasn't been generated yet (image uploaded before this size was registered), create it now.
+		if ( 'winv_pdf_product_thumb' === $size && function_exists( 'image_get_intermediate_size' ) && ! image_get_intermediate_size( $image_id, $size ) ) {
+			$regenerated = self::maybe_generate_pdf_thumb( $image_id );
+			if ( $regenerated ) {
+				$url = wp_get_attachment_image_url( $image_id, $size );
+			}
+		}
+
+		return esc_url_raw( (string) $url );
+	}
+
+	/**
+	 * Generate the small PDF product thumbnail size on demand for an existing attachment.
+	 *
+	 * @param int $image_id Attachment ID.
+	 * @return bool True on success.
+	 */
+	private static function maybe_generate_pdf_thumb( int $image_id ): bool {
+		if ( ! function_exists( 'wp_get_image_editor' ) ) {
+			return false;
+		}
+
+		if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+		}
+
+		$file = get_attached_file( $image_id );
+
+		if ( ! $file || ! file_exists( $file ) ) {
+			return false;
+		}
+
+		$metadata = wp_generate_attachment_metadata( $image_id, $file );
+
+		if ( is_array( $metadata ) ) {
+			wp_update_attachment_metadata( $image_id, $metadata );
+			return isset( $metadata['sizes']['winv_pdf_product_thumb'] );
+		}
+
+		return false;
 	}
 
 	/**
@@ -819,6 +864,11 @@ class OrderHelper {
 
 		foreach ( $items as $item ) {
 			if ( ! $item instanceof WC_Order_Item_Product ) {
+				continue;
+			}
+
+			// Free items (e.g. Buy X Get Y gifts) are reported separately via get_free_line_items().
+			if ( (float) $item->get_subtotal() <= 0 && (float) $item->get_total() <= 0 ) {
 				continue;
 			}
 

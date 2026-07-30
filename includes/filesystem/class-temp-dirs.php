@@ -217,6 +217,68 @@ final class TempDirs {
 	}
 
 	/**
+	 * Scan the bulk-export directory and delete stale zip files and job directories.
+	 *
+	 * @param int $max_age_seconds Max age in seconds.
+	 * @return int Number of deleted files and directories.
+	 */
+	public static function cleanup_bulk_export( int $max_age_seconds = 3 * DAY_IN_SECONDS ): int {
+		$bulk_export = self::ensure_subdir( 'bulk-export' );
+
+		if ( ! is_dir( $bulk_export ) || ! is_readable( $bulk_export ) ) {
+			return 0;
+		}
+
+		$deleted = 0;
+		$cutoff  = time() - max( 0, $max_age_seconds );
+
+		foreach ( new \DirectoryIterator( $bulk_export ) as $entry ) {
+			if ( $entry->isDot() ) {
+				continue;
+			}
+
+			$path = $entry->getPathname();
+
+			if ( $entry->isFile() ) {
+				$mtime         = $entry->getMTime();
+				$should_delete = ! $entry->isReadable() || $mtime <= $cutoff;
+
+				if ( $should_delete && self::delete_cache( $path ) ) {
+					++$deleted;
+				}
+
+				continue;
+			}
+
+			if ( $entry->isDir() && $entry->getMTime() <= $cutoff && self::delete_directory( $path ) ) {
+				++$deleted;
+			}
+		}
+
+		return $deleted;
+	}
+
+	/**
+	 * Recursively delete a directory and its contents.
+	 *
+	 * @param string $path Directory path.
+	 * @return bool
+	 */
+	private static function delete_directory( string $path ): bool {
+		if ( ! is_dir( $path ) ) {
+			return false;
+		}
+
+		$filesystem = self::filesystem();
+
+		if ( ! $filesystem ) {
+			return false;
+		}
+
+		return $filesystem->delete( $path, true );
+	}
+
+	/**
 	 * Check if a directory has no non-dot entries.
 	 *
 	 * @param string $path Directory path.

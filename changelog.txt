@@ -1,1 +1,2 @@
-coming soon
+= 1.0.0 - 04 Jun 2026 =
+* New: Initial release.

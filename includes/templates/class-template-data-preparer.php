@@ -56,7 +56,7 @@ class TemplateDataPreparer {
 		$brand_color = sanitize_hex_color( $data['brandColor'] ?? '' );
 		$brand_color = $brand_color ? $brand_color : '#202020';
 
-		$layout = strtolower( (string) ( $data['layout'] ?? 'a4' ) );
+		$layout          = strtolower( (string) ( $data['layout'] ?? 'a4' ) );
 		$allowed_layouts = 'sl' === $type ? array( 'a4', 'a5', 'letter', 'custom' ) : array( 'a4', 'a5', 'letter' );
 		if ( ! in_array( $layout, $allowed_layouts, true ) ) {
 			$layout = 'a4';
@@ -253,7 +253,7 @@ class TemplateDataPreparer {
 	/**
 	 * Build normalized VAT settings.
 	 *
-	 * @param array $data Template settings.
+	 * @param array  $data Template settings.
 	 * @param string $type Document type.
 	 * @return array
 	 */
@@ -1001,6 +1001,11 @@ class TemplateDataPreparer {
 
 		foreach ( $items as $item ) {
 			if ( ! $item instanceof WC_Order_Item_Product ) {
+				continue;
+			}
+
+			// Free items (e.g. Buy X Get Y gifts) are reported separately via freeLineItems.
+			if ( (float) $item->get_subtotal() <= 0 && (float) $item->get_total() <= 0 ) {
 				continue;
 			}
 

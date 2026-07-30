@@ -64,6 +64,7 @@ class Init {
 				FontDownloader::maybe_queue_download();
 				CacheCleanup::register_hooks();
 				CacheCleanup::maybe_schedule_cleanup();
+				add_image_size( 'winv_pdf_product_thumb', 60, 60, true );
 			}
 		);
 
