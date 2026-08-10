@@ -1,2 +1,6 @@
+= 1.0.1 - 15 Jun 2026 =
+* New: Added support for customer VAT/Tax numbers.
+* Fix: Style fixes.
+
 = 1.0.0 - 04 Jun 2026 =
 * New: Initial release.

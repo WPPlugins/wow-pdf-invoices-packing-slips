@@ -68,8 +68,8 @@ final class Flags {
 	 * @return boolean
 	 */
 	public static function is_pro_active() {
-		// return Xpo::is_lc_active();
-		return true;
+		return Xpo::is_lc_active();
+		// return true;
 	}
 
 	/**
