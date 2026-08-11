@@ -4,7 +4,7 @@ Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, shipping l
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -264,6 +264,9 @@ Developed by [WPXPO](https://www.wpxpo.com). [Contribute to WowInvoice on Bitbuc
 This plugin uses [IPInfo](https://ipinfo.io/) to determine the user’s country only for analytics purposes. The request is made only after the user gives consent (e.g., admin notice banner, plugin deactivation survey). Only the country code is logged for analytics.
 
 == Changelog ==
+
+= 1.0.7 - 11 Aug 2026 =
+* New: Partial payments support (Acowebs, WooCommerce Deposits, YITH WooCommerce Deposits).
 
 = 1.0.6 - 10 Aug 2026 =
 * Fix: Performance improvements.

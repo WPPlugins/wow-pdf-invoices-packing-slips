@@ -18,6 +18,7 @@ use WINV\Includes\Documents\Abstracts\NumberedDocument;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Makers\MpdfMaker;
+use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
 
 defined( 'ABSPATH' ) || exit;
@@ -638,6 +639,7 @@ final class DocumentService {
 					'order'  => (int) $order->get_id(),
 					'mtime'  => $mtime,
 					'locale' => $locale,
+					'pro'    => Flags::is_pro_or_previewing(),
 				)
 			)
 		);

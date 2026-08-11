@@ -13,6 +13,7 @@ use WINV\Includes\Documents\DocumentVerification;
 use WINV\Includes\Frontend\CheckoutField;
 use WINV\Includes\Frontend\FrontendDownload;
 use WINV\Includes\Integrations\DocumentNotificationManager;
+use WINV\Includes\Integrations\PartialPaymentDates;
 use WINV\Includes\Utils\Logger;
 use WINV\Includes\Utils\Options;
 use WINV\Includes\Utils\Notice;
@@ -74,6 +75,7 @@ class Init {
 		new EmailDownloadButton();
 		new EmailPlaceholders();
 		new DocumentNotificationManager();
+		new PartialPaymentDates();
 		new Hooks();
 		DocumentVerification::init();
 		Logger::get_instance();

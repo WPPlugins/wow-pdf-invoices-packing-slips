@@ -9,7 +9,9 @@ use WINV\Includes\DB;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\OrderMeta;
+use WINV\Includes\Integrations\PartialPayments;
 use WINV\Includes\Integrations\Vat;
+use WINV\Includes\Utils\DateTimeFormatter;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
 
@@ -52,6 +54,7 @@ class TemplateDataPreparer {
 		$store           = $db->get_store_data();
 		$labels          = self::build_invoice_labels( $data );
 		$product_sorting = OrderMeta::normalize_product_sorting( $data['productSorting'] ?? '' );
+		$totals_data     = OrderHelper::get_totals_data( $order );
 
 		$brand_color = sanitize_hex_color( $data['brandColor'] ?? '' );
 		$brand_color = $brand_color ? $brand_color : '#202020';
@@ -85,6 +88,8 @@ class TemplateDataPreparer {
 		$barcode_code               = Flags::is_pro_or_previewing() ? $order_number : '';
 		$terms_html                 = Flags::is_pro_or_previewing() ? self::render_rich_text( $data['termsConditionsNoteText'] ?? '' ) : '';
 		$footer_html                = Flags::is_pro_or_previewing() ? self::render_rich_text( self::get_store_value( $store, $data, 'footer' ) ) : '';
+		$product_meta_config       = self::normalize_meta_config( $data['productMeta'] ?? array() );
+		$items                     = self::build_items( $order, $flags, $product_meta_config, $product_sorting );
 
 		return array(
 			'header_text'     => $data['headerText'],
@@ -122,17 +127,12 @@ class TemplateDataPreparer {
 			'order_number'    => $order_number,
 			'payment_method'  => $payment_method,
 			'product_sorting' => $product_sorting,
-			'product_columns' => self::build_product_columns( $type, $flags, $labels ),
-			'items'           => self::build_items(
-				$order,
-				$flags,
-				self::normalize_meta_config( $data['productMeta'] ?? array() ),
-				$product_sorting
-			),
+			'product_columns' => self::build_product_columns( $type, $flags, $labels, $items ),
+			'items'           => $items,
 			'freeLineItems'   => self::build_free_line_items(
 				$order,
 				$flags,
-				self::normalize_meta_config( $data['productMeta'] ?? array() ),
+				$product_meta_config,
 				$product_sorting
 			),
 			'store_profile'   => self::build_store_profile(
@@ -157,7 +157,7 @@ class TemplateDataPreparer {
 				self::normalize_meta_config( $data['customerMeta'] ?? array() )
 			),
 			'terms_html'      => $terms_html,
-			'totals'          => self::build_totals( $order, $flags, $labels ),
+			'totals'          => self::build_totals( $order, $flags, $labels, $type, $totals_data ),
 		);
 	}
 
@@ -210,6 +210,7 @@ class TemplateDataPreparer {
 			'itemAmountLabel'          => self::get_label( $data, 'itemAmountLabel' ),
 			'itemDiscountLabel'        => self::get_label( $data, 'itemDiscountLabel' ),
 			'itemAfterDiscountLabel'   => self::get_label( $data, 'itemAfterDiscountLabel' ),
+			'itemDepositAmountLabel'   => self::get_label( $data, 'itemDepositAmountLabel', __( 'Deposit Amount', 'wow-pdf-invoices-packing-slips' ) ),
 			'itemQuantityLabel'        => self::get_label( $data, 'itemQuantityLabel' ),
 			'itemTaxLabel'             => self::get_label( $data, 'itemTaxLabel' ),
 			'itemTotalLabel'           => self::get_label( $data, 'itemTotalLabel' ),
@@ -219,6 +220,9 @@ class TemplateDataPreparer {
 			'shippingLabel'            => self::get_label( $data, 'shippingLabel' ),
 			'orderPaidByCustomerLabel' => self::get_label( $data, 'orderPaidByCustomerLabel' ),
 			'refundLabel'              => self::get_label( $data, 'refundLabel' ),
+			'depositPaymentLabel'      => self::get_label( $data, 'depositPaymentLabel', __( 'Deposit Payment', 'wow-pdf-invoices-packing-slips' ) ),
+			'finalPaymentLabel'        => self::get_label( $data, 'finalPaymentLabel', __( 'Final Payment', 'wow-pdf-invoices-packing-slips' ) ),
+			'balanceDueLabel'          => self::get_label( $data, 'balanceDueLabel', __( 'Balance Due', 'wow-pdf-invoices-packing-slips' ) ),
 			'totalLabel'               => self::get_label( $data, 'totalLabel' ),
 			'orderNoteLabel'           => self::get_label( $data, 'orderNoteLabel' ),
 			'termsConditionsLabel'     => self::get_label( $data, 'termsConditionsLabel' ),
@@ -706,9 +710,10 @@ class TemplateDataPreparer {
 	 * @param string $doc_type Document type.
 	 * @param array  $flags Enabled flags.
 	 * @param array  $labels Configured labels.
+	 * @param array  $items Prepared line items.
 	 * @return array
 	 */
-	private static function build_product_columns( $doc_type, array $flags, array $labels ) {
+	private static function build_product_columns( $doc_type, array $flags, array $labels, array $items = array() ) {
 		$column_weights = array(
 			'image'         => 8,
 			'description'   => 30,
@@ -718,6 +723,7 @@ class TemplateDataPreparer {
 			'amount'        => 14,
 			'discount'      => 10,
 			'afterDiscount' => 14,
+			'depositAmount' => 14,
 			'qty'           => 8,
 			'tax'           => 10,
 			'total'         => 14,
@@ -794,6 +800,13 @@ class TemplateDataPreparer {
 			);
 		}
 
+		if ( 'inv' === $doc_type && ! empty( $flags['enableDepositAmount'] ) && Flags::is_pro_or_previewing() && self::items_have_deposit_amount( $items ) ) {
+			$product_columns[] = array(
+				'key'   => 'depositAmount',
+				'label' => $labels['itemDepositAmountLabel'],
+			);
+		}
+
 		$product_columns[] = array(
 			'key'   => 'qty',
 			'label' => $labels['itemQuantityLabel'],
@@ -829,6 +842,22 @@ class TemplateDataPreparer {
 		unset( $product_column );
 
 		return $product_columns;
+	}
+
+	/**
+	 * Check whether any prepared item has a deposit amount.
+	 *
+	 * @param array $items Prepared line items.
+	 * @return bool
+	 */
+	private static function items_have_deposit_amount( array $items ) {
+		foreach ( $items as $item ) {
+			if ( '' !== trim( (string) ( $item['deposit_amount'] ?? '' ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -1014,9 +1043,9 @@ class TemplateDataPreparer {
 			$product_image_url = $item_data['image_url'];
 
 			$prepared_items[] = array(
-				'after_discount'   => OrderHelper::format_money( $item->get_quantity() > 0 ? $item->get_total() / $item->get_quantity() : $item->get_total(), $order ),
-				'amount'           => OrderHelper::format_money( $item->get_quantity() > 0 ? $item->get_subtotal() / $item->get_quantity() : $item->get_subtotal(), $order ),
-				'discount_percent' => OrderHelper::format_percent( $item->get_subtotal() > 0 ? ( ( $item->get_subtotal() - $item->get_total() ) / $item->get_subtotal() ) * 100 : 0 ),
+				'after_discount'   => $item_data['after_discount'],
+				'amount'           => $item_data['amount'],
+				'discount_percent' => $item_data['discount_percent'],
 				'dimensions'       => self::get_product_dimensions_display( $product ),
 				'image_url'        => $product_image_url,
 				'name'             => $item_data['name'],
@@ -1024,7 +1053,8 @@ class TemplateDataPreparer {
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
 				'tax_percent'      => $item_data['tax_percent'],
-				'total'            => OrderHelper::format_money( $item->get_total() + $item->get_total_tax(), $order ),
+				'total'            => $item_data['total'],
+				'deposit_amount'   => $item_data['deposit_amount'],
 				'variation'        => $item_data['variation'],
 				'weight'           => self::get_product_weight_display( $product ),
 				'show_image_badge' => empty( $product_image_url ) && ! empty( $flags['enableProductImage'] ),
@@ -1065,9 +1095,9 @@ class TemplateDataPreparer {
 			$product_image_url = $item_data['image_url'];
 
 			$prepared_items[] = array(
-				'after_discount'   => OrderHelper::format_money( $item->get_quantity() > 0 ? $item->get_total() / $item->get_quantity() : $item->get_total(), $order ),
-				'amount'           => OrderHelper::format_money( $item->get_quantity() > 0 ? $item->get_subtotal() / $item->get_quantity() : $item->get_subtotal(), $order ),
-				'discount_percent' => OrderHelper::format_percent( $item->get_subtotal() > 0 ? ( ( $item->get_subtotal() - $item->get_total() ) / $item->get_subtotal() ) * 100 : 0 ),
+				'after_discount'   => $item_data['after_discount'],
+				'amount'           => $item_data['amount'],
+				'discount_percent' => $item_data['discount_percent'],
 				'dimensions'       => self::get_product_dimensions_display( $product ),
 				'image_url'        => $product_image_url,
 				'name'             => $item_data['name'],
@@ -1075,7 +1105,7 @@ class TemplateDataPreparer {
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
 				'tax_percent'      => $item_data['tax_percent'],
-				'total'            => OrderHelper::format_money( $item->get_total() + $item->get_total_tax(), $order ),
+				'total'            => $item_data['total'],
 				'variation'        => $item_data['variation'],
 				'weight'           => self::get_product_weight_display( $product ),
 				'show_image_badge' => empty( $product_image_url ) && ! empty( $flags['enableProductImage'] ),
@@ -1202,10 +1232,12 @@ class TemplateDataPreparer {
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
 	 * @param array                    $flags Enabled flags.
 	 * @param array                    $labels Configured labels.
+	 * @param string                   $type Document type.
+	 * @param array|null               $totals_data Precomputed totals data.
 	 * @return array
 	 */
-	private static function build_totals( $order, array $flags, array $labels ) {
-		$totals_data = OrderHelper::get_totals_data( $order );
+	private static function build_totals( $order, array $flags, array $labels, $type, array $totals_data = null ) {
+		$totals_data = null === $totals_data ? OrderHelper::get_totals_data( $order ) : $totals_data;
 		$subtotal    = $totals_data['subtotal'];
 		$discount    = $totals_data['discount'];
 		$shipping    = $totals_data['shipping'];
@@ -1214,6 +1246,18 @@ class TemplateDataPreparer {
 		$total       = $totals_data['total'];
 		$refunded    = $totals_data['refunded'];
 		$paid        = $totals_data['paid'];
+		$is_invoice  = 'inv' === $type;
+
+		// Resolved (parent-fallback) partial-payment data — a WooCommerce
+		// Deposits follow-up (balance) order invoiced on its own carries no
+		// deposit meta itself, so its breakdown is read from its parent (see
+		// PartialPayments::get_deposit_owner()).
+		$resolved            = PartialPayments::get_resolved_data( $order );
+		$has_partial_payment = $is_invoice && '' !== (string) ( $resolved['provider'] ?? '' );
+		$is_final            = $has_partial_payment && ! empty( $resolved['is_final'] );
+		$deposit_amount      = $is_final ? (float) $resolved['previous_paid'] : (float) $resolved['paid'];
+		$final_amount        = $is_final ? (float) $resolved['current_paid'] : 0.0;
+		$balance_due         = (float) $resolved['remaining'];
 
 		$totals = array();
 
@@ -1274,6 +1318,38 @@ class TemplateDataPreparer {
 				'key'   => 'total',
 				'label' => $labels['totalLabel'],
 				'value' => OrderHelper::format_money( $total, $order ),
+			);
+		}
+
+		// Line items always show the full (non-partial) price, so the
+		// breakdown below Total is what carries the deposit/final/balance
+		// story: how much of that full price has been paid, and what's left.
+		if ( Flags::is_pro_or_previewing() && $has_partial_payment && ! empty( $flags['enablePartialPayment'] ) ) {
+			if ( $deposit_amount > 0 ) {
+				$deposit_paid_date = DateTimeFormatter::format_date_string( PartialPayments::get_deposit_paid_date( $order ) );
+
+				$totals[] = array(
+					'label' => '' !== $deposit_paid_date
+						? sprintf( '%s (%s)', $labels['depositPaymentLabel'], $deposit_paid_date )
+						: $labels['depositPaymentLabel'],
+					'value' => OrderHelper::format_money( -$deposit_amount, $order ),
+				);
+			}
+
+			if ( $is_final && $final_amount > 0 ) {
+				$balance_paid_date = DateTimeFormatter::format_date_string( PartialPayments::get_balance_paid_date( $order ) );
+
+				$totals[] = array(
+					'label' => '' !== $balance_paid_date
+						? sprintf( '%s (%s)', $labels['finalPaymentLabel'], $balance_paid_date )
+						: $labels['finalPaymentLabel'],
+					'value' => OrderHelper::format_money( -$final_amount, $order ),
+				);
+			}
+
+			$totals[] = array(
+				'label' => $labels['balanceDueLabel'],
+				'value' => OrderHelper::format_money( $balance_due, $order ),
 			);
 		}
 

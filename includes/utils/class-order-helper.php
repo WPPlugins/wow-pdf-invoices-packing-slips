@@ -9,6 +9,7 @@ use WC_Order_Refund;
 use WINV\Includes\DB;
 use WINV\Includes\Documents\OrderMeta;
 use WINV\Includes\Integrations\Vat;
+use WINV\Includes\Integrations\PartialPayments;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -401,28 +402,53 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_totals_data( $order ) {
-		$subtotal = method_exists( $order, 'get_subtotal' ) ? (float) $order->get_subtotal() : 0;
-		$discount = method_exists( $order, 'get_discount_total' ) ? (float) $order->get_discount_total() : 0;
-		$tax      = method_exists( $order, 'get_total_tax' ) ? (float) $order->get_total_tax() : 0;
-		$shipping = method_exists( $order, 'get_shipping_total' ) ? (float) $order->get_shipping_total() : 0;
-		$fees     = self::get_fee_totals_data( $order );
-		$total    = method_exists( $order, 'get_total' ) ? (float) $order->get_total() : 0;
-		$refunded = method_exists( $order, 'get_total_refunded' ) ? (float) $order->get_total_refunded() : 0;
-		$paid     = 0.0;
+		$subtotal    = method_exists( $order, 'get_subtotal' ) ? (float) $order->get_subtotal() : 0;
+		$discount    = method_exists( $order, 'get_discount_total' ) ? (float) $order->get_discount_total() : 0;
+		$tax         = method_exists( $order, 'get_total_tax' ) ? (float) $order->get_total_tax() : 0;
+		$shipping    = method_exists( $order, 'get_shipping_total' ) ? (float) $order->get_shipping_total() : 0;
+		$fees        = self::get_fee_totals_data( $order );
+		$order_total = method_exists( $order, 'get_total' ) ? (float) $order->get_total() : 0;
+		$refunded    = method_exists( $order, 'get_total_refunded' ) ? (float) $order->get_total_refunded() : 0;
+		// Resolved (parent-fallback): a WooCommerce Deposits follow-up
+		// (balance) order invoiced on its own carries no deposit meta itself
+		// and its own total is just the remaining-balance amount, not the
+		// real order value — resolve via its parent the same way line items
+		// do (see PartialPayments::get_line_item_full_amount()).
+		$partial_payment_data = PartialPayments::get_resolved_data( $order );
+		$total                = '' !== $partial_payment_data['provider'] ? max( $order_total, (float) $partial_payment_data['total'] ) : $order_total;
+		$paid                 = 0.0;
 
-		if ( method_exists( $order, 'is_paid' ) && $order->is_paid() ) {
+		// Some providers (WooCommerce Deposits) scale the order's own item
+		// totals down to just the deposit portion, which is why $total above
+		// can end up larger than $order_total — reconstructed from the
+		// items' real full price. Subtotal needs the same adjustment, or it
+		// would show the scaled (deposit) amount while the item rows and
+		// Total both show the real price.
+		if ( '' !== $partial_payment_data['provider'] && $total > $order_total ) {
+			$subtotal += ( $total - $order_total );
+		}
+
+		if ( '' !== $partial_payment_data['provider'] && $partial_payment_data['paid'] > 0 ) {
+			$paid = $partial_payment_data['paid'];
+		} elseif ( method_exists( $order, 'is_paid' ) && $order->is_paid() ) {
 			$paid = max( 0, $total - $refunded );
 		}
 
 		return array(
-			'subtotal' => $subtotal,
-			'discount' => $discount,
-			'tax'      => $tax,
-			'shipping' => $shipping,
-			'fees'     => $fees,
-			'total'    => $total,
-			'refunded' => $refunded,
-			'paid'     => $paid,
+			'subtotal'                      => $subtotal,
+			'discount'                      => $discount,
+			'tax'                           => $tax,
+			'shipping'                      => $shipping,
+			'fees'                          => $fees,
+			'total'                         => $total,
+			'refunded'                      => $refunded,
+			'paid'                          => $paid,
+			'partial_payment'               => $partial_payment_data['paid'],
+			'partial_payment_remaining'     => $partial_payment_data['remaining'],
+			'partial_payment_provider'      => $partial_payment_data['provider'],
+			'partial_payment_previous_paid' => (float) $partial_payment_data['previous_paid'],
+			'partial_payment_current_paid'  => (float) $partial_payment_data['current_paid'],
+			'partial_payment_is_final'      => (bool) $partial_payment_data['is_final'],
 		);
 	}
 
@@ -467,14 +493,29 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_line_item_data( WC_Order_Item_Product $item, $order ) {
-		$qty                 = (float) $item->get_quantity();
-		$line_subtotal       = (float) $item->get_subtotal();
-		$line_total          = (float) $item->get_total();
-		$line_tax            = (float) $item->get_total_tax();
+		$qty           = (float) $item->get_quantity();
+		$line_subtotal = (float) $item->get_subtotal();
+		$line_total    = (float) $item->get_total();
+		$line_tax      = (float) $item->get_total_tax();
+
+		// Some providers (WooCommerce Deposits) store the item's own
+		// get_total()/get_subtotal() as just the deposit portion, not the
+		// product's real price — show the real price on the row, with the
+		// deposit amount called out separately via the deposit_amount field
+		// below, rather than making the row look like the product itself
+		// only costs the deposit amount.
+		$full_amount = PartialPayments::get_line_item_full_amount( $item );
+
+		if ( $full_amount > 0 ) {
+			$line_subtotal = $full_amount;
+			$line_total    = $full_amount;
+		}
+
 		$unit_amount         = $qty > 0 ? $line_subtotal / $qty : $line_subtotal;
 		$after_discount      = $qty > 0 ? $line_total / $qty : $line_total;
 		$discount_percentage = $line_subtotal > 0 ? ( ( $line_subtotal - $line_total ) / $line_subtotal ) * 100 : 0;
 		$tax_percentage      = $line_total > 0 ? ( $line_tax / $line_total ) * 100 : 0;
+		$deposit_amount      = PartialPayments::get_line_item_deposit_amount( $item );
 		$product             = $item->get_product();
 		$variation_html      = wc_display_item_meta(
 			$item,
@@ -495,6 +536,7 @@ class OrderHelper {
 			'amount'           => self::format_money( $unit_amount, $order, true ),
 			'discount_percent' => self::format_percent( $discount_percentage ),
 			'after_discount'   => self::format_money( $after_discount, $order, true ),
+			'deposit_amount'   => $deposit_amount > 0 ? self::format_money( $deposit_amount, $order, true ) : '',
 			'qty_display'      => self::format_quantity( $qty ),
 			'tax_percent'      => self::format_percent( $tax_percentage ),
 			'total'            => self::format_money( $line_total + $line_tax, $order, true ),
@@ -633,6 +675,21 @@ class OrderHelper {
 				)
 			)
 		);
+	}
+
+	/**
+	 * Get the deposit amount paid so far from a totals array, mirroring
+	 * TemplateDataPreparer::build_totals() — before the balance is paid this
+	 * is the amount paid so far, once final it's what was paid before the
+	 * final/balance installment.
+	 *
+	 * @param array $totals Totals data from get_totals_data().
+	 * @return float
+	 */
+	private static function get_partial_payment_deposit_amount( array $totals ) {
+		return ! empty( $totals['partial_payment_is_final'] )
+			? (float) $totals['partial_payment_previous_paid']
+			: (float) $totals['partial_payment'];
 	}
 
 	/**
@@ -775,31 +832,51 @@ class OrderHelper {
 		);
 
 		return array(
-			'id'              => $identity['order_id'],
-			'docId'           => $identity['id'],
-			'orderNumber'     => $identity['order_number'],
-			'invoiceNumber'   => $identity['invoice_number'],
-			'invoiceDate'     => $identity['invoice_date'],
-			'billingName'     => $billing_name,
-			'billingCompany'  => $company,
-			'billingEmail'    => $email,
-			'dateCreated'     => $identity['date_created'],
-			'orderDate'       => $identity['order_date'],
-			'paymentMethod'   => $payment_method,
-			'billingAddress'  => $billing_address,
-			'billingPhone'    => $billing_phone,
-			'billingTaxId'    => $billing_tax_id,
-			'shippingName'    => $shipping_name,
-			'shippingAddress' => $shipping_address,
-			'shippingPhone'   => $shipping_phone,
-			'shippingTaxId'   => $shipping_tax_id,
-			'items'           => self::get_preview_items( $order ),
-			'freeLineItems'   => self::get_free_line_items( $order ),
-			'subtotal'        => self::format_money( $totals['subtotal'], $order, true ),
-			'discount'        => self::format_money( $totals['discount'], $order, true ),
-			'tax'             => self::format_money( $totals['tax'], $order, true ),
-			'shippingAmount'  => self::format_money( $totals['shipping'], $order, true ),
-			'fees'            => array_map(
+			'id'                    => $identity['order_id'],
+			'docId'                 => $identity['id'],
+			'orderNumber'           => $identity['order_number'],
+			'invoiceNumber'         => $identity['invoice_number'],
+			'invoiceDate'           => $identity['invoice_date'],
+			'billingName'           => $billing_name,
+			'billingCompany'        => $company,
+			'billingEmail'          => $email,
+			'dateCreated'           => $identity['date_created'],
+			'orderDate'             => $identity['order_date'],
+			'paymentMethod'         => $payment_method,
+			'billingAddress'        => $billing_address,
+			'billingPhone'          => $billing_phone,
+			'billingTaxId'          => $billing_tax_id,
+			'shippingName'          => $shipping_name,
+			'shippingAddress'       => $shipping_address,
+			'shippingPhone'         => $shipping_phone,
+			'shippingTaxId'         => $shipping_tax_id,
+			'items'                 => self::get_preview_items( $order ),
+			'freeLineItems'         => self::get_free_line_items( $order ),
+			'subtotal'              => self::format_money( $totals['subtotal'], $order, true ),
+			'discount'              => self::format_money( $totals['discount'], $order, true ),
+			'tax'                   => self::format_money( $totals['tax'], $order, true ),
+			'shippingAmount'        => self::format_money( $totals['shipping'], $order, true ),
+			'paid'                  => self::format_money( $totals['paid'], $order, true ),
+			'isPartialPayment'      => 'inv' === $doc_type && '' !== $totals['partial_payment_provider'],
+			'isFinalPartialPayment' => 'inv' === $doc_type && ! empty( $totals['partial_payment_is_final'] ),
+			'depositPaymentAmount'  => self::get_partial_payment_deposit_amount( $totals ) > 0
+				? self::format_money( -self::get_partial_payment_deposit_amount( $totals ), $order, true )
+				: '',
+			'depositPaymentDate'    => DateTimeFormatter::format_date_string( PartialPayments::get_deposit_paid_date( $order ) ),
+			'finalPaymentAmount'    => ! empty( $totals['partial_payment_is_final'] ) && $totals['partial_payment_current_paid'] > 0
+				? self::format_money( -$totals['partial_payment_current_paid'], $order, true )
+				: '',
+			'finalPaymentDate'      => DateTimeFormatter::format_date_string( PartialPayments::get_balance_paid_date( $order ) ),
+			'balanceDueAmount'      => self::format_money( $totals['partial_payment_remaining'], $order, true ),
+			'refunded'              => self::format_money( $totals['refunded'], $order, true ),
+			'status'                => $status,
+			'total'                 => $totals['total'],
+			'totalWeight'           => $total_weight,
+			'formattedTotal'        => $formatted_total,
+			'customerNote'          => $customer_note,
+			'currency'              => $currency,
+			'label'                 => $label,
+			'fees'                  => array_map(
 				static function ( $fee ) use ( $order ) {
 					return array(
 						'label'  => (string) ( $fee['label'] ?? '' ),
@@ -808,15 +885,15 @@ class OrderHelper {
 				},
 				$totals['fees']
 			),
-			'paid'            => self::format_money( $totals['paid'], $order, true ),
-			'refunded'        => self::format_money( $totals['refunded'], $order, true ),
-			'status'          => $status,
-			'total'           => $totals['total'],
-			'totalWeight'     => $total_weight,
-			'formattedTotal'  => $formatted_total,
-			'customerNote'    => $customer_note,
-			'currency'        => $currency,
-			'label'           => $label,
+			// 'paid'                   => self::format_money( $totals['paid'], $order, true ),
+			// 'refunded'               => self::format_money( $totals['refunded'], $order, true ),
+			// 'status'                 => $status,
+			// 'total'                  => $totals['total'],
+			// 'totalWeight'            => $total_weight,
+			// 'formattedTotal'         => $formatted_total,
+			// 'customerNote'           => $customer_note,
+			// 'currency'               => $currency,
+			// 'label'                  => $label,
 		);
 	}
 
@@ -881,6 +958,7 @@ class OrderHelper {
 				'amount'        => $item_data['amount'],
 				'discount'      => $item_data['discount_percent'],
 				'afterDiscount' => $item_data['after_discount'],
+				'depositAmount' => $item_data['deposit_amount'],
 				'qty'           => $item_data['qty_display'],
 				'taxRate'       => $item_data['tax_percent'],
 				'total'         => $item_data['total'],
@@ -924,6 +1002,7 @@ class OrderHelper {
 				'amount'        => $item_data['amount'],
 				'discount'      => $item_data['discount_percent'],
 				'afterDiscount' => $item_data['after_discount'],
+				'depositAmount' => $item_data['deposit_amount'],
 				'qty'           => $item_data['qty_display'],
 				'taxRate'       => $item_data['tax_percent'],
 				'total'         => $item_data['total'],

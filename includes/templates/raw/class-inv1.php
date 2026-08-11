@@ -337,6 +337,8 @@ class Inv1 extends BaseTemplate {
 											<?php echo esc_html( $item['discount_percent'] ); ?>
 										<?php elseif ( 'afterDiscount' === $column['key'] ) : ?>
 											<?php echo $item['after_discount']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+										<?php elseif ( 'depositAmount' === $column['key'] ) : ?>
+											<?php echo $item['deposit_amount'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<?php elseif ( 'qty' === $column['key'] ) : ?>
 											<?php echo esc_html( $item['qty_display'] ); ?>
 										<?php elseif ( 'tax' === $column['key'] && Flags::is_pro_or_previewing() ) : ?>
@@ -415,7 +417,7 @@ class Inv1 extends BaseTemplate {
 					</td>
 					<td style="width: 36%; vertical-align: top;">
 						<table style="width: 100%; border-collapse: collapse;">
-							<?php foreach ( $totals as $idx => $row ) : ?>
+							<?php foreach ( $totals as $row ) : ?>
 								<?php $total_row_style = ( ( 'total' === $row['key'] ?? '' ) ? 'border-top: 1px solid #dddddd; padding-top: 6px;' : '' ); ?>
 								<tr>
 									<td style="
@@ -438,7 +440,7 @@ class Inv1 extends BaseTemplate {
 										padding-bottom: 6px; 
 										color: #242424; 
 										<?php echo $total_row_style; // phpcs:ignore ?>
-										<?php echo ( count( $totals ) - 1 === $idx ) ? 'font-weight: bold;' : ''; ?>
+										<?php echo ( 'total' === ( $row['key'] ?? '' ) ) ? 'font-weight: bold;' : ''; ?>
 										" 
 										class="winv-right fs-body-small"
 									>

@@ -68,8 +68,6 @@ class Inv2 extends BaseTemplate {
 			$store_profile_main[] = $profile_row;
 		}
 
-		$total_row_index = count( $totals ) - 1;
-
 		$font_sizes = array(
 			'h1'         => 23.25,
 			'h2'         => 10.5,
@@ -362,6 +360,8 @@ class Inv2 extends BaseTemplate {
 												<?php echo esc_html( (string) ( $item['discount_percent'] ?? '' ) ); ?>
 											<?php elseif ( 'afterDiscount' === $column_key ) : ?>
 												<?php echo $item['after_discount']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php elseif ( 'depositAmount' === $column_key ) : ?>
+												<?php echo $item['deposit_amount'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											<?php elseif ( 'qty' === $column_key ) : ?>
 												<?php echo esc_html( (string) ( $item['qty_display'] ?? '' ) ); ?>
 											<?php elseif ( 'tax' === $column_key && Flags::is_pro_or_previewing() ) : ?>
@@ -449,8 +449,8 @@ class Inv2 extends BaseTemplate {
 					</td>
 					<td style="width: 36%; vertical-align: top;">
 						<table style="width: 100%; border-collapse: collapse; border: 1px solid #dddddd;">
-							<?php foreach ( $totals as $row_index => $row ) : ?>
-								<?php $is_total = $row_index === $total_row_index; ?>
+							<?php foreach ( $totals as $row ) : ?>
+								<?php $is_total = 'total' === ( $row['key'] ?? '' ); ?>
 								<tr>
 									<td style="width: 44%; padding: 6px 12px; border-bottom: 1px solid #dddddd; color: #2f2f2f; <?php echo $is_total ? 'font-weight: 600; background: #f0f0f0;' : 'font-weight: normal;'; ?>" class="fs-body-small">
 										<?php echo esc_html( (string) ( $row['label'] ?? '' ) ); ?>

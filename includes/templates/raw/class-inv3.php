@@ -67,8 +67,6 @@ class Inv3 extends BaseTemplate {
 			)
 		);
 
-		$total_row_index = count( $totals ) - 1;
-
 		$font_sizes = array(
 			'h1'         => 23.25,
 			'h2'         => 10.5,
@@ -338,8 +336,8 @@ class Inv3 extends BaseTemplate {
 					</td>
 					<td style="width: 36%; vertical-align: top;">
 						<table style="width: 100%; border-collapse: collapse;">
-							<?php foreach ( $totals as $row_index => $row ) : ?>
-								<?php $is_total = $row_index === $total_row_index; ?>
+							<?php foreach ( $totals as $row ) : ?>
+								<?php $is_total = 'total' === ( $row['key'] ?? '' ); ?>
 								<tr>
 									<td style="width: 44%; padding: 6px; border-bottom: 1px solid #ffffff; <?php $css->e( $css->border_end( '1px solid #ffffff' ) ); ?> color: <?php echo $is_total ? '#ffffff' : '#2f2f2f'; ?>; background: <?php echo $is_total ? '#202020' : '#f5f5f5'; ?>; font-weight: normal;" class="winv-center fs-body-small">
 										<?php echo esc_html( (string) ( $row['label'] ?? '' ) ); ?>

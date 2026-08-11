@@ -60,8 +60,6 @@ class Inv4 extends BaseTemplate {
 			$all_items = array_merge( $items, $free_line_items );
 		}
 
-		$total_row_index = count( $totals ) - 1;
-
 		$font_sizes = array(
 			'h1'         => 23.25,
 			'h2'         => 10.5,
@@ -276,7 +274,7 @@ class Inv4 extends BaseTemplate {
 						<table style="width: 100%; border-collapse: collapse; border: 1px solid #d7d7d7;">
 							<?php foreach ( $totals as $row_index => $row ) : ?>
 								<?php
-								$is_total       = $row_index === $total_row_index;
+								$is_total       = 'total' === ( $row['key'] ?? '' );
 								$row_background = $is_total ? $brand_color : ( 0 !== $row_index % 2 ? $brand_alpha : '' );
 								$row_color      = $is_total ? '#ffffff' : '#2f2f2f';
 								?>
