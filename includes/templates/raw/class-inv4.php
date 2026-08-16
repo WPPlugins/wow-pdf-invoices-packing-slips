@@ -195,7 +195,7 @@ class Inv4 extends BaseTemplate {
 				<thead>
 					<tr style="vertical-align: top; background: <?php echo esc_attr( $brand_color ); ?>;" class="winv-left">
 						<?php foreach ( $product_columns as $column ) : ?>
-							<th style="width: <?php echo esc_attr( (string) ( $column['width'] ?? '' ) ); ?>; padding: 8px; vertical-align: middle; font-weight: normal; color: #ffffff; line-height: 1;" class="winv-left fs-body-small">
+							<th style="width: <?php echo esc_attr( (string) ( $column['width'] ?? '' ) ); ?>; padding: 8px; vertical-align: middle; font-weight: normal; color: #ffffff; line-height: 1; <?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'text-wrap-mode: nowrap;' : ''; ?>" class="winv-left fs-body-small">
 								<?php echo esc_html( (string) ( $column['label'] ?? '' ) ); ?>
 							</th>
 						<?php endforeach; ?>
@@ -206,7 +206,7 @@ class Inv4 extends BaseTemplate {
 						<?php foreach ( $all_items as $item_index => $item ) : ?>
 							<tr style="vertical-align: top; border-bottom: 1px solid #dddddd; <?php echo 0 !== $item_index % 2 ? 'background: ' . esc_attr( $brand_alpha ) . ';' : ''; ?>">
 								<?php foreach ( $product_columns as $column ) : ?>
-									<td style="min-width: 35px; padding: 11px 4px; vertical-align: middle; color: #555555; line-height: 1;" class="fs-body-small">
+									<td style="min-width: 35px; padding: 11px 4px; vertical-align: middle; color: #555555; line-height: 1; <?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'white-space: nowrap;' : ''; ?>" class="fs-body-small">
 										<?php $this->render_item_cell( (string) ( $column['key'] ?? '' ), $item ); ?>
 									</td>
 								<?php endforeach; ?>
@@ -414,6 +414,11 @@ class Inv4 extends BaseTemplate {
 
 		if ( 'tax' === $column_key && Flags::is_pro_or_previewing() ) {
 			echo esc_html( (string) ( $item['tax_percent'] ?? '' ) );
+			return;
+		}
+
+		if ( 'taxAmount' === $column_key && Flags::is_pro_or_previewing() ) {
+			echo esc_html( (string) ( $item['tax_amount'] ?? '' ) );
 			return;
 		}
 

@@ -21,6 +21,55 @@ defined( 'ABSPATH' ) || exit;
 final class MpdfMaker implements PdfMakerInterface {
 
 	/**
+	 * Currency symbol codepoints covered by the bundled currencies.ttf that
+	 * mPDF's default (DejaVu Sans + fallback) font stack cannot render in
+	 * bold. Kept in sync with the codepoints embedded in currencies.ttf.
+	 *
+	 * @var array<int,string>
+	 */
+	private const SYMBOL_FONT_CHARS = array(
+		"\u{00A2}",
+		"\u{00A3}",
+		"\u{00A4}",
+		"\u{00A5}",
+		"\u{0192}",
+		"\u{09F2}",
+		"\u{09F3}",
+		"\u{0AF1}",
+		"\u{0BF9}",
+		"\u{0E3F}",
+		"\u{17DB}",
+		"\u{20A0}",
+		"\u{20A1}",
+		"\u{20A2}",
+		"\u{20A3}",
+		"\u{20A4}",
+		"\u{20A5}",
+		"\u{20A6}",
+		"\u{20A7}",
+		"\u{20A8}",
+		"\u{20A9}",
+		"\u{20AA}",
+		"\u{20AB}",
+		"\u{20AC}",
+		"\u{20AD}",
+		"\u{20AE}",
+		"\u{20AF}",
+		"\u{20B0}",
+		"\u{20B1}",
+		"\u{20B2}",
+		"\u{20B3}",
+		"\u{20B4}",
+		"\u{20B5}",
+		"\u{20B9}",
+		"\u{20BA}",
+		"\u{20BD}",
+		"\u{20BE}",
+		"\u{2133}",
+		"\u{FDFC}",
+	);
+
+	/**
 	 * Last non-fatal source import errors.
 	 *
 	 * @var array<int,array{filename:string,message:string}>
@@ -57,6 +106,10 @@ final class MpdfMaker implements PdfMakerInterface {
 			$mpdf = new Mpdf( $options );
 
 			$this->configure_mpdf_instance( $mpdf, $context );
+
+			if ( $this->has_symbol_font( $options ) ) {
+				$html = $this->wrap_currency_symbols( $html );
+			}
 
 			$mpdf->WriteHTML( $html );
 
@@ -305,6 +358,60 @@ final class MpdfMaker implements PdfMakerInterface {
 		 * @param array $context
 		 */
 		return apply_filters( 'winv_mpdf_options', $options, $context );
+	}
+
+	/**
+	 * Check whether the dedicated currency symbol font was registered.
+	 *
+	 * @param array $options Resolved mPDF constructor options.
+	 * @return bool
+	 */
+	private function has_symbol_font( array $options ) {
+		return isset( $options['fontdata']['currencies']['B'] );
+	}
+
+	/**
+	 * Force currency symbols unsupported by the default bold font stack
+	 * (e.g. ৳, ₹, ₩) to route through the bundled currencies.ttf, regardless
+	 * of which template or code path produced the HTML. Rendered as regular
+	 * weight: currencies.ttf has no true bold cut ('B'/'BI' map to the same
+	 * file as 'R'), and relying on mPDF to resolve a bold style key for this
+	 * custom font has proven unreliable. Without this, glyphs missing from
+	 * the bold weight of the body/fallback fonts render as "?".
+	 *
+	 * @param string $html Rendered HTML body.
+	 * @return string
+	 */
+	private function wrap_currency_symbols( $html ) {
+		foreach ( self::SYMBOL_FONT_CHARS as $char ) {
+			$codepoint = mb_ord( $char, 'UTF-8' );
+
+			// WooCommerce hard-codes currency symbols (e.g. BDT's ৳) as HTML
+			// entities rather than literal UTF-8 characters, mixing decimal
+			// (&#8360;) and hex (&#x20a9;) forms across different
+			// currencies, so all forms need to be matched here.
+			$needles = array();
+			if ( false !== $codepoint ) {
+				$needles[] = '&#' . $codepoint . ';';
+				$needles[] = '&#x' . dechex( $codepoint ) . ';';
+			}
+			$needles[] = $char;
+			$needles   = array_unique( array_filter( $needles ) );
+
+			foreach ( $needles as $needle ) {
+				if ( false === stripos( $html, $needle ) ) {
+					continue;
+				}
+
+				$html = str_ireplace(
+					$needle,
+					'<span style="font-family: currencies; font-weight: normal; font-style: normal;">' . $needle . '</span>',
+					$html
+				);
+			}
+		}
+
+		return $html;
 	}
 
 	/**

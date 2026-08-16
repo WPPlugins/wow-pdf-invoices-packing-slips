@@ -254,7 +254,7 @@ class Cn2 extends BaseTemplate {
 					<thead>
 						<tr style="vertical-align: top;" class="winv-left">
 							<?php foreach ( $product_columns as $column ) : ?>
-								<th style="width: <?php echo esc_attr( (string) ( $column['width'] ?? '' ) ); ?>; padding: 11px 12px; vertical-align: middle; font-weight: normal; color: #2a2a2a; line-height: 1; border-bottom: 1px solid #d7d7d7;" class="winv-left fs-body-small">
+								<th style="width: <?php echo esc_attr( (string) ( $column['width'] ?? '' ) ); ?>; padding: 11px 12px; vertical-align: middle; font-weight: normal; color: #2a2a2a; line-height: 1; border-bottom: 1px solid #d7d7d7; <?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'text-wrap-mode: nowrap;' : ''; ?>" class="winv-left fs-body-small">
 									<?php echo esc_html( (string) ( $column['label'] ?? '' ) ); ?>
 								</th>
 							<?php endforeach; ?>
@@ -266,7 +266,7 @@ class Cn2 extends BaseTemplate {
 								<tr style="vertical-align: top;">
 									<?php foreach ( $product_columns as $column ) : ?>
 										<?php $column_key = (string) ( $column['key'] ?? '' ); ?>
-										<td style="padding: 11px 12px; vertical-align: middle; color: #555555; line-height: 1; <?php echo $item_index + 1 < count( $all_items ) ? 'border-bottom: 1px solid #dddddd;' : ''; ?>" class="fs-body-small">
+										<td style="padding: 11px 12px; vertical-align: middle; color: #555555; line-height: 1; <?php echo $item_index + 1 < count( $all_items ) ? 'border-bottom: 1px solid #dddddd;' : ''; ?> <?php echo 'taxAmount' === $column_key ? 'white-space: nowrap;' : ''; ?>" class="fs-body-small">
 											<?php if ( 'image' === $column_key ) : ?>
 												<?php if ( '' !== (string) ( $item['image_url'] ?? '' ) ) : ?>
 													<img src="<?php echo esc_url( (string) $item['image_url'] ); ?>" alt="" style="display: block; width: 24px; height: 24px; border-radius: 2px; object-fit: cover; margin: 0 auto;" />
@@ -313,6 +313,8 @@ class Cn2 extends BaseTemplate {
 												<?php echo esc_html( (string) ( $item['qty_display'] ?? '' ) ); ?>
 											<?php elseif ( 'tax' === $column_key && Flags::is_pro_or_previewing() ) : ?>
 												<?php echo esc_html( (string) ( $item['tax_percent'] ?? '' ) ); ?>
+											<?php elseif ( 'taxAmount' === $column_key && Flags::is_pro_or_previewing() ) : ?>
+												<?php echo esc_html( (string) ( $item['tax_amount'] ?? '' ) ); ?>
 											<?php else : ?>
 												<?php echo $item['total'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											<?php endif; ?>

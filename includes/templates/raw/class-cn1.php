@@ -226,6 +226,7 @@ class Cn1 extends BaseTemplate {
 								border-bottom: 1px solid #d7d7d7;
 								<?php echo 'description' === ( $column['key'] ?? '' ) ? 'padding-left: 0;' : ''; ?>
 								<?php echo 'total' === ( $column['key'] ?? '' ) ? 'padding-right: 0;' : ''; ?>
+								<?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'text-wrap-mode: nowrap;' : ''; ?>
 							" class="winv-left fs-body-small">
 								<?php echo esc_html( (string) ( $column['label'] ?? '' ) ); ?>
 							</th>
@@ -251,6 +252,7 @@ class Cn1 extends BaseTemplate {
 										border-bottom: 1px solid #dddddd;
 										<?php echo 'description' === ( $column['key'] ?? '' ) ? 'padding-left: 0;' : ''; ?>
 										<?php echo 'total' === ( $column['key'] ?? '' ) ? 'padding-right: 0;' : ''; ?>
+										<?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'white-space: nowrap;' : ''; ?>
 									" class="fs-body-small">
 										<?php if ( 'image' === ( $column['key'] ?? '' ) ) : ?>
 											<?php if ( '' !== (string) ( $item['image_url'] ?? '' ) ) : ?>
@@ -298,6 +300,8 @@ class Cn1 extends BaseTemplate {
 											<?php echo esc_html( (string) ( $item['qty_display'] ?? '' ) ); ?>
 										<?php elseif ( 'tax' === ( $column['key'] ?? '' ) && Flags::is_pro_or_previewing() ) : ?>
 											<?php echo esc_html( (string) ( $item['tax_percent'] ?? '' ) ); ?>
+										<?php elseif ( 'taxAmount' === ( $column['key'] ?? '' ) && Flags::is_pro_or_previewing() ) : ?>
+											<?php echo esc_html( (string) ( $item['tax_amount'] ?? '' ) ); ?>
 										<?php else : ?>
 											<?php echo $item['total'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<?php endif; ?>

@@ -259,8 +259,9 @@ class Inv1 extends BaseTemplate {
 									color: #2a2a2a; 
 									line-height: 1; 
 									border-bottom: 1px solid #d7d7d7; 
-									<?php echo 'description' === $column['key'] ? 'padding-left: 0;' : ''; ?> 
+									<?php echo 'description' === $column['key'] ? 'padding-left: 0;' : ''; ?>
 									<?php echo 'total' === $column['key'] ? 'padding-right: 0;' : ''; ?>
+									<?php echo 'taxAmount' === $column['key'] ? 'text-wrap-mode: nowrap;' : ''; ?>
 								" class="winv-left fs-body-small">
 								<?php echo esc_html( $column['label'] ); ?>
 							</th>
@@ -284,8 +285,9 @@ class Inv1 extends BaseTemplate {
 										color: #555555; 
 										line-height: 1.2; 
 										border-bottom: 1px solid #dddddd; 
-										<?php echo 'description' === $column['key'] ? 'padding-left: 0;' : ''; ?> 
-										<?php echo 'total' === $column['key'] ? 'padding-right: 0;' : ''; ?> 
+										<?php echo 'description' === $column['key'] ? 'padding-left: 0;' : ''; ?>
+										<?php echo 'total' === $column['key'] ? 'padding-right: 0;' : ''; ?>
+										<?php echo 'taxAmount' === $column['key'] ? 'white-space: nowrap;' : ''; ?>
 									" class="
 									<?php
 									$css->e(
@@ -343,6 +345,8 @@ class Inv1 extends BaseTemplate {
 											<?php echo esc_html( $item['qty_display'] ); ?>
 										<?php elseif ( 'tax' === $column['key'] && Flags::is_pro_or_previewing() ) : ?>
 											<?php echo esc_html( $item['tax_percent'] ); ?>
+										<?php elseif ( 'taxAmount' === $column['key'] && Flags::is_pro_or_previewing() ) : ?>
+											<?php echo esc_html( $item['tax_amount'] ?? '' ); ?>
 										<?php else : ?>
 											<?php echo $item['total']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<?php endif; ?>

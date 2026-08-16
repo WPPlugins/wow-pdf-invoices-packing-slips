@@ -231,6 +231,7 @@ class Ps3 extends BaseTemplate {
 									padding: 9px 6px;
 									<?php $css->e( $css->border_start( '4px solid white' ) ); ?>
 									<?php echo '' !== trim( $column_label ) ? 'background: #f5f5f5;' : ''; ?>
+									<?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'text-wrap-mode: nowrap;' : ''; ?>
 								"
 								class="winv-left fs-body-small">
 									<?php echo esc_html( $column_label ); ?>
@@ -246,6 +247,7 @@ class Ps3 extends BaseTemplate {
 									<td
 										style="min-width: 35px; padding-top: 8px; padding-bottom: 8px; vertical-align: middle; color: #555555; line-height: 1; border-bottom: 1px solid #dddddd;
 										<?php $css->e( $css->padding_start( '8px' ) ); ?>
+										<?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? ' white-space: nowrap;' : ''; ?>
 										" class="fs-body-small">
 										<?php $this->render_item_cell( (string) ( $column['key'] ?? '' ), $item ); ?>
 									</td>
@@ -437,6 +439,11 @@ class Ps3 extends BaseTemplate {
 
 		if ( 'tax' === $column_key && Flags::is_pro_or_previewing() ) {
 			echo esc_html( (string) ( $item['tax_percent'] ?? '' ) );
+			return;
+		}
+
+		if ( 'taxAmount' === $column_key && Flags::is_pro_or_previewing() ) {
+			echo esc_html( (string) ( $item['tax_amount'] ?? '' ) );
 			return;
 		}
 

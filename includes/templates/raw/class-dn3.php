@@ -257,7 +257,7 @@ class Dn3 extends BaseTemplate {
 					<tr style="vertical-align: top;" class="winv-left">
 						<?php foreach ( $product_columns as $column ) : ?>
 							<?php $column_label = (string) ( $column['label'] ?? '' ); ?>
-							<td style="width: <?php echo esc_attr( (string) ( $column['width'] ?? '' ) ); ?>; padding: 9px 6px; vertical-align: middle; color: #2a2a2a; <?php $css->e( $css->border_start( '4px solid #ffffff' ) ); ?> <?php echo '' !== trim( $column_label ) ? 'background: #f5f5f5;' : ''; ?>" class="winv-left fs-body-small">
+							<td style="width: <?php echo esc_attr( (string) ( $column['width'] ?? '' ) ); ?>; padding: 9px 6px; vertical-align: middle; color: #2a2a2a; <?php $css->e( $css->border_start( '4px solid #ffffff' ) ); ?> <?php echo '' !== trim( $column_label ) ? 'background: #f5f5f5;' : ''; ?> <?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'text-wrap-mode: nowrap;' : ''; ?>" class="winv-left fs-body-small">
 								<?php echo esc_html( $column_label ); ?>
 							</td>
 						<?php endforeach; ?>
@@ -268,7 +268,7 @@ class Dn3 extends BaseTemplate {
 						<?php foreach ( $all_items as $item ) : ?>
 							<tr style="vertical-align: top;">
 								<?php foreach ( $product_columns as $column ) : ?>
-									<td style="min-width: 35px; padding-top: 8px; padding-bottom: 8px; vertical-align: middle; color: #555555; line-height: 1; border-bottom: 1px solid #dddddd; <?php $css->e( $css->padding_start( '8px' ) ); ?>" class="fs-body-small">
+									<td style="min-width: 35px; padding-top: 8px; padding-bottom: 8px; vertical-align: middle; color: #555555; line-height: 1; border-bottom: 1px solid #dddddd; <?php $css->e( $css->padding_start( '8px' ) ); ?> <?php echo 'taxAmount' === ( $column['key'] ?? '' ) ? 'white-space: nowrap;' : ''; ?>" class="fs-body-small">
 										<?php $this->render_item_cell( (string) ( $column['key'] ?? '' ), $item ); ?>
 									</td>
 								<?php endforeach; ?>
@@ -449,6 +449,11 @@ class Dn3 extends BaseTemplate {
 
 		if ( 'tax' === $column_key && Flags::is_pro_or_previewing() ) {
 			echo esc_html( (string) ( $item['tax_percent'] ?? '' ) );
+			return;
+		}
+
+		if ( 'taxAmount' === $column_key && Flags::is_pro_or_previewing() ) {
+			echo esc_html( (string) ( $item['tax_amount'] ?? '' ) );
 			return;
 		}
 

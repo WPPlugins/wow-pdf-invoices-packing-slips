@@ -181,6 +181,9 @@ class TemplateDataPreparer {
 
 		$flags['extendCurrencySymbolSupport'] = ! empty( $settings['extendCurrencySymbolSupport'] );
 
+		// Deposit amount toggle is hidden in the sidebar; force it off regardless of stored data.
+		$flags['enableDepositAmount'] = false;
+
 		return $flags;
 	}
 
@@ -213,6 +216,7 @@ class TemplateDataPreparer {
 			'itemDepositAmountLabel'   => self::get_label( $data, 'itemDepositAmountLabel', __( 'Deposit Amount', 'wow-pdf-invoices-packing-slips' ) ),
 			'itemQuantityLabel'        => self::get_label( $data, 'itemQuantityLabel' ),
 			'itemTaxLabel'             => self::get_label( $data, 'itemTaxLabel' ),
+			'itemTaxAmountLabel'       => self::get_label( $data, 'itemTaxAmountLabel', __( 'Tax Amount', 'wow-pdf-invoices-packing-slips' ) ),
 			'itemTotalLabel'           => self::get_label( $data, 'itemTotalLabel' ),
 			'subtotalLabel'            => self::get_label( $data, 'subtotalLabel' ),
 			'discountLabel'            => self::get_label( $data, 'discountLabel' ),
@@ -726,6 +730,7 @@ class TemplateDataPreparer {
 			'depositAmount' => 14,
 			'qty'           => 8,
 			'tax'           => 10,
+			'taxAmount'     => 12,
 			'total'         => 14,
 		);
 
@@ -816,6 +821,13 @@ class TemplateDataPreparer {
 			$product_columns[] = array(
 				'key'   => 'tax',
 				'label' => $labels['itemTaxLabel'],
+			);
+		}
+
+		if ( ! empty( $flags['enableItemTaxAmount'] ) && Flags::is_pro_or_previewing() ) {
+			$product_columns[] = array(
+				'key'   => 'taxAmount',
+				'label' => $labels['itemTaxAmountLabel'],
 			);
 		}
 
@@ -1053,6 +1065,7 @@ class TemplateDataPreparer {
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
 				'tax_percent'      => $item_data['tax_percent'],
+				'tax_amount'       => $item_data['tax_amount'],
 				'total'            => $item_data['total'],
 				'deposit_amount'   => $item_data['deposit_amount'],
 				'variation'        => $item_data['variation'],
@@ -1105,6 +1118,7 @@ class TemplateDataPreparer {
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
 				'tax_percent'      => $item_data['tax_percent'],
+				'tax_amount'       => $item_data['tax_amount'],
 				'total'            => $item_data['total'],
 				'variation'        => $item_data['variation'],
 				'weight'           => self::get_product_weight_display( $product ),
