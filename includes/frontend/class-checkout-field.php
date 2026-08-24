@@ -287,7 +287,7 @@ class CheckoutField {
 	 * @return void
 	 */
 	public function save_my_account_field( int $user_id ): void {
-		$value = isset( $_POST[ self::CLASSIC_FIELD ] ) ? $this->normalize_value( wp_unslash( $_POST[ self::CLASSIC_FIELD ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$value = isset( $_POST[ self::CLASSIC_FIELD ] ) ? $this->normalize_value( wp_unslash( $_POST[ self::CLASSIC_FIELD ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in normalize_value().
 
 		$this->save_customer_value( $user_id, $value );
 	}

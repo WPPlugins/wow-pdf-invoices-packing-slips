@@ -323,10 +323,10 @@ class Cn3 extends BaseTemplate {
 								<?php foreach ( $totals as $row_index => $row ) : ?>
 									<?php $is_total = $row_index === $total_row_index; ?>
 									<tr>
-										<td style="width: 44%; padding: 6px; border-bottom: 1px solid #ffffff; <?php $css->e( $css->border_end( '1px solid #ffffff' ) ); ?> color: <?php echo $is_total ? '#ffffff' : '#2f2f2f'; ?>; background: <?php echo $is_total ? '#202020' : '#f5f5f5'; ?>; font-weight: normal;" class="winv-center fs-body-small">
+										<td style="width: 44%; padding: 6px; border-bottom: 1px solid #ffffff; <?php $css->e( $css->border_end( '1px solid #ffffff' ) ); ?> color: <?php echo $is_total ? '#ffffff' : '#2f2f2f'; ?>; background: <?php echo $is_total ? '#202020' : '#f5f5f5'; ?>; font-weight: normal; vertical-align: top;" class="winv-center fs-body-small">
 											<?php echo esc_html( (string) ( $row['label'] ?? '' ) ); ?>
 										</td>
-										<td style="padding: 6px; border-bottom: 1px solid #ffffff; color: <?php echo $is_total ? '#ffffff' : '#242424'; ?>; background: <?php echo $is_total ? '#202020' : '#f5f5f5'; ?>;" class="winv-center fs-body-small">
+										<td style="padding: 6px; border-bottom: 1px solid #ffffff; color: <?php echo $is_total ? '#ffffff' : '#242424'; ?>; background: <?php echo $is_total ? '#202020' : '#f5f5f5'; ?>; vertical-align: top;" class="winv-center fs-body-small">
 											<?php echo $row['value'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</td>
 									</tr>

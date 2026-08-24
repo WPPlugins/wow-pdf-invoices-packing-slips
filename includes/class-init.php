@@ -104,7 +104,7 @@ class Init {
 		$page = sanitize_text_field( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		// Check for HPOS (High-Performance Order Storage) Screen.
-		if ( $page === 'wc-orders' && ! isset( $_GET['action'] ) ) {
+		if ( $page === 'wc-orders' && ! isset( $_GET['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			Utils::enqueue_script(
 				'winv-order-list-bulk-actions',
 				'order-list-bulk-actions',
@@ -128,6 +128,7 @@ class Init {
 					'strings'           => array(
 						'title'                    => __( 'Bulk Print Invoices', 'wow-pdf-invoices-packing-slips' ),
 						'preparing'                => __( 'Preparing print jobs...', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: 1: current print job number, 2: total number of print jobs */
 						'printing'                 => __( 'Printing %1$d of %2$d...', 'wow-pdf-invoices-packing-slips' ),
 						'done'                     => __( 'Print jobs sent. You can close this dialog.', 'wow-pdf-invoices-packing-slips' ),
 						'cancelled'                => __( 'Printing cancelled.', 'wow-pdf-invoices-packing-slips' ),
@@ -138,6 +139,7 @@ class Init {
 						'next'                     => __( 'Next PDF', 'wow-pdf-invoices-packing-slips' ),
 						'finish'                   => __( 'Finish', 'wow-pdf-invoices-packing-slips' ),
 						'starting'                 => __( 'Starting...', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: 1: current PDF number, 2: total number of PDFs */
 						'ready'                    => __( 'PDF %1$d of %2$d is ready. Print it, then continue to the next PDF.', 'wow-pdf-invoices-packing-slips' ),
 						'fetchFailed'              => __( 'Could not prepare print jobs.', 'wow-pdf-invoices-packing-slips' ),
 						'noOrders'                 => __( 'Please select at least one order to print.', 'wow-pdf-invoices-packing-slips' ),
@@ -146,9 +148,13 @@ class Init {
 						'iframeLoadFailed'         => __( 'Iframe load failed.', 'wow-pdf-invoices-packing-slips' ),
 						'pdfRequestFailed'         => __( 'PDF request failed.', 'wow-pdf-invoices-packing-slips' ),
 						'pdfRequestEmpty'          => __( 'PDF request returned an empty file.', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: 1: number of selected orders */
 						'selectedMeta'             => __( '%1$d selected', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: 1: number of print jobs ready */
 						'printJobsReadyMeta'       => __( '%1$d print jobs ready', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: 1: number of completed print jobs, 2: total number of print jobs, 3: number of selected orders */
 						'completedSelectedMeta'    => __( '%1$d/%2$d completed - %3$d selected', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: 1: number of completed print jobs, 2: total number of print jobs */
 						'completedMeta'            => __( '%1$d/%2$d completed', 'wow-pdf-invoices-packing-slips' ),
 						'optionsMessage'           => __( 'Choose print layout options.', 'wow-pdf-invoices-packing-slips' ),
 						'multipleDocumentsPerPage' => __( 'Multiple documents in one page', 'wow-pdf-invoices-packing-slips' ),

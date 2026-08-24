@@ -420,32 +420,52 @@ class Inv1 extends BaseTemplate {
 						</table>
 					</td>
 					<td style="width: 36%; vertical-align: top;">
-						<table style="width: 100%; border-collapse: collapse;">
-							<?php foreach ( $totals as $row ) : ?>
-								<?php $total_row_style = ( ( 'total' === $row['key'] ?? '' ) ? 'border-top: 1px solid #dddddd; padding-top: 6px;' : '' ); ?>
+						<table style="width: 100%; border-collapse: collapse; ">
+							<?php
+							$total_row_index = null;
+							foreach ( $totals as $row_index => $row ) {
+								if ( 'total' === ( $row['key'] ?? '' ) ) {
+									$total_row_index = $row_index;
+									break;
+								}
+							}
+							?>
+							<?php foreach ( $totals as $row_index => $row ) : ?>
+								<?php
+								$is_total        = 'total' === ( $row['key'] ?? '' );
+								$is_before_total = null !== $total_row_index && $row_index === $total_row_index - 1;
+								if ( $is_total ) {
+									$total_row_style = 'border-top: 1px solid #dddddd; padding-top: 6px;';
+								} elseif ( $is_before_total ) {
+									$total_row_style = 'padding-bottom: 6px;';
+								} else {
+									$total_row_style = 'padding-bottom: 6px;';
+								}
+								?>
 								<tr>
 									<td style="
 										width: 44%; 
-										padding-bottom: 6px; 
 										color: #2f2f2f;
+										vertical-align: top;
 										<?php echo $total_row_style; // phpcs:ignore ?>
 									" class="fs-body-small">
 										<?php echo esc_html( $row['label'] ); ?>
 									</td>
 									<td style="
 										width: 8%; 
-										padding-bottom: 6px; 
 										color: #2f2f2f;
+										vertical-align: top;
 										<?php echo $total_row_style; // phpcs:ignore ?>
-										" 
+										"
 										class="winv-center fs-body-small"
 									>:</td>
-									<td style="
-										padding-bottom: 6px; 
-										color: #242424; 
+									<td style=" 
+									
+										color: #242424;
+										vertical-align: top;
 										<?php echo $total_row_style; // phpcs:ignore ?>
-										<?php echo ( 'total' === ( $row['key'] ?? '' ) ) ? 'font-weight: bold;' : ''; ?>
-										" 
+										<?php echo $is_total ? 'font-weight: bold;' : ''; ?>
+										"
 										class="winv-right fs-body-small"
 									>
 										<?php echo $row['value']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

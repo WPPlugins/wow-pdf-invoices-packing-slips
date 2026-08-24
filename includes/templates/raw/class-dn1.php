@@ -347,11 +347,11 @@ class Dn1 extends BaseTemplate {
 								<table style="width: 100%; border-collapse: collapse;">
 									<?php foreach ( $totals as $row ) : ?>
 										<tr>
-											<td style="width: 44%; padding-bottom: 10px; color: #2f2f2f;" class="fs-body-small">
+											<td style="width: 44%; padding-bottom: 6px; color: #2f2f2f; vertical-align: top;" class="fs-body-small">
 												<?php echo esc_html( (string) ( $row['label'] ?? '' ) ); ?>
 											</td>
-											<td style="width: 8%; padding-bottom: 10px; color: #2f2f2f;" class="winv-center fs-body-small">:</td>
-											<td style="padding-bottom: 10px; color: #242424;" class="winv-right fs-body-small">
+											<td style="width: 8%; padding-bottom: 6px; color: #2f2f2f; vertical-align: top;" class="winv-center fs-body-small">:</td>
+											<td style="padding-bottom: 6px; color: #242424; vertical-align: top;" class="winv-right fs-body-small">
 												<?php echo $row['value'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 											</td>
 										</tr>

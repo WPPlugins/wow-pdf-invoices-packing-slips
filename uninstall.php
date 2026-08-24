@@ -70,36 +70,36 @@ function winv_cleanup_current_blog() {
 	return true;
 }
 
-$did_any_cleanup = false;
+$winv_did_any_cleanup = false;
 
 if ( is_multisite() && function_exists( 'get_sites' ) ) {
-	$sites = get_sites( array( 'fields' => 'ids' ) );
+	$winv_sites = get_sites( array( 'fields' => 'ids' ) );
 
-	if ( is_array( $sites ) ) {
-		foreach ( $sites as $site_id ) {
-			switch_to_blog( (int) $site_id );
-			$did_any_cleanup = winv_cleanup_current_blog() || $did_any_cleanup;
+	if ( is_array( $winv_sites ) ) {
+		foreach ( $winv_sites as $winv_site_id ) {
+			switch_to_blog( (int) $winv_site_id );
+			$winv_did_any_cleanup = winv_cleanup_current_blog() || $winv_did_any_cleanup;
 			restore_current_blog();
 		}
 	}
 
 	// If we cleaned any site, also remove network-level transients for the same prefix.
-	if ( $did_any_cleanup ) {
+	if ( $winv_did_any_cleanup ) {
 		global $wpdb;
 		if ( ! empty( $wpdb->sitemeta ) ) {
-			$site_patterns = array(
+			$winv_site_patterns = array(
 				'_site_transient_winv_%',
 				'_site_transient_timeout_winv_%',
 			);
 
-			foreach ( $site_patterns as $pattern ) {
-				$like = $wpdb->esc_like( rtrim( $pattern, '%' ) ) . '%';
+			foreach ( $winv_site_patterns as $winv_pattern ) {
+				$winv_like = $wpdb->esc_like( rtrim( $winv_pattern, '%' ) ) . '%';
 				$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-					$wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s", $like )
+					$wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s", $winv_like )
 				);
 			}
 		}
 	}
 } else {
-	$did_any_cleanup = winv_cleanup_current_blog();
+	$winv_did_any_cleanup = winv_cleanup_current_blog();
 }

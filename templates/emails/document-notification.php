@@ -7,17 +7,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template-local variables, not real globals.
 $notification_order              = isset( $order ) && $order instanceof \WC_Order ? $order : null;
 $notification_heading            = isset( $email_heading ) ? (string) $email_heading : '';
 $notification_additional_content = isset( $additional_content ) ? (string) $additional_content : '';
 $notification_email              = isset( $email ) && is_object( $email ) ? $email : null;
+// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 
 if ( ! $notification_order || ! $notification_email || ! is_callable( array( $notification_email, 'get_document_label' ) ) ) {
 	return;
 }
 
-do_action( 'woocommerce_email_header', $notification_heading, $notification_email );
+do_action( 'woocommerce_email_header', $notification_heading, $notification_email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook name, must match exactly.
 ?>
 
 <p>
@@ -38,4 +40,4 @@ do_action( 'woocommerce_email_header', $notification_heading, $notification_emai
 <?php endif; ?>
 
 <?php
-do_action( 'woocommerce_email_footer', $notification_email );
+do_action( 'woocommerce_email_footer', $notification_email ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook name, must match exactly.

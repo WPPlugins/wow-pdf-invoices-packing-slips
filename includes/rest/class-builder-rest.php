@@ -478,7 +478,7 @@ class BuilderRest extends BaseRest {
 			$params[] = absint( $per_page );
 
 			$query    = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-			$hpos_key = $wpdb->get_col( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+			$hpos_key = $wpdb->get_col( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query built via $wpdb->prepare() above.
 
 			if ( is_array( $hpos_key ) && ! empty( $hpos_key ) ) {
 				$keys = array_values( array_unique( array_merge( $keys, $hpos_key ) ) );
@@ -673,7 +673,7 @@ class BuilderRest extends BaseRest {
 		$params[] = absint( $per_page );
 
 		$query = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$keys  = $wpdb->get_col( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		$keys  = $wpdb->get_col( $query ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query built via $wpdb->prepare() above.
 
 		return is_array( $keys ) ? $keys : array();
 	}
@@ -697,7 +697,7 @@ class BuilderRest extends BaseRest {
 		$sql .= ' ORDER BY pm.meta_key ASC, pm.meta_value ASC';
 
 		$query = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$rows  = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		$rows  = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query built via $wpdb->prepare() above.
 
 		return self::group_meta_value_rows( is_array( $rows ) ? $rows : array(), $meta_keys );
 	}
@@ -734,7 +734,7 @@ class BuilderRest extends BaseRest {
 
 		$query = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 
-		$rows = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		$rows = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query built via $wpdb->prepare() above.
 
 		return self::group_meta_value_rows( is_array( $rows ) ? $rows : array(), $meta_keys );
 	}
@@ -754,7 +754,7 @@ class BuilderRest extends BaseRest {
 		$sql          = "SELECT meta_key, meta_value FROM {$table} WHERE order_id = %d AND meta_key IN ({$placeholders}) AND meta_value != '' ORDER BY meta_key ASC, meta_value ASC";
 
 		$query = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$rows  = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		$rows  = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query built via $wpdb->prepare() above.
 
 		return self::group_meta_value_rows( is_array( $rows ) ? $rows : array(), $meta_keys );
 	}

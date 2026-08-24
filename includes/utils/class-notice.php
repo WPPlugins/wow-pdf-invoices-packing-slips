@@ -143,7 +143,7 @@ class Notice {
 	 * @return void
 	 */
 	public function admin_notices_callback() {
-		// $this->winv_dashboard_notice_callback();
+		$this->winv_dashboard_notice_callback();
 		$this->winv_dashboard_durbin_notice_callback();
 	}
 
@@ -154,7 +154,7 @@ class Notice {
 	 */
 	public function winv_dashboard_notice_callback() {
 		// $this->winv_dashboard_content_notice();
-		// $this->winv_dashboard_banner_notice();
+		$this->winv_dashboard_banner_notice();
 	}
 
 	/**
@@ -189,6 +189,34 @@ class Notice {
 			// 'url'        => 'https://www.wpxpo.com/wow-pdf-invoices-packing-slips-for-woocommerce/#pricing',
 			// 'visibility' => ! Xpo::is_lc_active(),
 			// ),
+				array(
+					'key'         => 'winv_preco_sale_campaign_262_1',
+					'start'       => '2026-08-23 00:00 Asia/Dhaka', // format YY-MM-DD always set time 00:00 and zone Asia/Dhaka.
+					'end'         => '2026-08-29 23:59 Asia/Dhaka', // format YY-MM-DD always set time 23:59 and zone Asia/Dhaka.
+					'banner_src'  => WINV_URL . 'assets/img/dashboard_banner/preco_banner_insider_deal.png',
+					'url'         => Xpo::generate_utm_link(
+						array(
+							'url'    => 'https://www.wpxpo.com/product/wowrecommend',
+							'utmKey' => 'preco_insider_deal',
+						)
+					),
+					'close_color' => '#ffffff',
+					'visibility'  => true,
+				),
+			array(
+				'key'         => 'winv_preco_sale_campaign_262_2',
+				'start'       => '2026-08-30 00:00 Asia/Dhaka', // format YY-MM-DD always set time 00:00 and zone Asia/Dhaka.
+				'end'         => '2026-09-19 23:59 Asia/Dhaka', // format YY-MM-DD always set time 23:59 and zone Asia/Dhaka.
+				'banner_src'  => WINV_URL . 'assets/img/dashboard_banner/preco_banner_early_bird.png',
+				'url'         => Xpo::generate_utm_link(
+					array(
+						'url'    => 'https://www.wpxpo.com/product/wowrecommend',
+						'utmKey' => 'preco_early_bird',
+					)
+				),
+				'close_color' => '#ffffff',
+				'visibility'  => true,
+			),
 		);
 
 		foreach ( $banner_notices as $key => $notice ) {

@@ -355,8 +355,8 @@ final class Ajax {
 		$order_ids = Utils::normalize_order_ids( explode( ',', sanitize_text_field( wp_unslash( $_GET['order_ids'] ?? '' ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$nonce     = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$options   = $this->sanitize_document_packing_options(
-			wp_unslash( $_GET['multiple_documents_per_page'] ?? '' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			wp_unslash( $_GET['rows_per_page'] ?? 1 ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			sanitize_text_field( wp_unslash( $_GET['multiple_documents_per_page'] ?? '' ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			absint( wp_unslash( $_GET['rows_per_page'] ?? 1 ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		);
 
 		if ( empty( $order_ids ) ) {

@@ -7,10 +7,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template-local variables, not real globals.
 $notification_order              = isset( $order ) && $order instanceof \WC_Order ? $order : null;
 $notification_heading            = isset( $email_heading ) ? (string) $email_heading : '';
 $notification_additional_content = isset( $additional_content ) ? (string) $additional_content : '';
 $notification_email              = isset( $email ) && is_object( $email ) ? $email : null;
+// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 if ( ! $notification_order || ! $notification_email || ! is_callable( array( $notification_email, 'get_document_label' ) ) ) {
 	return;

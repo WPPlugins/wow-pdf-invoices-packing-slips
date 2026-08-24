@@ -171,7 +171,7 @@ final class DocumentService {
 
 		$query = $wpdb->prepare( $sql, $meta_keys ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Placeholders are properly prepared above, but PHPCS cannot verify due to dynamic query structure.
 
-		$rows = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+		$rows = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- $query built via $wpdb->prepare() above.
 
 		return is_array( $rows ) ? $rows : array();
 	}

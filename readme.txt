@@ -2,9 +2,9 @@
 Contributors: wpxpo
 Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, shipping label
 Requires at least: 6.4
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -265,6 +265,10 @@ This plugin uses [IPInfo](https://ipinfo.io/) to determine the user’s country 
 
 == Changelog ==
 
+= 1.0.9 - 24 Aug 2026 =
+* Fix: Invoice total section alignment was not correct.
+* Fix: Formatting issue with the "Total" section in the credit note document.
+
 = 1.0.8 - 16 Aug 2026 =
 * New: Tax amount column in invoice, credit note, and delivery note document.
 * Fix: Currency symbol not rendering properly for some currencies.
@@ -285,13 +289,5 @@ This plugin uses [IPInfo](https://ipinfo.io/) to determine the user’s country 
 = 1.0.4 - 06 Jul 2026 =
 * New: Templates for all documents.
 * Fix: Plugin size optimization.
-
-= 1.0.3 - 25 Jun 2026 =
-* Fix: Fatal error on credit note generation in some cases.
-* Fix: Various style related fixes.
-
-= 1.0.2 - 18 Jun 2026 =
-* New: Printing multiple documents in the same page for saving cost in Bulk export.
-* New: Custom page size for shipping labels.
 
 [View the changelogs for older versions.](https://bitbucket.org/wpstabon/wow-pdf-invoices-packing-slips/src/release/changelog.txt)

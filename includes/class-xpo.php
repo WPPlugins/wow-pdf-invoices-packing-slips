@@ -218,10 +218,20 @@ class Xpo {
 	 */
 	public static function generate_utm_link( $params = array() ) {
 		$default_config = array(
-			'new_year' => array(
+			'new_year'           => array(
 				'source'   => 'db-wowinvoice-notice',
 				'medium'   => 'new-year-sale',
 				'campaign' => 'wowaddons-dashboard',
+			),
+			'preco_insider_deal' => array(
+				'source'   => 'db-wowinvoice-notice',
+				'medium'   => 'insider-deal',
+				'campaign' => 'wowinvoice-dashboard',
+			),
+			'preco_early_bird'   => array(
+				'source'   => 'db-wowinvoice-notice',
+				'medium'   => 'early-bird',
+				'campaign' => 'wowinvoice-dashboard',
 			),
 		);
 

@@ -392,10 +392,10 @@ class Cn2 extends BaseTemplate {
 								<?php foreach ( $totals as $row_index => $row ) : ?>
 									<?php $is_total = $row_index === $total_row_index; ?>
 									<tr>
-										<td style="width: 44%; padding: 6px 12px; border-bottom: 1px solid #dddddd; color: #2f2f2f; <?php echo $is_total ? 'font-weight: 600; background: #f0f0f0;' : 'font-weight: normal;'; ?>" class="fs-body-small">
+										<td style="width: 44%; padding: 6px 12px; border-bottom: 1px solid #dddddd; color: #2f2f2f; vertical-align: top; <?php echo $is_total ? 'font-weight: 600; background: #f0f0f0;' : 'font-weight: normal;'; ?>" class="fs-body-small">
 											<?php echo esc_html( (string) ( $row['label'] ?? '' ) ); ?>
 										</td>
-										<td style="padding: 6px 12px; border-bottom: 1px solid #dddddd; color: #242424; <?php echo $is_total ? 'font-weight: 600; background: #f0f0f0;' : 'font-weight: normal;'; ?>" class="winv-right fs-body-small">
+										<td style="padding: 6px 12px; border-bottom: 1px solid #dddddd; color: #242424; vertical-align: top; <?php echo $is_total ? 'font-weight: 600; background: #f0f0f0;' : 'font-weight: normal;'; ?>" class="winv-right fs-body-small">
 											<?php echo $row['value'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</td>
 									</tr>

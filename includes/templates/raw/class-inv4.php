@@ -279,10 +279,10 @@ class Inv4 extends BaseTemplate {
 								$row_color      = $is_total ? '#ffffff' : '#2f2f2f';
 								?>
 								<tr style="<?php echo '' !== $row_background ? 'background: ' . esc_attr( $row_background ) . ';' : ''; ?>">
-									<td style="width: 44%; padding: 8px; border-bottom: 1px solid #ced4da; color: <?php echo esc_attr( $row_color ); ?>; font-weight: normal;" class="fs-body-small">
+									<td style="width: 44%; padding: 8px; border-bottom: 1px solid #ced4da; color: <?php echo esc_attr( $row_color ); ?>; font-weight: normal; vertical-align: top;" class="fs-body-small">
 										<?php echo esc_html( (string) ( $row['label'] ?? '' ) ); ?>
 									</td>
-									<td style="padding: 8px; border-bottom: 1px solid #ced4da; color: <?php echo esc_attr( $row_color ); ?>; <?php echo $is_total ? 'font-weight: 600;' : ''; ?>" class="winv-right fs-body-small">
+									<td style="padding: 8px; border-bottom: 1px solid #ced4da; color: <?php echo esc_attr( $row_color ); ?>; vertical-align: top; <?php echo $is_total ? 'font-weight: 600;' : ''; ?>" class="winv-right fs-body-small">
 										<?php echo $row['value'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									</td>
 								</tr>

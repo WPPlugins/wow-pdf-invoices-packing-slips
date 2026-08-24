@@ -76,7 +76,7 @@ final class EmailDownloadButton {
 			$url   = esc_url( $button['url'] );
 
 			echo '<tr><td align="center" style="padding:12px 0 0;">';
-			echo '<a href="' . $url . '" class="winv-email-print-button" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 24px;background-color:' . esc_attr( $base ) . ';color:' . esc_attr( $btn_color ) . ';font-weight:600;text-decoration:none;border-radius:4px;">';
+			echo '<a href="' . esc_url( $url ) . '" class="winv-email-print-button" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 24px;background-color:' . esc_attr( $base ) . ';color:' . esc_attr( $btn_color ) . ';font-weight:600;text-decoration:none;border-radius:4px;">';
 			echo $label; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			echo '</a></td></tr>';
 		}
