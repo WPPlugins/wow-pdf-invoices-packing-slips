@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.9\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-24T08:50:59+00:00\n"
+"POT-Creation-Date: 2026-08-30T05:06:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -123,7 +123,7 @@ msgstr ""
 #: includes/class-ajax.php:292
 #: includes/class-ajax.php:371
 #: includes/class-ajax.php:420
-#: includes/utils/class-notice.php:887
+#: includes/utils/class-notice.php:940
 msgid "Invalid nonce."
 msgstr ""
 
@@ -158,7 +158,7 @@ msgstr ""
 
 #: includes/class-ajax.php:105
 #: includes/class-ajax.php:140
-#: includes/utils/class-notice.php:891
+#: includes/utils/class-notice.php:944
 msgid "Invalid request."
 msgstr ""
 
@@ -1442,27 +1442,27 @@ msgstr ""
 msgid "WowInvoice logged an error in this request."
 msgstr ""
 
-#: includes/utils/class-notice.php:95
+#: includes/utils/class-notice.php:141
 msgid "Hello Bar Action performed"
 msgstr ""
 
-#: includes/utils/class-notice.php:258
+#: includes/utils/class-notice.php:311
 msgid "Dismiss"
 msgstr ""
 
-#: includes/utils/class-notice.php:839
+#: includes/utils/class-notice.php:892
 msgid "Want to help make WowInvoice even more awesome?"
 msgstr ""
 
-#: includes/utils/class-notice.php:841
+#: includes/utils/class-notice.php:894
 msgid "Allow us to collect diagnostic data and usage information. see "
 msgstr ""
 
-#: includes/utils/class-notice.php:842
+#: includes/utils/class-notice.php:895
 msgid "what we collect."
 msgstr ""
 
-#: includes/utils/class-notice.php:860
+#: includes/utils/class-notice.php:913
 msgid "Accept & Close"
 msgstr ""
 
