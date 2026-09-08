@@ -194,6 +194,7 @@ class PartialPayments {
 			self::get_acowebs_data( $order ),
 			self::get_wc_deposits_data( $order ),
 			self::get_yith_deposits_data( $order ),
+			self::get_wopb_data( $order ),
 		);
 
 		foreach ( $providers as $data ) {
@@ -394,6 +395,94 @@ class PartialPayments {
 			'deposit_date'  => $deposit_date,
 			'balance_date'  => $balance_date,
 		);
+	}
+
+	/**
+	 * Get partial payment data from WowStore (product-blocks-pro) Partial Payment addon.
+	 *
+	 * WowStore keeps the deposit amount on the original order itself
+	 * (`wopb_total_deposit`/`wopb_total_due`) and, once the deposit is charged,
+	 * creates two child orders of custom type `wopb_deposit_order` — one
+	 * already-paid "deposit" order and one "due" order for the remaining
+	 * balance, both linked via native `parent_id`. Deposit-paid state is the
+	 * original order's own `is_paid()`; balance-paid state is the due child
+	 * order's own `is_paid()`. Neither carries its own paid-date meta, so
+	 * dates fall back to each order's native WooCommerce paid date.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Order instance.
+	 * @return array{provider: string, paid: float, remaining: float, total: float, previous_paid: float, current_paid: float, is_final: bool, deposit_date: string, balance_date: string}
+	 */
+	private static function get_wopb_data( $order ) {
+		if ( ! is_object( $order ) || ! method_exists( $order, 'get_meta' ) ) {
+			return self::get_empty_data();
+		}
+
+		$deposit_total = (float) $order->get_meta( 'wopb_total_deposit', true );
+
+		if ( $deposit_total <= 0 ) {
+			return self::get_empty_data();
+		}
+
+		$due_order    = self::get_wopb_due_order( $order );
+		$due_total    = $due_order ? (float) $due_order->get_total() : (float) $order->get_meta( 'wopb_total_due', true );
+		$deposit_paid = self::is_order_paid( $order ) ? $deposit_total : 0.0;
+		$deposit_date = $deposit_paid > 0 ? self::get_order_paid_date_string( $order ) : '';
+		$due_paid     = ( $due_order && self::is_order_paid( $due_order ) ) ? $due_total : 0.0;
+		$balance_date = $due_paid > 0 ? self::get_order_paid_date_string( $due_order ) : '';
+
+		return array(
+			'provider'      => 'wopb_deposits',
+			'paid'          => $deposit_paid + $due_paid,
+			'remaining'     => $due_paid > 0 ? 0.0 : $due_total,
+			'total'         => $deposit_total + $due_total,
+			'previous_paid' => $due_paid > 0 ? $deposit_paid : 0.0,
+			'current_paid'  => $due_paid > 0 ? $due_paid : $deposit_paid,
+			'is_final'      => false,
+			'deposit_date'  => $deposit_date,
+			'balance_date'  => $balance_date,
+		);
+	}
+
+	/**
+	 * Get the WowStore "due" (remaining balance) child order for a given
+	 * original order, if one has been created yet.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Original order instance.
+	 * @return WC_Order|null
+	 */
+	private static function get_wopb_due_order( $order ) {
+		if ( ! function_exists( 'wc_get_orders' ) || ! method_exists( $order, 'get_id' ) ) {
+			return null;
+		}
+
+		try {
+			$children = wc_get_orders(
+				array(
+					'parent'         => $order->get_id(),
+					'status'         => 'all',
+					'posts_per_page' => -1,
+					'type'           => 'wopb_deposit_order',
+				)
+			);
+		} catch ( \Throwable $e ) {
+			return null;
+		}
+
+		foreach ( (array) $children as $child ) {
+			if ( ! is_object( $child ) || ! method_exists( $child, 'get_total' ) ) {
+				continue;
+			}
+
+			// The deposit (already-paid) child order's total equals the
+			// deposit amount; the due child order's total is the remainder —
+			// distinguish by comparing against the known deposit total rather
+			// than order status, since a due order can already be paid.
+			if ( abs( (float) $child->get_total() - (float) $order->get_meta( 'wopb_total_deposit', true ) ) > 0.01 ) {
+				return $child;
+			}
+		}
+
+		return null;
 	}
 
 	/**

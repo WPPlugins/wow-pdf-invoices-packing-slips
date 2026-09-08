@@ -8,6 +8,8 @@
 
 namespace WINV\Includes\Documents;
 
+use WC_Order;
+use WC_Order_Refund;
 use WINV\Includes\DB;
 use WINV\Includes\Documents\Abstracts\Document;
 use WINV\Includes\Utils\OrderHelper;
@@ -213,19 +215,30 @@ final class DocumentVerification {
 				'label' => __( 'Payment', 'wow-pdf-invoices-packing-slips' ),
 				'value' => $payment_text,
 			),
-			array(
+		);
+
+		// Credit notes show the credited amount, not the order's own
+		// subtotal/tax/total — same case-classified reconciliation used by
+		// the PDF (CreditNoteCaseBuilder), not the order-wide totals.
+		// See docs/credit-note-case-rendering-plan.md.
+		$credit_note_totals = 'cn' === $doc_type ? self::get_credit_note_verification_totals( $order ) : null;
+
+		if ( null !== $credit_note_totals ) {
+			$summary_rows = array_merge( $summary_rows, $credit_note_totals );
+		} else {
+			$summary_rows[] = array(
 				'label' => __( 'Subtotal', 'wow-pdf-invoices-packing-slips' ),
 				'value' => OrderHelper::format_money( (float) $totals['subtotal'], $order, true ),
-			),
-			array(
+			);
+			$summary_rows[] = array(
 				'label' => __( 'Total Tax', 'wow-pdf-invoices-packing-slips' ),
 				'value' => OrderHelper::get_verification_tax_display( $order, $totals ),
-			),
-			array(
+			);
+			$summary_rows[] = array(
 				'label' => __( 'Total', 'wow-pdf-invoices-packing-slips' ),
 				'value' => OrderHelper::format_money( (float) $totals['total'], $order, true ),
-			),
-		);
+			);
+		}
 
 		nocache_headers();
 		status_header( 200 );
@@ -456,6 +469,25 @@ final class DocumentVerification {
 			</body>
 			</html>
 		<?php
+	}
+
+	/**
+	 * Build credit-note summary rows (Net/Tax/Adjustment/TOTAL CREDIT)
+	 * aggregated across all refunds on the order, matching the PDF's
+	 * case-classified totals instead of the order's own subtotal/tax/total.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Order instance (always the parent
+	 *                                        WC_Order here — see OrderHelper::get_order()).
+	 * @return array<int, array{label: string, value: string}>|null Null when there is no refund to summarize.
+	 */
+	private static function get_credit_note_verification_totals( $order ) {
+		if ( ! $order instanceof WC_Order ) {
+			return null;
+		}
+
+		$case_data = CreditNoteCaseBuilder::build_for_order( $order );
+
+		return $case_data ? $case_data['totals'] : null;
 	}
 
 	/**

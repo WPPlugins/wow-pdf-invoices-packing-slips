@@ -9,9 +9,11 @@ namespace WINV\Includes\Makers;
 
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Filesystem\FontDownloader;
+use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\Logger;
 use WINV_Vendor\Mpdf\Config\FontVariables;
 use WINV_Vendor\Mpdf\Mpdf;
+use WINV_Vendor\Mpdf\WatermarkText;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -447,6 +449,19 @@ final class MpdfMaker implements PdfMakerInterface {
 		$mpdf->autoArabic           = true;
 		$mpdf->shrink_tables_to_fit = 1;
 		// phpcs:enable
+
+		if ( Flags::is_previewing() && Flags::is_free_user() ) {
+			$mpdf->SetWatermarkText(
+				new WatermarkText(
+					esc_html__( 'PREVIEW', 'wow-pdf-invoices-packing-slips' ),
+					96,
+					45,
+					'#ff8080',
+					0.2
+				)
+			);
+			$mpdf->showWatermarkText = true; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
+		}
 	}
 
 	/**

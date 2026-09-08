@@ -7,6 +7,7 @@ use WC_Order_Item_Fee;
 use WC_Order_Item_Product;
 use WC_Order_Refund;
 use WINV\Includes\DB;
+use WINV\Includes\Documents\CreditNoteCaseBuilder;
 use WINV\Includes\Documents\OrderMeta;
 use WINV\Includes\Integrations\Vat;
 use WINV\Includes\Integrations\PartialPayments;
@@ -800,6 +801,12 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_preview_data( WC_Order $order, $doc_type = 'inv' ) {
+		// Credit note previews show the combined credited lines/totals across
+		// all of the order's refunds, not the whole order — same
+		// case-classified logic as the PDF (CreditNoteCaseBuilder).
+		$is_credit_note      = ( 'cn' === $doc_type );
+		$credit_note_preview = $is_credit_note ? self::get_credit_note_preview_overrides( $order ) : null;
+
 		$identity         = self::get_identity_data( $order, $doc_type );
 		$totals           = self::get_totals_data( $order );
 		$first_name       = method_exists( $order, 'get_billing_first_name' ) ? sanitize_text_field( $order->get_billing_first_name() ) : '';
@@ -814,6 +821,9 @@ class OrderHelper {
 		$payment_method   = method_exists( $order, 'get_payment_method_title' ) ? (string) $order->get_payment_method_title() : '';
 		$customer_note    = method_exists( $order, 'get_customer_note' ) ? (string) $order->get_customer_note() : '';
 		$billing_phone    = method_exists( $order, 'get_billing_phone' ) ? trim( (string) $order->get_billing_phone() ) : '';
+
+		/** This filter is documented in includes/templates/class-template-data-preparer.php. */
+		$custom_meta_rows = apply_filters( 'winv_order_meta_rows', array(), $order, array() );
 		$shipping_name    = self::get_person_name( $order, 'shipping' );
 		$shipping_phone   = method_exists( $order, 'get_shipping_phone' ) ? trim( (string) $order->get_shipping_phone() ) : '';
 		$formatted_total  = self::format_money( $totals['total'], $order, true );
@@ -846,17 +856,18 @@ class OrderHelper {
 			'paymentMethod'         => $payment_method,
 			'billingAddress'        => $billing_address,
 			'billingPhone'          => $billing_phone,
+			'customMetaRows'        => $custom_meta_rows,
 			'billingTaxId'          => $billing_tax_id,
 			'shippingName'          => $shipping_name,
 			'shippingAddress'       => $shipping_address,
 			'shippingPhone'         => $shipping_phone,
 			'shippingTaxId'         => $shipping_tax_id,
-			'items'                 => self::get_preview_items( $order ),
-			'freeLineItems'         => self::get_free_line_items( $order ),
-			'subtotal'              => self::format_money( $totals['subtotal'], $order, true ),
-			'discount'              => self::format_money( $totals['discount'], $order, true ),
-			'tax'                   => self::format_money( $totals['tax'], $order, true ),
-			'shippingAmount'        => self::format_money( $totals['shipping'], $order, true ),
+			'items'                 => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['items'] : array() ) : self::get_preview_items( $order ),
+			'freeLineItems'         => $is_credit_note ? array() : self::get_free_line_items( $order ),
+			'subtotal'              => $is_credit_note ? '' : self::format_money( $totals['subtotal'], $order, true ),
+			'discount'              => $is_credit_note ? '' : self::format_money( $totals['discount'], $order, true ),
+			'tax'                   => $is_credit_note ? '' : self::format_money( $totals['tax'], $order, true ),
+			'shippingAmount'        => $is_credit_note ? '' : self::format_money( $totals['shipping'], $order, true ),
 			'paid'                  => self::format_money( $totals['paid'], $order, true ),
 			'isPartialPayment'      => 'inv' === $doc_type && '' !== $totals['partial_payment_provider'],
 			'isFinalPartialPayment' => 'inv' === $doc_type && ! empty( $totals['partial_payment_is_final'] ),
@@ -871,13 +882,13 @@ class OrderHelper {
 			'balanceDueAmount'      => self::format_money( $totals['partial_payment_remaining'], $order, true ),
 			'refunded'              => self::format_money( $totals['refunded'], $order, true ),
 			'status'                => $status,
-			'total'                 => $totals['total'],
+			'total'                 => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['total'] : 0.0 ) : $totals['total'],
 			'totalWeight'           => $total_weight,
-			'formattedTotal'        => $formatted_total,
+			'formattedTotal'        => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['formatted_total'] : self::format_money( 0.0, $order, true ) ) : $formatted_total,
 			'customerNote'          => $customer_note,
 			'currency'              => $currency,
 			'label'                 => $label,
-			'fees'                  => array_map(
+			'fees'                  => $is_credit_note ? array() : array_map(
 				static function ( $fee ) use ( $order ) {
 					return array(
 						'label'  => (string) ( $fee['label'] ?? '' ),
@@ -886,6 +897,13 @@ class OrderHelper {
 				},
 				$totals['fees']
 			),
+			// Pre-built case-classified label/value rows (Net credit, Tax
+			// credit, Order adjustment, TOTAL CREDIT, etc.) from
+			// CreditNoteCaseBuilder — bypasses the generic subtotal/discount/
+			// tax/shipping totals shape for credit notes, same as the PDF path.
+			'totalsRows'            => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['totals_rows'] : array() ) : null,
+			'creditNoteCase'        => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['case'] : null ) : null,
+			'creditNoteReason'      => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['reason'] : null ) : null,
 			// 'paid'                   => self::format_money( $totals['paid'], $order, true ),
 			// 'refunded'               => self::format_money( $totals['refunded'], $order, true ),
 			// 'status'                 => $status,
@@ -895,6 +913,73 @@ class OrderHelper {
 			// 'customerNote'           => $customer_note,
 			// 'currency'               => $currency,
 			// 'label'                  => $label,
+		);
+	}
+
+	/**
+	 * Build credit-note preview overrides (items/totals) aggregated across
+	 * all of the order's refunds, using the same case-classified logic as
+	 * the PDF. Returns null when the order has no refund to preview (falls
+	 * back to the generic order-shaped preview upstream).
+	 *
+	 * @param WC_Order $order Parent order.
+	 * @return array{items: array, total: float, formatted_total: string, totals_rows: array, case: string, reason: string}|null
+	 */
+	private static function get_credit_note_preview_overrides( WC_Order $order ) {
+		$case_data = CreditNoteCaseBuilder::build_for_order( $order );
+
+		if ( ! $case_data ) {
+			return null;
+		}
+
+		$total = 0.0;
+		foreach ( $order->get_refunds() as $refund ) {
+			$total += abs( (float) $refund->get_amount() );
+		}
+
+		return array(
+			'items'           => array_map(
+				static function ( $item ) {
+					// CreditNoteCaseBuilder rows can carry a null name/sku
+					// (e.g. the unallocated "Order adjustment" row has no
+					// real product to name) — show '—' in the JS preview,
+					// matching how PHP already renders null qty/amount/tax
+					// as '—' in to_template_item().
+					return array(
+						'name'          => null !== $item['name'] && '' !== $item['name'] ? $item['name'] : '—',
+						'variant'       => $item['variation'],
+						'sku'           => null !== $item['sku'] && '' !== $item['sku'] ? $item['sku'] : '—',
+						'imageUrl'      => $item['image_url'],
+						'amount'        => $item['amount'],
+						'discount'      => $item['discount_percent'],
+						'afterDiscount' => $item['after_discount'],
+						'depositAmount' => $item['deposit_amount'],
+						'qty'           => $item['qty_display'],
+						'taxRate'       => $item['tax_percent'],
+						'taxAmount'     => $item['tax_amount'],
+						'total'         => $item['total'],
+						'weight'        => $item['weight'],
+						'dimensions'    => $item['dimensions'],
+					);
+				},
+				$case_data['items']
+			),
+			'total'           => $total,
+			'formatted_total' => self::format_money( $total, $order, true ),
+			// CreditNoteCaseBuilder::build_totals_rows() formats 'value' as
+			// HTML (wc_price()) for the PDF templates, which echo it
+			// unescaped. The JS builder renders totals as a plain React
+			// child (no dangerouslySetInnerHTML), so raw markup would leak
+			// onto the page as literal text — strip tags for this consumer.
+			'totals_rows'     => array_map(
+				static function ( $row ) {
+					$row['value'] = html_entity_decode( wp_strip_all_tags( (string) ( $row['value'] ?? '' ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+					return $row;
+				},
+				$case_data['totals']
+			),
+			'case'            => $case_data['case'],
+			'reason'          => $case_data['reason'],
 		);
 	}
 

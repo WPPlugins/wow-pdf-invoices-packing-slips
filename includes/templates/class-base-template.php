@@ -260,27 +260,27 @@ abstract class BaseTemplate implements Template {
 	 */
 	private function get_handling_icon_config( $type ) {
 		$icons = array(
-			'fragile' => array(
+			'fragile'                      => array(
 				'file'     => 'fragile.png',
 				'title'    => esc_html__( 'FRAGILE', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Please Handle With Care', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'handle-with-care' => array(
+			'handle-with-care'             => array(
 				'file'     => 'handle-with-care.png',
 				'title'    => esc_html__( 'HANDLE WITH CARE', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Carry And Place Gently', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'keep-dry' => array(
+			'keep-dry'                     => array(
 				'file'     => 'keep-dry.png',
 				'title'    => esc_html__( 'KEEP DRY', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Protect From Rain And Moisture', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'this-side-up' => array(
+			'this-side-up'                 => array(
 				'file'     => 'this-side-up.png',
 				'title'    => esc_html__( 'THIS SIDE UP', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Keep The Package Upright', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'temperature-sensitive' => array(
+			'temperature-sensitive'        => array(
 				'file'     => 'temperature-sensitive.png',
 				'title'    => esc_html__( 'TEMPERATURE SENSITIVE', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Store Within The Marked Temperature Range', 'wow-pdf-invoices-packing-slips' ),
@@ -290,54 +290,54 @@ abstract class BaseTemplate implements Template {
 				'title'    => esc_html__( 'PROTECT FROM SUNLIGHT', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Keep Away From Direct Sunlight', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'do-not-stack' => array(
+			'do-not-stack'                 => array(
 				'file'     => 'do-not-stack.png',
 				'title'    => esc_html__( 'DO NOT STACK', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Do Not Place Other Items On Top', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'do-not-open-with-knife' => array(
+			'do-not-open-with-knife'       => array(
 				'file'     => 'do-not-open-with-knife.png',
 				'title'    => esc_html__( 'DO NOT OPEN WITH KNIFE', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Open Carefully Without Sharp Tools', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'do-not-place-near-magnets' => array(
+			'do-not-place-near-magnets'    => array(
 				'file'     => 'do-not-place-near-magnets.png',
 				'title'    => esc_html__( 'KEEP AWAY FROM MAGNETS', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Avoid Magnetic Fields', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'do-not-hook' => array(
+			'do-not-hook'                  => array(
 				'file'     => 'do-not-hook.png',
 				'title'    => esc_html__( 'DO NOT HOOK', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Do Not Lift Using Hooks', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'do-not-lift' => array(
+			'do-not-lift'                  => array(
 				'file'     => 'do-not-lift.png',
 				'title'    => esc_html__( 'DO NOT LIFT', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Use Approved Handling Equipment', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'two-person-lifting' => array(
+			'two-person-lifting'           => array(
 				'file'     => 'two-person-lifting.png',
 				'title'    => esc_html__( 'TWO PERSON LIFT', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Team Lift Required', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'trolley-lifting' => array(
+			'trolley-lifting'              => array(
 				'file'     => 'trolley-lifting.png',
 				'title'    => esc_html__( 'USE TROLLEY', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Move Using A Trolley Or Cart', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'flammable-materials' => array(
+			'flammable-materials'          => array(
 				'file'     => 'flammable-materials.png',
 				'title'    => esc_html__( 'FLAMMABLE', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Keep Away From Heat And Flames', 'wow-pdf-invoices-packing-slips' ),
 			),
-			'scope' => array(
+			'scope'                        => array(
 				'file'     => 'scope.png',
 				'title'    => esc_html__( 'CENTER OF GRAVITY', 'wow-pdf-invoices-packing-slips' ),
 				'subTitle' => esc_html__( 'Lift From The Marked Balance Point', 'wow-pdf-invoices-packing-slips' ),
 			),
 		);
 
-		$icon = $icons[ $type ] ?? $icons['fragile'];
+		$icon        = $icons[ $type ] ?? $icons['fragile'];
 		$icon['url'] = trailingslashit( WINV_URL ) . 'assets/img/handling-icons/' . $icon['file'];
 
 		return $icon;

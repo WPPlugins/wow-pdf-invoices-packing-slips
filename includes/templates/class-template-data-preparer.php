@@ -6,6 +6,7 @@ use WC_Order;
 use WC_Order_Item_Product;
 use WC_Order_Refund;
 use WINV\Includes\DB;
+use WINV\Includes\Documents\CreditNoteCaseBuilder;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\OrderMeta;
@@ -48,6 +49,17 @@ class TemplateDataPreparer {
 	 * @return array
 	 */
 	private static function prepare_document_data( array $data, $order, $type ) {
+		// Credit notes are always identity/customer/address-resolved against
+		// the parent order, never the refund object itself — a WC_Order_Refund
+		// has no real order number/customer/address of its own (it inherits
+		// WC_Abstract_Order's defaults, which would show the refund's own
+		// post ID as the "order number"). Only the credited line items/totals
+		// are refund-specific; see the credit-note case branch below.
+		if ( 'cn' === $type && $order instanceof WC_Order_Refund ) {
+			$parent_order = wc_get_order( $order->get_parent_id() );
+			$order        = $parent_order instanceof WC_Order ? $parent_order : $order;
+		}
+
 		$identity        = OrderHelper::get_identity_data( $order, $type );
 		$db              = DB::get_instance();
 		$settings        = $db->get_settings();
@@ -88,8 +100,38 @@ class TemplateDataPreparer {
 		$barcode_code               = Flags::is_pro_or_previewing() ? $order_number : '';
 		$terms_html                 = Flags::is_pro_or_previewing() ? self::render_rich_text( $data['termsConditionsNoteText'] ?? '' ) : '';
 		$footer_html                = Flags::is_pro_or_previewing() ? self::render_rich_text( self::get_store_value( $store, $data, 'footer' ) ) : '';
-		$product_meta_config       = self::normalize_meta_config( $data['productMeta'] ?? array() );
-		$items                     = self::build_items( $order, $flags, $product_meta_config, $product_sorting );
+		$product_meta_config        = self::normalize_meta_config( $data['productMeta'] ?? array() );
+
+		// Credit notes render only the refunded lines, classified into
+		// cases A-K, instead of the full order — see
+		// docs/credit-note-case-rendering-plan.md. One credit note per order
+		// aggregates every refund on that order (not just the one, if any,
+		// that triggered this render) so a quantity row from an earlier
+		// refund and an adjustment row from a later one on the same line
+		// are combined into a single Case E, rather than only the most
+		// recent refund's rows.
+		$is_credit_note   = ( 'cn' === $type && $order instanceof WC_Order );
+		$credit_note_case = null;
+		if ( $is_credit_note ) {
+			$credit_note_case = CreditNoteCaseBuilder::build_for_order(
+				$order,
+				self::get_label( $data, 'totalLabel' ),
+				array(
+					'product_credit' => self::get_label( $data, 'productCreditLabel' ),
+					'fee_credit'     => self::get_label( $data, 'feeCreditLabel' ),
+					'net_credit'     => self::get_label( $data, 'netCreditLabel' ),
+					'tax_credit'     => self::get_label( $data, 'taxCreditLabel' ),
+				)
+			);
+		}
+
+		// A credit note with no refunds must render empty, not fall back to
+		// the full order — only non-credit-note types use build_items()/build_totals().
+		if ( $is_credit_note ) {
+			$items = $credit_note_case ? $credit_note_case['items'] : array();
+		} else {
+			$items = self::build_items( $order, $flags, $product_meta_config, $product_sorting, false );
+		}
 
 		return array(
 			'header_text'     => $data['headerText'],
@@ -129,11 +171,12 @@ class TemplateDataPreparer {
 			'product_sorting' => $product_sorting,
 			'product_columns' => self::build_product_columns( $type, $flags, $labels, $items ),
 			'items'           => $items,
-			'freeLineItems'   => self::build_free_line_items(
+			'freeLineItems'   => $is_credit_note ? array() : self::build_free_line_items(
 				$order,
 				$flags,
 				$product_meta_config,
-				$product_sorting
+				$product_sorting,
+				false
 			),
 			'store_profile'   => self::build_store_profile(
 				$store,
@@ -157,7 +200,9 @@ class TemplateDataPreparer {
 				self::normalize_meta_config( $data['customerMeta'] ?? array() )
 			),
 			'terms_html'      => $terms_html,
-			'totals'          => self::build_totals( $order, $flags, $labels, $type, $totals_data ),
+			'totals'          => $is_credit_note
+				? ( $credit_note_case ? $credit_note_case['totals'] : array() )
+				: self::build_totals( $order, $flags, $labels, $type, $totals_data ),
 		);
 	}
 
@@ -669,6 +714,9 @@ class TemplateDataPreparer {
 			$meta_rows = array_merge( $meta_rows, self::build_configured_order_meta_rows( $order, $order_meta_config ) );
 		}
 
+		// integrators add custom rows
+		$meta_rows = apply_filters( 'winv_order_meta_rows', $meta_rows, $order );
+
 		return $meta_rows;
 	}
 
@@ -1034,9 +1082,10 @@ class TemplateDataPreparer {
 	 * @param array                    $flags Enabled flags.
 	 * @param array                    $product_meta_config Selected product meta config.
 	 * @param string                   $product_sorting Product sorting mode.
+	 * @param bool                     $is_credit_note Whether items are being built for a credit note.
 	 * @return array
 	 */
-	private static function build_items( $order, array $flags, array $product_meta_config = array(), $product_sorting = '' ) {
+	private static function build_items( $order, array $flags, array $product_meta_config = array(), $product_sorting = '', $is_credit_note = false ) {
 		$items          = method_exists( $order, 'get_items' ) ? $order->get_items( 'line_item' ) : array();
 		$prepared_items = array();
 
@@ -1064,7 +1113,7 @@ class TemplateDataPreparer {
 				'product_meta'     => self::build_item_product_meta_rows( $product, $product_meta_config ),
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
-				'tax_percent'      => $item_data['tax_percent'],
+				'tax_percent'      => $is_credit_note ? '' : $item_data['tax_percent'],
 				'tax_amount'       => $item_data['tax_amount'],
 				'total'            => $item_data['total'],
 				'deposit_amount'   => $item_data['deposit_amount'],
@@ -1084,9 +1133,10 @@ class TemplateDataPreparer {
 	 * @param array                    $flags Enabled flags.
 	 * @param array                    $product_meta_config Selected product meta config.
 	 * @param string                   $product_sorting Product sorting.
+	 * @param bool                     $is_credit_note Whether items are being built for a credit note.
 	 * @return array
 	 */
-	private static function build_free_line_items( $order, array $flags, array $product_meta_config = array(), $product_sorting = '' ) {
+	private static function build_free_line_items( $order, array $flags, array $product_meta_config = array(), $product_sorting = '', $is_credit_note = false ) {
 		$items          = method_exists( $order, 'get_items' ) ? $order->get_items( 'line_item' ) : array();
 		$prepared_items = array();
 
@@ -1117,7 +1167,7 @@ class TemplateDataPreparer {
 				'product_meta'     => self::build_item_product_meta_rows( $product, $product_meta_config ),
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
-				'tax_percent'      => $item_data['tax_percent'],
+				'tax_percent'      => $is_credit_note ? '' : $item_data['tax_percent'],
 				'tax_amount'       => $item_data['tax_amount'],
 				'total'            => $item_data['total'],
 				'variation'        => $item_data['variation'],

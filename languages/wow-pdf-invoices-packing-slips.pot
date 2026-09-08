@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.10\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-30T05:06:55+00:00\n"
+"POT-Creation-Date: 2026-09-08T04:09:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -119,10 +119,10 @@ msgstr ""
 
 #: includes/class-ajax.php:64
 #: includes/class-ajax.php:109
-#: includes/class-ajax.php:171
-#: includes/class-ajax.php:292
-#: includes/class-ajax.php:371
-#: includes/class-ajax.php:420
+#: includes/class-ajax.php:175
+#: includes/class-ajax.php:296
+#: includes/class-ajax.php:375
+#: includes/class-ajax.php:424
 #: includes/utils/class-notice.php:940
 msgid "Invalid nonce."
 msgstr ""
@@ -132,8 +132,8 @@ msgid "You do not have permission to regenerate this order."
 msgstr ""
 
 #: includes/class-ajax.php:72
-#: includes/class-ajax.php:300
-#: includes/class-ajax.php:379
+#: includes/class-ajax.php:304
+#: includes/class-ajax.php:383
 #: includes/rest/class-bulk-export-rest.php:398
 #: includes/rest/class-bulk-export-rest.php:708
 msgid "WooCommerce is required."
@@ -141,9 +141,9 @@ msgstr ""
 
 #: includes/class-ajax.php:78
 #: includes/class-ajax.php:119
-#: includes/class-ajax.php:154
-#: includes/class-ajax.php:193
-#: includes/documents/class-document-verification.php:128
+#: includes/class-ajax.php:158
+#: includes/class-ajax.php:197
+#: includes/documents/class-document-verification.php:130
 #: includes/rest/class-bulk-export-rest.php:507
 msgid "Order not found."
 msgstr ""
@@ -157,13 +157,13 @@ msgid "Failed to regenerate document."
 msgstr ""
 
 #: includes/class-ajax.php:105
-#: includes/class-ajax.php:140
+#: includes/class-ajax.php:144
 #: includes/utils/class-notice.php:944
 msgid "Invalid request."
 msgstr ""
 
 #: includes/class-ajax.php:113
-#: includes/class-ajax.php:148
+#: includes/class-ajax.php:152
 msgid "This document type is available for Pro users only."
 msgstr ""
 
@@ -171,82 +171,86 @@ msgstr ""
 msgid "You do not have permission to access this order."
 msgstr ""
 
-#: includes/class-ajax.php:144
+#: includes/class-ajax.php:127
+msgid "This order has no refund, so a credit note is not available."
+msgstr ""
+
+#: includes/class-ajax.php:148
 msgid "Invalid download hash."
 msgstr ""
 
-#: includes/class-ajax.php:175
-#: includes/class-ajax.php:288
-#: includes/class-ajax.php:367
+#: includes/class-ajax.php:179
+#: includes/class-ajax.php:292
+#: includes/class-ajax.php:371
 #: includes/rest/class-bulk-export-rest.php:154
 msgid "Invalid document type."
 msgstr ""
 
-#: includes/class-ajax.php:179
+#: includes/class-ajax.php:183
 msgid "You do not have permission to preview this document."
 msgstr ""
 
-#: includes/class-ajax.php:185
+#: includes/class-ajax.php:189
 #: includes/rest/class-builder-rest.php:302
 msgid "No order found for preview."
 msgstr ""
 
-#: includes/class-ajax.php:201
+#: includes/class-ajax.php:205
 msgid "Invalid builder data."
 msgstr ""
 
-#: includes/class-ajax.php:221
+#: includes/class-ajax.php:225
 msgid "Failed to generate document preview."
 msgstr ""
 
-#: includes/class-ajax.php:222
+#: includes/class-ajax.php:226
 msgid "Document engine not available."
 msgstr ""
 
-#: includes/class-ajax.php:280
+#: includes/class-ajax.php:284
 msgid "Invalid action mode."
 msgstr ""
 
-#: includes/class-ajax.php:284
-#: includes/class-ajax.php:363
+#: includes/class-ajax.php:288
+#: includes/class-ajax.php:367
 msgid "No orders selected."
 msgstr ""
 
-#: includes/class-ajax.php:296
-#: includes/class-ajax.php:375
-#: includes/class-ajax.php:424
+#: includes/class-ajax.php:300
+#: includes/class-ajax.php:379
+#: includes/class-ajax.php:428
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-ajax.php:304
-#: includes/class-ajax.php:383
+#: includes/class-ajax.php:308
+#: includes/class-ajax.php:387
 msgid "Invoice is not published."
 msgstr ""
 
-#: includes/class-ajax.php:310
-#: includes/class-ajax.php:397
+#: includes/class-ajax.php:314
+#: includes/class-ajax.php:401
 #: includes/class-init.php:146
 msgid "No invoices available for selected orders."
 msgstr ""
 
-#: includes/class-ajax.php:314
+#: includes/class-ajax.php:318
 msgid "ZIP extension is required for bulk download."
 msgstr ""
 
-#: includes/class-ajax.php:319
+#: includes/class-ajax.php:323
 msgid "Failed to prepare ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:325
+#: includes/class-ajax.php:329
 msgid "Failed to open ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:338
+#: includes/class-ajax.php:342
 msgid "Failed to build ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:429
-#: includes/class-ajax.php:438
+#: includes/class-ajax.php:433
+#: includes/class-ajax.php:442
 msgid "Combined print document not found."
 msgstr ""
 
@@ -372,6 +376,57 @@ msgstr ""
 msgid "Could not create the combined PDF."
 msgstr ""
 
+#: includes/documents/class-credit-note-case-builder.php:404
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Shipping"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:447
+#: includes/utils/class-order-helper.php:481
+msgid "Fee"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:553
+#: includes/templates/class-template-data-preparer.php:424
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Tax"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:769
+#: assets/js/winv-backend.js:1
+msgid "Product credits"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:776
+msgid "Shipping credit"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:784
+#: assets/js/winv-backend.js:1
+msgid "Fee credit"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:796
+#: assets/js/winv-backend.js:1
+msgid "Net Credit"
+msgstr ""
+
+#. translators: %s: tax rate label, e.g. "VAT 20%"
+#: includes/documents/class-credit-note-case-builder.php:813
+msgid "%s credited"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:820
+#: assets/js/winv-backend.js:1
+msgid "Tax credit"
+msgstr ""
+
+#: includes/documents/class-credit-note-case-builder.php:833
+msgid "TOTAL CREDIT"
+msgstr ""
+
 #: includes/documents/class-document-registry.php:38
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:14
@@ -409,43 +464,43 @@ msgstr ""
 msgid "Shipping Label"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:90
+#: includes/documents/class-document-verification.php:92
 msgid "Invalid data."
 msgstr ""
 
-#: includes/documents/class-document-verification.php:91
-#: includes/documents/class-document-verification.php:99
-#: includes/documents/class-document-verification.php:129
-#: includes/documents/class-document-verification.php:139
+#: includes/documents/class-document-verification.php:93
+#: includes/documents/class-document-verification.php:101
+#: includes/documents/class-document-verification.php:131
+#: includes/documents/class-document-verification.php:141
 msgid "Verification Failed"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:98
+#: includes/documents/class-document-verification.php:100
 msgid "The document verification link is invalid or has expired."
 msgstr ""
 
-#: includes/documents/class-document-verification.php:109
+#: includes/documents/class-document-verification.php:111
 msgid "The document could not be generated."
 msgstr ""
 
-#: includes/documents/class-document-verification.php:111
+#: includes/documents/class-document-verification.php:113
 msgid "Download Failed"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:112
+#: includes/documents/class-document-verification.php:114
 msgid "Print Failed"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:138
+#: includes/documents/class-document-verification.php:140
 msgid "The document could not be verified."
 msgstr ""
 
 #. translators: %s: document label.
-#: includes/documents/class-document-verification.php:175
+#: includes/documents/class-document-verification.php:177
 msgid "Verified %s"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:181
+#: includes/documents/class-document-verification.php:183
 #: includes/templates/raw/class-sl1.php:317
 #: includes/templates/raw/class-sl2.php:336
 #: includes/templates/raw/class-sl3.php:345
@@ -454,24 +509,24 @@ msgstr ""
 msgid "Order No"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:209
+#: includes/documents/class-document-verification.php:211
 msgid "Customer Name"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:213
+#: includes/documents/class-document-verification.php:215
 msgid "Payment"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:217
+#: includes/documents/class-document-verification.php:230
 #: assets/js/winv-backend.js:1
 msgid "Subtotal"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:221
+#: includes/documents/class-document-verification.php:234
 msgid "Total Tax"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:225
+#: includes/documents/class-document-verification.php:238
 #: includes/templates/raw/class-sl1.php:388
 #: includes/templates/raw/class-sl2.php:407
 #: includes/templates/raw/class-sl3.php:416
@@ -480,43 +535,43 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:426
+#: includes/documents/class-document-verification.php:439
 msgid "Document details"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:437
+#: includes/documents/class-document-verification.php:450
 msgid "Order summary"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:450
+#: includes/documents/class-document-verification.php:463
 msgid "Download PDF"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:473
+#: includes/documents/class-document-verification.php:505
 #: assets/js/winv-backend.js:1
 msgid "Credit Note No"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:477
+#: includes/documents/class-document-verification.php:509
 #: assets/js/winv-backend.js:1
 msgid "Invoice No"
 msgstr ""
 
 #. translators: %s: document label.
-#: includes/documents/class-document-verification.php:482
+#: includes/documents/class-document-verification.php:514
 msgid "%s No"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:498
+#: includes/documents/class-document-verification.php:530
 msgid "Credit Note Date"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:502
+#: includes/documents/class-document-verification.php:534
 #: assets/js/winv-backend.js:1
 msgid "Invoice Date"
 msgstr ""
 
-#: includes/documents/class-document-verification.php:505
+#: includes/documents/class-document-verification.php:537
 msgid "Document Date"
 msgstr ""
 
@@ -576,7 +631,7 @@ msgid "Fonts downloaded successfully."
 msgstr ""
 
 #: includes/frontend/class-checkout-field.php:364
-#: includes/templates/class-template-data-preparer.php:236
+#: includes/templates/class-template-data-preparer.php:281
 #: assets/js/winv-backend.js:14
 msgid "VAT / Tax ID"
 msgstr ""
@@ -648,7 +703,11 @@ msgstr ""
 msgid "%s ready for order #{order_number}"
 msgstr ""
 
-#: includes/makers/class-mpdf-maker.php:469
+#: includes/makers/class-mpdf-maker.php:456
+msgid "PREVIEW"
+msgstr ""
+
+#: includes/makers/class-mpdf-maker.php:484
 msgid "Source PDF could not be imported."
 msgstr ""
 
@@ -1191,45 +1250,39 @@ msgstr ""
 msgid "Lift From The Marked Balance Point"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:216
+#: includes/templates/class-template-data-preparer.php:261
 #: assets/js/winv-backend.js:1
 msgid "Deposit Amount"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:219
+#: includes/templates/class-template-data-preparer.php:264
 #: assets/js/winv-backend.js:1
 msgid "Tax Amount"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:227
+#: includes/templates/class-template-data-preparer.php:272
 #: assets/js/winv-backend.js:1
 msgid "Deposit Payment"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:228
+#: includes/templates/class-template-data-preparer.php:273
 #: assets/js/winv-backend.js:1
 msgid "Final Payment"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:229
+#: includes/templates/class-template-data-preparer.php:274
 #: assets/js/winv-backend.js:1
 msgid "Balance Due"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:237
+#: includes/templates/class-template-data-preparer.php:282
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:10
 #: assets/js/winv-backend.js:14
 msgid "VAT Number"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:379
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
-msgid "Tax"
-msgstr ""
-
-#: includes/templates/class-template-data-preparer.php:404
+#: includes/templates/class-template-data-preparer.php:449
 #: includes/templates/raw/class-sl2.php:275
 #: includes/templates/raw/class-sl3.php:284
 #: includes/templates/raw/class-sl4.php:291
@@ -1240,7 +1293,7 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:428
+#: includes/templates/class-template-data-preparer.php:473
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:10
 #: assets/js/winv-backend.js:12
@@ -1248,7 +1301,7 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
-#: includes/templates/class-template-data-preparer.php:434
+#: includes/templates/class-template-data-preparer.php:479
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:10
 #: assets/js/winv-backend.js:12
@@ -1470,30 +1523,26 @@ msgstr ""
 msgid "Follow Us"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:210
+#: includes/utils/class-order-helper.php:211
 #: assets/js/winv-backend.js:24
 msgid "Customer"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:221
+#: includes/utils/class-order-helper.php:222
 #: assets/js/winv-backend.js:1
 msgid "Paid"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:236
+#: includes/utils/class-order-helper.php:237
 msgid "Unavailable"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:480
-msgid "Fee"
-msgstr ""
-
 #. translators: 1: order number, 2: customer or company, 3: email
-#: includes/utils/class-order-helper.php:829
+#: includes/utils/class-order-helper.php:839
 msgid "#%1$s - %2$s%3$s"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:831
+#: includes/utils/class-order-helper.php:841
 msgid "Unknown customer"
 msgstr ""
 
@@ -1563,16 +1612,23 @@ msgid "Tax/VAT"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
-msgid "Shipping"
-msgstr ""
-
-#: assets/js/winv-backend.js:1
 msgid "Refunded"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
 msgid "Issue Date"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Credit Qty"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Tax Credit"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Total Credit"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -3432,6 +3488,34 @@ msgid "Credit Note Number Label"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
+msgid "Credit Qty Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "Total Credit Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "Show Tax Credit"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "Tax Credit Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "Product Credits Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "Fee Credit Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "Net Credit Label"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
 msgid "Automate packing slip creation"
 msgstr ""
 
@@ -3568,6 +3652,14 @@ msgid "Loading preview order…"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
+msgid "No refund found"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "This order doesn't have any refund, so a credit note can't be previewed for it."
+msgstr ""
+
+#: assets/js/winv-backend.js:14
 msgid "Back"
 msgstr ""
 
@@ -3613,6 +3705,10 @@ msgstr ""
 
 #: assets/js/winv-backend.js:14
 msgid "Live Preview"
+msgstr ""
+
+#: assets/js/winv-backend.js:14
+msgid "Got it"
 msgstr ""
 
 #: assets/js/winv-backend.js:14

@@ -123,6 +123,10 @@ final class Ajax {
 			wp_die( esc_html__( 'You do not have permission to access this order.', 'wow-pdf-invoices-packing-slips' ), 403 );
 		}
 
+		if ( 'cn' === $doc && DocumentService::should_skip_order_for_document( $order, $doc ) ) {
+			wp_die( esc_html__( 'This order has no refund, so a credit note is not available.', 'wow-pdf-invoices-packing-slips' ), 400 );
+		}
+
 		$this->render_and_stream_document( $order_id, $doc, array(), $inline );
 	}
 
