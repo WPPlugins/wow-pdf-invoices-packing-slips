@@ -233,6 +233,11 @@ class Xpo {
 				'medium'   => 'early-bird',
 				'campaign' => 'wowinvoice-dashboard',
 			),
+			'plugin_meta_48deal' => array(
+				'source'   => 'db-wowinvoice-plugin-meta',
+				'medium'   => 'base-price',
+				'campaign' => 'wowinvoice-dashboard',
+			),
 		);
 
 		$base_url      = $params['url'] ?? 'https://www.wpxpo.com/product/wowinvoice/';

@@ -132,7 +132,7 @@ class Notice {
 		$type           = isset( $request_params['type'] ) ? $request_params['type'] : '';
 
 		if ( 'hello_bar' === $type ) {
-			Xpo::set_transient_without_cache( 'winv_helloBar_ysl_2026_1', 'hide', 1296000 );
+			Xpo::set_transient_without_cache( 'winv_helloBar_48deal_sept_2026', 'hide', 1296000 );
 		}
 
 		return new \WP_REST_Response(

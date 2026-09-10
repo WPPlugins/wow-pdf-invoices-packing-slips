@@ -79,11 +79,11 @@ class Init {
 		new Hooks();
 		DocumentVerification::init();
 		Logger::get_instance();
+		new Notice();
 
 		if ( is_admin() ) {
 			new Deactive();
 			new PluginActions();
-			new Notice();
 			new Options();
 			new OurPlugins();
 			new OrderEditWidget();
@@ -93,6 +93,19 @@ class Init {
 		} else {
 			new FrontendDownload();
 		}
+
+		add_filter( 'body_class', array( $this, 'body_class_callback' ) );
+	}
+
+	/**
+	 * Add a body class on the frontend, site-wide.
+	 *
+	 * @param array $classes Body classes.
+	 * @return array
+	 */
+	public function body_class_callback( $classes ) {
+		$classes[] = 'winv-page';
+		return $classes;
 	}
 
 	/**

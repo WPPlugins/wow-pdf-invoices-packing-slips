@@ -46,22 +46,22 @@ class PluginActions {
 				$url  = Xpo::generate_utm_link();
 
 				// Determine if a promotional window is currently active.
-				$is_offer_running = false;
+				$is_offer_running = true;
 
 				if ( $is_offer_running ) {
 					$current_time = gmdate( 'U' );
-					$start        = '2026-01-01 00:00 Asia/Dhaka';
-					$end          = '2026-02-15 23:59 Asia/Dhaka';
+					$start        = '2026-09-10 00:00 Asia/Dhaka';
+					$end          = '2026-10-10 23:59 Asia/Dhaka';
 					$notice_start = gmdate( 'U', strtotime( $start ) );
 					$notice_end   = gmdate( 'U', strtotime( $end ) );
 					if ( $current_time >= $notice_start && $current_time <= $notice_end ) {
 						$url  = Xpo::generate_utm_link(
 							array(
-								'utmKey' => 'new_year',
+								'utmKey' => 'plugin_meta_48deal',
 								'hash'   => '#pricing',
 							)
 						);
-						$text = esc_html__( 'New Year Sale!', 'wow-pdf-invoices-packing-slips' );
+						$text = esc_html__( 'Get Pro - $48', 'wow-pdf-invoices-packing-slips' );
 					}
 				}
 			}

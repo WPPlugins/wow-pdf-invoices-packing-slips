@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.11\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-08T04:09:09+00:00\n"
+"POT-Creation-Date: 2026-09-10T03:19:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -1557,7 +1557,7 @@ msgid "Upgrade to Pro"
 msgstr ""
 
 #: includes/utils/class-plugin-actions.php:64
-msgid "New Year Sale!"
+msgid "Get Pro - $48"
 msgstr ""
 
 #: includes/utils/class-plugin-actions.php:85
@@ -2166,15 +2166,15 @@ msgid "Close video popup"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "Fresh New Year Savings:"
+msgid "WowInvoice Pro:"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "WowInvoice prices"
+msgid "Unlock All Premium Features for Only $48!"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "starting from just $26 - Get it Now!"
+msgid "Upgrade Now"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -2247,10 +2247,6 @@ msgstr ""
 
 #: assets/js/winv-backend.js:1
 msgid "Choose a upgrade plan"
-msgstr ""
-
-#: assets/js/winv-backend.js:1
-msgid "Upgrade Now"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
