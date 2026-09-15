@@ -26,6 +26,7 @@ use WINV\Includes\Filesystem\CacheCleanup;
 use WINV\Includes\Filesystem\FontDownloader;
 use WINV\Includes\Integrations\Vat;
 use WINV\Includes\Utils\Deactive;
+use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OurPlugins;
 use WINV\Includes\Utils\PluginActions;
 use WINV\Includes\Utils\Utils;
@@ -88,6 +89,7 @@ class Init {
 			new OurPlugins();
 			new OrderEditWidget();
 			new OrderList();
+			add_action( 'admin_init', array( $this, 'maybe_redirect_to_onboarding' ) );
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_dashboard_scripts' ) );
 			add_action( 'admin_enqueue_scripts', array( $this, 'load_order_list_bulk_actions_script' ) );
 		} else {
@@ -245,6 +247,7 @@ class Init {
 				),
 				'show_lic_page'                         => defined( 'WINV_PRO_VER' ) ? 'true' : 'false',
 				'settings'                              => DB::get_instance()->get_settings(),
+				'onboarding'                            => DB::get_instance()->get_onboarding_data(),
 				'storeDefaults'                         => Utils::get_localized_store_defaults(),
 				'documentNotificationEmailSettingsUrls' => DocumentNotificationManager::get_email_settings_urls(),
 				'helloBar'                              => Xpo::get_transient_without_cache( 'winv_helloBar_ysl_2026_1' ),
@@ -267,7 +270,47 @@ class Init {
 			if ( wp_doing_ajax() || is_network_admin() || isset( $_GET['activate-multi'] ) || 'activate-selected' === $action ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				return;
 			}
-			exit( wp_safe_redirect( admin_url( 'admin.php?page=winv-dashboard#overview' ) ) ); // phpcs:ignore
+
+			$hash = DB::get_instance()->get_onboarding_data()['completed'] ? 'overview' : 'onboarding';
+
+			exit( wp_safe_redirect( admin_url( "admin.php?page=winv-dashboard#{$hash}" ) ) ); // phpcs:ignore
 		}
+	}
+
+	/**
+	 * Force users who haven't completed onboarding onto the onboarding screen,
+	 * no matter which dashboard hash/tab they try to load directly.
+	 * Checked server-side (instead of in the React app) so the redirect happens
+	 * before the dashboard bundle is even requested.
+	 *
+	 * @return void
+	 */
+	public function maybe_redirect_to_onboarding() {
+		$page = sanitize_text_field( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 'winv-dashboard' !== $page || isset( $_GET['winv_onboarding_redirect'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		if ( ! Flags::is_user_admin() ) {
+			return;
+		}
+
+		$onboarding = DB::get_instance()->get_onboarding_data();
+
+		if ( ! empty( $onboarding['completed'] ) ) {
+			return;
+		}
+
+		$redirect_url = add_query_arg(
+			array(
+				'page'                     => 'winv-dashboard',
+				'winv_onboarding_redirect' => 1,
+			),
+			admin_url( 'admin.php' )
+		) . '#onboarding';
+
+		wp_safe_redirect( $redirect_url );
+		exit;
 	}
 }

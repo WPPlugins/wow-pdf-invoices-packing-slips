@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.12\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.0.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-10T03:19:00+00:00\n"
+"POT-Creation-Date: 2026-09-15T04:37:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -41,6 +41,7 @@ msgstr ""
 #: includes/admin/class-order-edit-widget.php:82
 #: includes/utils/class-options.php:88
 #: includes/utils/class-options.php:89
+#: assets/js/winv-backend.js:1
 msgid "WowInvoice"
 msgstr ""
 
@@ -229,7 +230,7 @@ msgstr ""
 
 #: includes/class-ajax.php:314
 #: includes/class-ajax.php:401
-#: includes/class-init.php:146
+#: includes/class-init.php:161
 msgid "No invoices available for selected orders."
 msgstr ""
 
@@ -254,121 +255,122 @@ msgstr ""
 msgid "Combined print document not found."
 msgstr ""
 
-#: includes/class-init.php:129
+#: includes/class-init.php:144
 msgid "Bulk Print Invoices"
 msgstr ""
 
-#: includes/class-init.php:130
+#: includes/class-init.php:145
 msgid "Preparing print jobs..."
 msgstr ""
 
 #. translators: 1: current print job number, 2: total number of print jobs
-#: includes/class-init.php:132
+#: includes/class-init.php:147
 msgid "Printing %1$d of %2$d..."
 msgstr ""
 
-#: includes/class-init.php:133
+#: includes/class-init.php:148
 msgid "Print jobs sent. You can close this dialog."
 msgstr ""
 
-#: includes/class-init.php:134
+#: includes/class-init.php:149
 msgid "Printing cancelled."
 msgstr ""
 
-#: includes/class-init.php:135
+#: includes/class-init.php:150
 msgid "Bulk print failed:"
 msgstr ""
 
-#: includes/class-init.php:136
+#: includes/class-init.php:151
 msgid "Close"
 msgstr ""
 
-#: includes/class-init.php:137
+#: includes/class-init.php:152
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-init.php:138
+#: includes/class-init.php:153
 msgid "Print Current PDF"
 msgstr ""
 
-#: includes/class-init.php:139
+#: includes/class-init.php:154
 msgid "Next PDF"
 msgstr ""
 
-#: includes/class-init.php:140
+#: includes/class-init.php:155
 msgid "Finish"
 msgstr ""
 
-#: includes/class-init.php:141
+#: includes/class-init.php:156
 msgid "Starting..."
 msgstr ""
 
 #. translators: 1: current PDF number, 2: total number of PDFs
-#: includes/class-init.php:143
+#: includes/class-init.php:158
 msgid "PDF %1$d of %2$d is ready. Print it, then continue to the next PDF."
 msgstr ""
 
-#: includes/class-init.php:144
+#: includes/class-init.php:159
 msgid "Could not prepare print jobs."
 msgstr ""
 
-#: includes/class-init.php:145
+#: includes/class-init.php:160
 msgid "Please select at least one order to print."
 msgstr ""
 
-#: includes/class-init.php:147
+#: includes/class-init.php:162
 msgid "Iframe load timeout."
 msgstr ""
 
-#: includes/class-init.php:148
+#: includes/class-init.php:163
 msgid "Iframe load failed."
 msgstr ""
 
-#: includes/class-init.php:149
+#: includes/class-init.php:164
 msgid "PDF request failed."
 msgstr ""
 
-#: includes/class-init.php:150
+#: includes/class-init.php:165
 msgid "PDF request returned an empty file."
 msgstr ""
 
 #. translators: 1: number of selected orders
-#: includes/class-init.php:152
+#: includes/class-init.php:167
 msgid "%1$d selected"
 msgstr ""
 
 #. translators: 1: number of print jobs ready
-#: includes/class-init.php:154
+#: includes/class-init.php:169
 msgid "%1$d print jobs ready"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs, 3: number of selected orders
-#: includes/class-init.php:156
+#: includes/class-init.php:171
 msgid "%1$d/%2$d completed - %3$d selected"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs
-#: includes/class-init.php:158
+#: includes/class-init.php:173
 msgid "%1$d/%2$d completed"
 msgstr ""
 
-#: includes/class-init.php:159
+#: includes/class-init.php:174
 msgid "Choose print layout options."
 msgstr ""
 
-#: includes/class-init.php:160
-#: assets/js/winv-backend.js:24
+#: includes/class-init.php:175
+#: assets/js/winv-backend.js:30
 msgid "Multiple documents in one page"
 msgstr ""
 
-#: includes/class-init.php:161
-#: assets/js/winv-backend.js:24
+#: includes/class-init.php:176
+#: assets/js/winv-backend.js:30
 msgid "Documents per row"
 msgstr ""
 
-#: includes/class-init.php:162
+#: includes/class-init.php:177
+#: assets/js/winv-backend.js:1
 msgid "Continue"
 msgstr ""
 
@@ -430,6 +432,7 @@ msgstr ""
 #: includes/documents/class-document-registry.php:38
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice"
 msgstr ""
 
@@ -924,12 +927,12 @@ msgid "Multisite"
 msgstr ""
 
 #: includes/rest/class-status-rest.php:205
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Yes"
 msgstr ""
 
 #: includes/rest/class-status-rest.php:205
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "No"
 msgstr ""
 
@@ -1396,7 +1399,7 @@ msgstr ""
 #: assets/js/winv-backend.js:10
 #: assets/js/winv-backend.js:12
 #: assets/js/winv-backend.js:14
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Payment Method"
 msgstr ""
 
@@ -1524,7 +1527,7 @@ msgid "Follow Us"
 msgstr ""
 
 #: includes/utils/class-order-helper.php:211
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Customer"
 msgstr ""
 
@@ -1658,7 +1661,15 @@ msgid "Automatically generate and send invoices as email attachments with your b
 msgstr ""
 
 #: assets/js/winv-backend.js:1
+msgid "Automatically generate and email branded invoices based on your order settings."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
 msgid "Set auto-generated packing slips for every order that you can add to delivery packages."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Include essential order and product details for easy and accurate packing."
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -1667,6 +1678,10 @@ msgstr ""
 
 #: assets/js/winv-backend.js:1
 msgid "Create a proof-of-delivery fulfillment process that enables customers to verify delivery."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Provide customers with essential order details included with their delivery."
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -1787,7 +1802,7 @@ msgid "Pending payment"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Processing"
 msgstr ""
 
@@ -1796,17 +1811,17 @@ msgid "On hold"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Completed"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Cancelled"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Failed"
 msgstr ""
 
@@ -1880,7 +1895,7 @@ msgid "Overview"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Bulk Export"
 msgstr ""
 
@@ -2259,6 +2274,70 @@ msgstr ""
 
 #: assets/js/winv-backend.js:1
 msgid "Manage License"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Hello Demo Admin,"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Welcome to"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Create and manage essential WooCommerce order documents."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Let's set up your first Document in a few simple steps."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "1 of 2"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Get Started"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "It only takes a few minutes."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "You can update your document settings anytime from the configuration panel."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Which document do you want to set up first?"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Choose a document to set up first. You can configure other document types later."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "2 of 2"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Recommended"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Please Wait…"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Get helpful setup tips and recommendations."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Select a document type above to continue. Prefer to set it up yourself?"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Skip Onboarding"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -2823,7 +2902,7 @@ msgid "Automate invoice creation"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Select order status"
 msgstr ""
 
@@ -3656,6 +3735,7 @@ msgid "This order doesn't have any refund, so a credit note can't be previewed f
 msgstr ""
 
 #: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Back"
 msgstr ""
 
@@ -3828,251 +3908,305 @@ msgid "Selected"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
+msgid "Adjust the layout, choose when notification emails are sent, and set who should receive them."
+msgstr ""
+
+#. translators: %s: document type, e.g. "invoices"
+#: assets/js/winv-backend.js:15
+msgid "Set how %s are generated, emailed, downloaded, and displayed, then customize the layout and design to match your store."
+msgstr ""
+
+#: assets/js/winv-backend.js:15
+msgid "Add your store information"
+msgstr ""
+
+#. translators: %s: document type, e.g. "invoice"
+#: assets/js/winv-backend.js:16
+msgid "Add your store name, contact details, address, tax information, and logo to personalize your %s."
+msgstr ""
+
+#. translators: %s: document type, e.g. "Invoice"
+#: assets/js/winv-backend.js:17
+msgid "Configure & Customize Your %s"
+msgstr ""
+
+#. translators: %s: document type, e.g. "invoice"
+#: assets/js/winv-backend.js:18
+msgid "Review your %s"
+msgstr ""
+
+#. translators: %s: document type, e.g. "invoice"
+#: assets/js/winv-backend.js:19
+msgid "Check how your %s looks with the current settings before you save or publish it."
+msgstr ""
+
+#. translators: %s: document type, e.g. "invoice"
+#: assets/js/winv-backend.js:20
+msgid "Save your %s settings"
+msgstr ""
+
+#: assets/js/winv-backend.js:20
+msgid "Choose Draft to keep the invoice unpublished or Publish to make it live. Then click Save to apply your changes."
+msgstr ""
+
+#: assets/js/winv-backend.js:20
+msgid "Step {{current}} of {{total}}"
+msgstr ""
+
+#: assets/js/winv-backend.js:20
+msgid "Next"
+msgstr ""
+
+#: assets/js/winv-backend.js:20
+msgid "Done"
+msgstr ""
+
+#: assets/js/winv-backend.js:20
 msgid "Queued"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Cancelling"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Downloaded"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:20
 msgid "Preparing"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:30
 msgid "All payment methods"
 msgstr ""
 
 #. translators: 1: processed order count, 2: total order count.
-#: assets/js/winv-backend.js:17
+#: assets/js/winv-backend.js:23
 msgid "Processing %1$d of %2$d orders."
 msgstr ""
 
 #. translators: 1: processed order count, 2: failed order count.
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "%1$d processed · %2$d failed"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "Bulk Export Job"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "Export Progress"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "Preparing the order list for export."
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "Cancel Export"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "Download ZIP"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "New Export"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:26
 msgid "Export Summary"
 msgstr ""
 
 #. translators: %d: number of export errors.
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "View %d export errors"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Order ID"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Error Message"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Document Type"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Generated PDFs"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Matched Orders"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Date Range"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Any date"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Statuses"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Any status"
 msgstr ""
 
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:29
 msgid "Customer Filter"
 msgstr ""
 
 #. translators: %d: number of selected customers.
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "%d customers selected"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "All customers"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Skip Free Orders"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Bulk export completed. Your download should be starting now."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Could not load the current bulk export state."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Could not load payment methods."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Could not load customers."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Bulk export cancelled."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Could not refresh the bulk export status."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Bulk export started."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Could not start the bulk export job."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Select a document type first."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Bulk export cancellation requested."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Could not cancel the bulk export job."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Bulk export cleared. You can start a new export now."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Could not reset the bulk export job."
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Loading bulk export tools…"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "(Pro)"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "(Not Configured)"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Select document type"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Date From"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Date To"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Select customers"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Order Status"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Order Payment Method"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Multiple documents on one page"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Export"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Upgrade to use Bulk Export"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Confirm Action"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "This can’t be undone. Are you sure you want to continue?"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Confirm"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Get Support"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Open Support Chat"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Thank You!"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Your message has been received. We will contact you soon on your email with a response. Stay connected and check mail!"
 msgstr ""
 
-#: assets/js/winv-backend.js:24
+#: assets/js/winv-backend.js:30
 msgid "Message"
 msgstr ""

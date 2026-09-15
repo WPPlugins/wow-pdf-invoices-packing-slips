@@ -33,6 +33,7 @@ class Rest {
 			DocumentDownloadCountsRest::class,
 			BuilderRest::class,
 			FontsRest::class,
+			OnboardingRest::class,
 			'WINV\\Includes\\Rest\\BulkExportRest',
 		);
 

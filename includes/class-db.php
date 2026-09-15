@@ -31,6 +31,11 @@ class DB {
 	private const INSTALL_TIMESTAMP_KEY = 'winv-install-timestamp';
 
 	/**
+	 * WordPress option key for storing onboarding completion state.
+	 */
+	private const ONBOARDING_KEY = 'winv-onboarding';
+
+	/**
 	 * Update install timestamp.
 	 *
 	 * @return int
@@ -67,6 +72,47 @@ class DB {
 	 */
 	public function reset_install_timestamp() {
 		delete_option( self::INSTALL_TIMESTAMP_KEY );
+	}
+
+	/**
+	 * Get onboarding completion state.
+	 *
+	 * @return array
+	 */
+	public function get_onboarding_data() {
+		return get_option(
+			self::ONBOARDING_KEY,
+			array(
+				'completed'   => false,
+				'completedAt' => null,
+				'data'        => array(),
+			)
+		);
+	}
+
+	/**
+	 * Mark onboarding as completed, storing the completion time and selected data.
+	 * Onboarding is only ever completed once, so previously stored completion data is preserved.
+	 *
+	 * @param array $data Selected onboarding data (e.g. document type, preferences).
+	 * @return array
+	 */
+	public function complete_onboarding( $data = array() ) {
+		$existing = $this->get_onboarding_data();
+
+		if ( ! empty( $existing['completed'] ) ) {
+			return $existing;
+		}
+
+		$onboarding = array(
+			'completed'   => true,
+			'completedAt' => time(),
+			'data'        => $data,
+		);
+
+		update_option( self::ONBOARDING_KEY, $onboarding, true );
+
+		return $onboarding;
 	}
 
 	/**
