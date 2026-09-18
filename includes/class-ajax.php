@@ -91,7 +91,6 @@ final class Ajax {
 	}
 
 
-
 	/**
 	 * Handle document download.
 	 */
@@ -107,10 +106,6 @@ final class Ajax {
 
 		if ( ! wp_verify_nonce( $nonce, 'winv_download_document:' . $order_id . ':' . $doc ) ) {
 			wp_die( esc_html__( 'Invalid nonce.', 'wow-pdf-invoices-packing-slips' ), 403 );
-		}
-
-		if ( Flags::is_pro_document_type( $doc ) && Flags::is_free_user() ) {
-			wp_die( esc_html__( 'This document type is available for Pro users only.', 'wow-pdf-invoices-packing-slips' ), 403 );
 		}
 
 		$order = OrderHelper::get_order( $order_id );
@@ -146,10 +141,6 @@ final class Ajax {
 
 		if ( ! DocumentVerification::verify_document_token( $order_id, $doc, $hash ) ) {
 			wp_die( esc_html__( 'Invalid download hash.', 'wow-pdf-invoices-packing-slips' ), 403 );
-		}
-
-		if ( Flags::is_pro_document_type( $doc ) && Flags::is_free_user() ) {
-			wp_die( esc_html__( 'This document type is available for Pro users only.', 'wow-pdf-invoices-packing-slips' ), 403 );
 		}
 
 		$order = OrderHelper::get_order( $order_id );

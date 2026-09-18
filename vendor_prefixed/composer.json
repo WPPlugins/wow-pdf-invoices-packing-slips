@@ -3,7 +3,7 @@
         "mpdf\/mpdf": "^8.2"
     },
     "scripts": {
-        "install-prefixed": "composer install --no-dev --prefer-dist && php-scoper add-prefix  --force -n && composer dump-autoload --working-dir vendor_prefixed --classmap-authoritative && php scripts\/prune-mpdf-fonts.php"
+        "install-prefixed": "composer install --no-dev --prefer-dist && php-scoper add-prefix  --force -n && composer dump-autoload --working-dir vendor_prefixed --classmap-authoritative && php scripts\/prepare-bundled-fonts.php"
     },
     "config": {
         "platform": {

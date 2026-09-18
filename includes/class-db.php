@@ -152,12 +152,9 @@ class DB {
 			}
 
 			$previous_settings = $existing_data[ $type ] ?? array();
+			$doc_data          = apply_filters( 'winv_document_settings_before_save', $doc_data, $type );
 
 			if ( 'inv' === $type ) {
-				$doc_data['checkoutFieldEnable']   = ! empty( $doc_data['checkoutFieldEnable'] );
-				$doc_data['checkoutFieldLabel']    = isset( $doc_data['checkoutFieldLabel'] ) ? trim( wp_strip_all_tags( (string) $doc_data['checkoutFieldLabel'] ) ) : '';
-				$doc_data['checkoutFieldRequired'] = ! empty( $doc_data['checkoutFieldRequired'] );
-
 				$curr_start = isset( $existing_data['inv']['numberStart'] ) ? absint( $existing_data['inv']['numberStart'] ) : 0;
 
 				if ( ( $previous_settings['yearlyResetMonth'] ?? 'none' ) !== ( $doc_data['yearlyResetMonth'] ?? 'none' ) ) {

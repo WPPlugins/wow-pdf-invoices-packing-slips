@@ -28,10 +28,10 @@ final class EmailAttachments {
 	/**
 	 * Attach invoice PDF to customer emails when enabled.
 	 *
-	 * @param array     $attachments Attachments.
-	 * @param string    $email_id Email id.
+	 * @param array                    $attachments Attachments.
+	 * @param string                   $email_id Email id.
 	 * @param WC_Order|WC_Order_Refund $order Order.
-	 * @param \WC_Email $email Email.
+	 * @param \WC_Email                $email Email.
 	 * @return array
 	 */
 	public function add_attachments( $attachments, $email_id, $order, $email ) {

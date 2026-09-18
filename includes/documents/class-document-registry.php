@@ -7,12 +7,9 @@
 
 namespace WINV\Includes\Documents;
 
-use WINV\Includes\Documents\Impl\CreditNote;
 use WINV\Includes\Documents\Impl\DeliveryNote;
 use WINV\Includes\Documents\Impl\Invoice;
 use WINV\Includes\Documents\Impl\PackingSlip;
-use WINV\Includes\Documents\Impl\Picklist;
-use WINV\Includes\Documents\Impl\ShippingLabel;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +21,7 @@ final class DocumentRegistry {
 	/**
 	 * Registered document types.
 	 */
-	private const TYPES = array( 'inv', 'cn', 'ps', 'pl', 'dn', 'sl' );
+	private const TYPES = array( 'inv', 'ps', 'dn' );
 
 	/**
 	 * Get document definitions keyed by type.
@@ -32,56 +29,35 @@ final class DocumentRegistry {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function get_definitions() {
-		return array(
-			'inv' => array(
-				'class'                      => Invoice::class,
-				'label'                      => __( 'Invoice', 'wow-pdf-invoices-packing-slips' ),
-				'file_type'                  => 'PDF',
-				'can_print'                  => true,
-				'supports_frontend_download' => true,
-				'supports_custom_id'         => true,
-			),
-			'cn'  => array(
-				'class'                      => CreditNote::class,
-				'label'                      => __( 'Credit Note', 'wow-pdf-invoices-packing-slips' ),
-				'file_type'                  => 'PDF',
-				'can_print'                  => true,
-				'supports_frontend_download' => true,
-				'supports_custom_id'         => true,
-			),
-			'ps'  => array(
-				'class'                      => PackingSlip::class,
-				'label'                      => __( 'Packing Slip', 'wow-pdf-invoices-packing-slips' ),
-				'file_type'                  => 'PDF',
-				'can_print'                  => true,
-				'supports_frontend_download' => true,
-				'notification_class'         => 'WINV_Packing_Slip_Notification',
-				'notification_key'           => 'winv_packing_slip_notification',
-			),
-			'pl'  => array(
-				'class'              => Picklist::class,
-				'label'              => __( 'Picklist', 'wow-pdf-invoices-packing-slips' ),
-				'file_type'          => 'PDF',
-				'can_print'          => true,
-				'notification_class' => 'WINV_Picklist_Notification',
-				'notification_key'   => 'winv_picklist_notification',
-			),
-			'dn'  => array(
-				'class'              => DeliveryNote::class,
-				'label'              => __( 'Delivery Note', 'wow-pdf-invoices-packing-slips' ),
-				'file_type'          => 'PDF',
-				'can_print'          => true,
-				'notification_class' => 'WINV_Delivery_Note_Notification',
-				'notification_key'   => 'winv_delivery_note_notification',
-			),
-			'sl'  => array(
-				'class'              => ShippingLabel::class,
-				'label'              => __( 'Shipping Label', 'wow-pdf-invoices-packing-slips' ),
-				'file_type'          => 'PDF',
-				'can_print'          => true,
-				'notification_class' => 'WINV_Shipping_Label_Notification',
-				'notification_key'   => 'winv_shipping_label_notification',
-			),
+		return apply_filters(
+			'winv_document_definitions',
+			array(
+				'inv' => array(
+					'class'                      => Invoice::class,
+					'label'                      => __( 'Invoice', 'wow-pdf-invoices-packing-slips' ),
+					'file_type'                  => 'PDF',
+					'can_print'                  => true,
+					'supports_frontend_download' => true,
+					'supports_custom_id'         => true,
+				),
+				'ps'  => array(
+					'class'                      => PackingSlip::class,
+					'label'                      => __( 'Packing Slip', 'wow-pdf-invoices-packing-slips' ),
+					'file_type'                  => 'PDF',
+					'can_print'                  => true,
+					'supports_frontend_download' => true,
+					'notification_class'         => 'WINV_Packing_Slip_Notification',
+					'notification_key'           => 'winv_packing_slip_notification',
+				),
+				'dn'  => array(
+					'class'              => DeliveryNote::class,
+					'label'              => __( 'Delivery Note', 'wow-pdf-invoices-packing-slips' ),
+					'file_type'          => 'PDF',
+					'can_print'          => true,
+					'notification_class' => 'WINV_Delivery_Note_Notification',
+					'notification_key'   => 'winv_delivery_note_notification',
+				),
+			)
 		);
 	}
 
@@ -104,7 +80,7 @@ final class DocumentRegistry {
 	 * @return array<int, string>
 	 */
 	public static function get_types() {
-		return self::TYPES;
+		return array_keys( self::get_definitions() );
 	}
 
 	/**

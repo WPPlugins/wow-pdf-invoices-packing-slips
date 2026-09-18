@@ -3,7 +3,6 @@
 namespace WINV\Includes\Templates\Raw;
 
 use WINV\Includes\Documents\DocumentRegistry;
-use WINV\Includes\Makers\QrCode as QrCodeMaker;
 use WINV\Includes\Templates\BaseTemplate;
 use WINV\Includes\Templates\CssHelper;
 use WINV\Includes\Utils\Flags;
@@ -51,16 +50,6 @@ class Inv1 extends BaseTemplate {
 			'body-small' => 8.25,
 			'body-tiny'  => 7.5,
 		);
-
-		if ( ! empty( $flags['enableOrderQRCode'] ) ) {
-			$qr_code_html = QrCodeMaker::generate(
-				$this->data,
-				array(
-					'order_id' => (int) $this->order->get_id(),
-					'doc_type' => 'inv',
-				)
-			);
-		}
 
 		?>
 		<head>
@@ -120,7 +109,6 @@ class Inv1 extends BaseTemplate {
 					width:100%;
 					color:#2F2F2F;
 				" class="fs-body-small">
-					<?php echo $footer_html; // phpcs:ignore ?>
 				</div>
 			</htmlpagefooter>
 
@@ -161,18 +149,7 @@ class Inv1 extends BaseTemplate {
 									<?php echo esc_html( $prepared['header_text'] ); ?>
 								</td>
 							</tr>
-							<?php if ( ! empty( $flags['enableBarCode'] ) && '' !== $barcode_code ) : ?>
-								<tr>
-									<td class="winv-right" style="padding-top: 2px;">
-										<barcode 
-											code="<?php echo $barcode_code; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" 
-											text="0"
-											size="0.8"
-											height="0.5"
-										/>
-									</td>
-								</tr>
-							<?php endif; ?>
+
 						</table>
 					</td>
 				</tr>
@@ -339,16 +316,10 @@ class Inv1 extends BaseTemplate {
 											<?php echo esc_html( $item['discount_percent'] ); ?>
 										<?php elseif ( 'afterDiscount' === $column['key'] ) : ?>
 											<?php echo $item['after_discount']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-										<?php elseif ( 'depositAmount' === $column['key'] ) : ?>
-											<?php echo $item['deposit_amount'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<?php elseif ( 'qty' === $column['key'] ) : ?>
 											<?php echo esc_html( $item['qty_display'] ); ?>
-										<?php elseif ( 'tax' === $column['key'] && Flags::is_pro_or_previewing() ) : ?>
-											<?php echo esc_html( $item['tax_percent'] ); ?>
-										<?php elseif ( 'taxAmount' === $column['key'] && Flags::is_pro_or_previewing() ) : ?>
-											<?php echo esc_html( $item['tax_amount'] ?? '' ); ?>
 										<?php else : ?>
-											<?php echo $item['total']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php echo $item['total'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<?php endif; ?>
 									</td>
 								<?php endforeach; ?>
@@ -368,13 +339,7 @@ class Inv1 extends BaseTemplate {
 				<tr>
 					<td class="winv-notes-col">
 						<table style="width: 100%; border-collapse: collapse;">
-							<?php if ( '' !== $qr_code_html ) : ?>
-								<tr>
-									<td style="padding-bottom: 15px;">
-										<?php echo $qr_code_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-									</td>
-								</tr>
-							<?php endif; ?>
+
 
 							<?php if ( ! empty( $flags['enableOrderNote'] ) && '' !== trim( $customer_note ) ) : ?>
 								<tr>
@@ -397,26 +362,7 @@ class Inv1 extends BaseTemplate {
 								</tr>
 							<?php endif; ?>
 
-							<?php if ( ! empty( $flags['enableTermsConditionsNote'] ) && '' !== trim( wp_strip_all_tags( $terms_html ) ) ) : ?>
-								<tr>
-									<td>
-										<table style="width: 100%; border-collapse: collapse;">
-											<?php if ( ! empty( $terms_conditions_label ) ) : ?>
-											<tr>
-												<td style="padding-bottom: 4px;  color: #2a2a2a; font-weight: bold;" class="fs-body-small">
-													<?php echo esc_html( $terms_conditions_label ) . ':'; ?>
-												</td>
-											</tr>
-											<?php endif; ?>
-											<tr>
-												<td style="color: #686868;" class="fs-body-small">
-													<?php echo $terms_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-												</td>
-											</tr>
-										</table>
-									</td>
-								</tr>
-							<?php endif; ?>
+
 						</table>
 					</td>
 					<td style="width: 36%; vertical-align: top;">
@@ -460,7 +406,7 @@ class Inv1 extends BaseTemplate {
 										class="winv-center fs-body-small"
 									>:</td>
 									<td style=" 
-									
+
 										color: #242424;
 										vertical-align: top;
 										<?php echo $total_row_style; // phpcs:ignore ?>
@@ -477,7 +423,6 @@ class Inv1 extends BaseTemplate {
 				</tr>
 			</table>
 
-			<?php $this->render_paid_unpaid_watermark(); ?>
 		</body>
 		<?php
 	}

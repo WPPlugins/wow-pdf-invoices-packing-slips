@@ -148,7 +148,8 @@ final class OrderEditWidget {
 			}
 
 			ob_start();
-			?>
+			try {
+				?>
 			<div class="winv-notice winv-notice--header">
 				<p class="winv-notice__text">
 					<span class="dashicons dashicons-warning winv-notice__icon"></span>
@@ -157,11 +158,15 @@ final class OrderEditWidget {
 					</span>
 				</p>
 			</div>
-			<?php
-			$header_metadata = ob_get_clean();
+				<?php
+				$header_metadata = ob_get_contents();
+			} finally {
+				ob_end_clean();
+			}
 		} elseif ( isset( $inv_metadata['id'] ) && isset( $inv_metadata['date'] ) ) {
 			ob_start();
-			?>
+			try {
+				?>
 			<div class="winv-invoice-metadata">
 				<div>
 					<strong>
@@ -176,8 +181,11 @@ final class OrderEditWidget {
 					<?php echo esc_html( DateTimeFormatter::format_timestamp( $inv_metadata['date'], 'date' ) ); ?>
 				</div>
 			</div>
-			<?php
-			$header_metadata = ob_get_clean();
+				<?php
+				$header_metadata = ob_get_contents();
+			} finally {
+				ob_end_clean();
+			}
 		}
 
 		$table_render_data = array();
@@ -218,7 +226,8 @@ final class OrderEditWidget {
 		}
 
 		ob_start();
-		?>
+		try {
+			?>
 			<div id="winv-order-widget">
 				<div>
 					<?php // Review note: $header_metadata is already escaped and sanitized before output. ?>
@@ -237,7 +246,7 @@ final class OrderEditWidget {
 				<?php else : ?>
 				<div class="winv-document-list">
 					<?php foreach ( $table_render_data as $idx => $item ) : ?>
-					
+
 					<div class="winv-document-list__item">
 						<div class="winv-document-list__row">
 							<strong>
@@ -289,38 +298,42 @@ final class OrderEditWidget {
 				</div>
 				<?php endif; ?>
 			</div>
-		<?php
+			<?php
 
-		$allowed_html = array(
-			'div'    => array(
-				'class' => true,
-				'id'    => true,
-			),
-			'p'      => array(
-				'class' => true,
-			),
-			'span'   => array(
-				'class' => true,
-			),
-			'strong' => array(),
-			'a'      => array(
-				'class'      => true,
-				'aria-label' => true,
-				'title'      => true,
-				'href'       => true,
-				'target'     => true,
-				'rel'        => true,
-			),
-			'button' => array(
-				'class'          => true,
-				'type'           => true,
-				'aria-label'     => true,
-				'title'          => true,
-				'data-winv-url'  => true,
-				'data-winv-icon' => true,
-			),
-		);
+			$allowed_html = array(
+				'div'    => array(
+					'class' => true,
+					'id'    => true,
+				),
+				'p'      => array(
+					'class' => true,
+				),
+				'span'   => array(
+					'class' => true,
+				),
+				'strong' => array(),
+				'a'      => array(
+					'class'      => true,
+					'aria-label' => true,
+					'title'      => true,
+					'href'       => true,
+					'target'     => true,
+					'rel'        => true,
+				),
+				'button' => array(
+					'class'          => true,
+					'type'           => true,
+					'aria-label'     => true,
+					'title'          => true,
+					'data-winv-url'  => true,
+					'data-winv-icon' => true,
+				),
+			);
 
-		echo wp_kses( ob_get_clean(), $allowed_html );
+			$widget_html = ob_get_contents();
+		} finally {
+			ob_end_clean();
+		}
+		echo wp_kses( $widget_html, $allowed_html );
 	}
 }

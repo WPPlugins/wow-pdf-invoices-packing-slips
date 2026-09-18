@@ -4,7 +4,7 @@ Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, shipping l
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.13
+Stable tag: 1.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -259,11 +259,25 @@ Sometimes because of the permalink issue during the plugin update, just go to Wo
 = Author =
 Developed by [WPXPO](https://www.wpxpo.com). [Contribute to WowInvoice on Bitbucket](https://bitbucket.org/wpstabon/wow-pdf-invoices-packing-slips/) and join the party.
 
-= Privacy & Data Usage =
+== External services ==
 
-This plugin uses [IPInfo](https://ipinfo.io/) to determine the user’s country only for analytics purposes. The request is made only after the user gives consent (e.g., admin notice banner, plugin deactivation survey). Only the country code is logged for analytics.
+= WPXPO support =
+
+Submitting the optional support form sends your entered name, email, message, fixed subject, and optional image attachment to https://wpxpo.com/wp-json/v2/support_mail for support. WPXPO also receives your browser IP and ordinary HTTP metadata. Opening the widget does not submit a ticket. No WPXPO account is required by the form. [Terms](https://www.wpxpo.com/terms-and-conditions/) and [Privacy](https://www.wpxpo.com/policy/privacy/).
+
+= YouTube videos =
+
+Clicking a tutorial play button loads an embedded video from YouTube (Google). YouTube receives your IP, requested video ID, and browser metadata, and may use cookies under its policies. Viewing is optional and requires no account in this plugin. [Terms](https://www.youtube.com/t/terms) and [Privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.1.0 - 18 Sep 2026 =
+* Improvement: Moved premium PHP features and license handling to the Pro plugin, free plugin contains no restrictions.
+* Improvement: Bundled PDF fonts locally and removed Dropbox font downloads and remote font CSS.
+* Improvement: Removed analytics tracking and the deactivation survey, and clarified external service disclosures.
+* Fix: Disabled Pro document configuration, premium fields, and premium template selection for Free users.
+* Fix: Preserved the document type when falling back from an unavailable Pro template.
+* Fix: Improved output buffer cleanup during document rendering and removed request-wide AJAX buffering.
 
 = 1.0.13 - 15 Sep 2026 =
 * New: Quick onboarding walkthrough for document types and settings.

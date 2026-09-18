@@ -28,7 +28,7 @@ final class BulkExportPdfCombiner {
 	/**
 	 * Combine PDF documents into packed pages.
 	 *
-	 * @param array<int,array{filename:string,bytes:string}>             $documents Documents.
+	 * @param array<int,array{filename:string,bytes:string}>                       $documents Documents.
 	 * @param array{doc_type:string,rows_per_page:int,layout:string,job_id:string} $args Arguments.
 	 * @return string
 	 * @throws \RuntimeException When combined PDF generation fails.

@@ -2,7 +2,6 @@
 
 namespace WINV\Includes\Templates\Raw;
 
-use WINV\Includes\Makers\QrCode as QrCodeMaker;
 use WINV\Includes\Templates\BaseTemplate;
 use WINV\Includes\Templates\CssHelper;
 use WINV\Includes\Utils\Flags;
@@ -79,7 +78,6 @@ class Ps1 extends BaseTemplate {
 
 			<htmlpagefooter name="myFooter1">
 				<div style="width:100%;color:#555555;" class="fs-body-small">
-					<?php echo $footer_html; // phpcs:ignore ?>
 				</div>
 			</htmlpagefooter>
 
@@ -106,18 +104,7 @@ class Ps1 extends BaseTemplate {
 												</td>
 											</tr>
 										<?php endforeach; ?>
-										<?php if ( ! empty( $flags['enableBarCode'] ) && '' !== $barcode_code ) : ?>
-											<tr>
-												<td colspan="2" style="padding-top: 4px;">
-													<barcode 
-														code="<?php echo $barcode_code; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"
-														text="0"
-														size="0.8"
-														height="0.5"
-													/>
-												</td>
-											</tr>
-										<?php endif; ?>
+
 									</table>
 								</td>
 							</tr>
@@ -306,10 +293,6 @@ class Ps1 extends BaseTemplate {
 											<?php echo $item['after_discount'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<?php elseif ( 'qty' === ( $column['key'] ?? '' ) ) : ?>
 											<?php echo esc_html( (string) ( $item['qty_display'] ?? '' ) ); ?>
-										<?php elseif ( 'tax' === ( $column['key'] ?? '' ) && Flags::is_pro_or_previewing() ) : ?>
-											<?php echo esc_html( (string) ( $item['tax_percent'] ?? '' ) ); ?>
-										<?php elseif ( 'taxAmount' === ( $column['key'] ?? '' ) && Flags::is_pro_or_previewing() ) : ?>
-											<?php echo esc_html( (string) ( $item['tax_amount'] ?? '' ) ); ?>
 										<?php else : ?>
 											<?php echo $item['total'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										<?php endif; ?>
@@ -331,13 +314,7 @@ class Ps1 extends BaseTemplate {
 				<tr>
 					<td style="width: 64%; vertical-align: top; padding-right: 4%;">
 						<table style="width: 100%; border-collapse: collapse;">
-							<?php if ( '' !== $qr_code_html ) : ?>
-								<tr>
-									<td style="padding-bottom: 15px;">
-										<?php echo $qr_code_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-									</td>
-								</tr>
-							<?php endif; ?>
+
 
 							<?php if ( ! empty( $flags['enableOrderNote'] ) && '' !== trim( $customer_note ) ) : ?>
 								<tr>
@@ -360,26 +337,7 @@ class Ps1 extends BaseTemplate {
 								</tr>
 							<?php endif; ?>
 
-							<?php if ( ! empty( $flags['enableTermsConditionsNote'] ) && '' !== trim( wp_strip_all_tags( $terms_html ) ) ) : ?>
-								<tr>
-									<td>
-										<table style="width: 100%; border-collapse: collapse;">
-											<?php if ( ! empty( $terms_conditions_label ) ) : ?>
-											<tr>
-												<td style="padding-bottom: 4px; font-weight: bold; color: #2a2a2a;" class="fs-body-small">
-													<?php echo esc_html( $terms_conditions_label ) . ':'; ?>
-												</td>
-											</tr>
-											<?php endif; ?>
-											<tr>
-												<td style="color: #686868;" class="fs-body-small">
-													<?php echo $terms_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-												</td>
-											</tr>
-										</table>
-									</td>
-								</tr>
-							<?php endif; ?>
+
 						</table>
 					</td>
 					<td style="width: 36%; vertical-align: top;">

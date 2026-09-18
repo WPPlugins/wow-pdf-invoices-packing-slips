@@ -65,7 +65,7 @@ final class CustomerDocumentAccess {
 			'strval',
 			(array) ( $doc_settings['allowCustomerDownloadOrderStatus'] ?? array() )
 		);
-		$current_status     = sanitize_key( (string) $order->get_status() );
+		$current_status   = sanitize_key( (string) $order->get_status() );
 
 		return in_array( 'wc-' . $current_status, $allowed_statuses, true );
 	}
@@ -186,10 +186,6 @@ final class CustomerDocumentAccess {
 			}
 
 			if ( ! self::can_print_document( $doc_type ) ) {
-				continue;
-			}
-
-			if ( Flags::is_pro_document_type( $doc_type ) && Flags::is_free_user() ) {
 				continue;
 			}
 

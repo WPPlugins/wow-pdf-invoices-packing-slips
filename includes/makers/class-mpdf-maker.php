@@ -8,9 +8,7 @@
 namespace WINV\Includes\Makers;
 
 use WINV\Includes\Filesystem\TempDirs;
-use WINV\Includes\Filesystem\FontDownloader;
 use WINV\Includes\Utils\Flags;
-use WINV\Includes\Utils\Logger;
 use WINV_Vendor\Mpdf\Config\FontVariables;
 use WINV_Vendor\Mpdf\Mpdf;
 use WINV_Vendor\Mpdf\WatermarkText;
@@ -117,16 +115,6 @@ final class MpdfMaker implements PdfMakerInterface {
 
 			return $mpdf->Output( '', 'S' );
 		} catch ( \Throwable $e ) {
-			Logger::log_exception(
-				'Failed to render PDF bytes.',
-				$e,
-				array(
-					'source'    => __METHOD__,
-					'doc_type'  => $context['doc_data']['type'] ?? '',
-					'doc_title' => $context['doc_data']['title'] ?? '',
-				)
-			);
-
 			return '';
 		}
 	}
@@ -274,15 +262,6 @@ final class MpdfMaker implements PdfMakerInterface {
 
 			return $mpdf->Output( '', 'S' );
 		} catch ( \Throwable $e ) {
-			Logger::log_exception(
-				'Failed to combine PDF bytes.',
-				$e,
-				array(
-					'source'   => __METHOD__,
-					'doc_type' => $context['doc_type'] ?? $context['doc_data']['type'] ?? '',
-				)
-			);
-
 			return '';
 		} finally {
 			foreach ( $source_paths as $path ) {
@@ -327,9 +306,9 @@ final class MpdfMaker implements PdfMakerInterface {
 			$options['maxTTFFilesize'] = intdiv( PHP_INT_MAX, 1024 );
 		}
 
-		$font_dir            = untrailingslashit( FontDownloader::get_font_dir() ) . '/' . FontDownloader::MPDF_FONT_FOLDER;
+		$font_dir            = WINV_PATH . 'vendor_prefixed/vendor/mpdf/mpdf/ttfonts';
 		$vendor_prefixed_dir = defined( 'WINV_PATH' ) ? WINV_PATH . 'vendor_prefixed/vendor/mpdf/mpdf/ttfonts' : '';
-		$font_dirs           = array();
+		$font_dirs           = array( WINV_PATH . 'assets/fonts' );
 
 		foreach ( array( $font_dir, $vendor_prefixed_dir ) as $candidate ) {
 			if ( '' !== $candidate && is_dir( $candidate ) ) {
@@ -344,7 +323,42 @@ final class MpdfMaker implements PdfMakerInterface {
 		$default_font_config = ( new FontVariables() )->getDefaults();
 		$options['fontdata'] = $default_font_config['fontdata'];
 
-		if ( file_exists( $font_dir . '/currencies.ttf' ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
+		// Bundled font filenames are normalized by prepare-bundled-fonts.php.
+		foreach ( $options['fontdata'] as $family => &$font ) {
+			foreach ( array( 'R', 'B', 'I', 'BI' ) as $style ) {
+				if ( isset( $font[ $style ] ) ) {
+					$font[ $style ] = preg_replace( '/\s+/', '-', $font[ $style ] );
+					$available      = false;
+					foreach ( $font_dirs as $directory ) {
+						$path = $directory . '/' . $font[ $style ];
+						if ( is_file( $path ) && is_readable( $path ) ) {
+							$available = true;
+							break;
+						}
+					}
+					if ( ! $available ) {
+						unset( $font[ $style ] );
+					}
+				}
+			}
+			// mPDF falls back to a registered family/style when a requested one is absent.
+			if ( empty( $font['R'] ) ) {
+				unset( $options['fontdata'][ $family ] );
+			}
+		}
+		unset( $font );
+
+		// Substitution and supplementary-plane fonts must also exist in pruned packages.
+		foreach ( $options['fontdata'] as &$font ) {
+			if ( isset( $font['sip-ext'] ) && ! isset( $options['fontdata'][ $font['sip-ext'] ] ) ) {
+				unset( $font['sip-ext'] );
+			}
+		}
+		unset( $font );
+		$options['backupSubsFont'] = array_values( array_intersect( $default_font_config['backupSubsFont'], array_keys( $options['fontdata'] ) ) );
+		$options['backupSIPFont']  = isset( $options['fontdata'][ $default_font_config['backupSIPFont'] ] ) ? $default_font_config['backupSIPFont'] : '';
+
+		if ( file_exists( WINV_PATH . 'assets/fonts/currencies.ttf' ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
 			$options['fontdata']['currencies'] = array(
 				'R'  => 'currencies.ttf',
 				'B'  => 'currencies.ttf',
@@ -407,7 +421,7 @@ final class MpdfMaker implements PdfMakerInterface {
 
 				$html = str_ireplace(
 					$needle,
-					'<span style="font-family: currencies; font-weight: normal; font-style: normal;">' . $needle . '</span>',
+					'<span style="font-weight: normal; font-style: normal;">' . $needle . '</span>',
 					$html
 				);
 			}
@@ -450,10 +464,10 @@ final class MpdfMaker implements PdfMakerInterface {
 		$mpdf->shrink_tables_to_fit = 1;
 		// phpcs:enable
 
-		if ( Flags::is_previewing() && Flags::is_free_user() ) {
+		if ( Flags::is_previewing() ) {
 			$mpdf->SetWatermarkText(
 				new WatermarkText(
-					esc_html__( 'PREVIEW', 'wow-pdf-invoices-packing-slips' ),
+					esc_html__( 'LIVE PREVIEW', 'wow-pdf-invoices-packing-slips' ),
 					96,
 					45,
 					'#ff8080',

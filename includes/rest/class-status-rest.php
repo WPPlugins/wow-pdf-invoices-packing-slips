@@ -8,7 +8,6 @@
 namespace WINV\Includes\Rest;
 
 use WINV\Includes\DB;
-use WINV\Includes\Filesystem\FontDownloader;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Utils\Flags;
 
@@ -94,7 +93,11 @@ class StatusRest extends BaseRest {
 	private function build_status_payload() {
 		$plugin_data          = $this->get_plugin_data();
 		$settings             = DB::get_instance()->get_settings();
-		$font_progress        = FontDownloader::get_progress();
+		$font_progress        = array(
+			'state'    => is_readable( WINV_PATH . 'vendor_prefixed/vendor/mpdf/mpdf/ttfonts/DejaVuSans.ttf' ) ? 'completed' : 'failed',
+			'progress' => 100,
+			'message'  => __( 'PDF fonts are bundled locally.', 'wow-pdf-invoices-packing-slips' ),
+		);
 		$upload_dir           = wp_upload_dir( null, false );
 		$temp_dirs            = TempDirs::ensure_all();
 		$plugin_temp_dir      = isset( $temp_dirs['base'] ) ? (string) $temp_dirs['base'] : '';
@@ -376,7 +379,6 @@ class StatusRest extends BaseRest {
 			),
 		);
 	}
-
 
 
 	/**

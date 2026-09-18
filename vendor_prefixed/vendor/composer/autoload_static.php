@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitbc85e846df5ebb9b4ea4a65df2300d0d
+class ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58
 {
     public static $files = array (
         '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
@@ -403,9 +403,9 @@ class ComposerStaticInitbc85e846df5ebb9b4ea4a65df2300d0d
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitbc85e846df5ebb9b4ea4a65df2300d0d::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitbc85e846df5ebb9b4ea4a65df2300d0d::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitbc85e846df5ebb9b4ea4a65df2300d0d::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58::$classMap;
 
         }, null, ClassLoader::class);
     }

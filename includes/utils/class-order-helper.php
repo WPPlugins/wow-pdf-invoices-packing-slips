@@ -7,10 +7,7 @@ use WC_Order_Item_Fee;
 use WC_Order_Item_Product;
 use WC_Order_Refund;
 use WINV\Includes\DB;
-use WINV\Includes\Documents\CreditNoteCaseBuilder;
 use WINV\Includes\Documents\OrderMeta;
-use WINV\Includes\Integrations\Vat;
-use WINV\Includes\Integrations\PartialPayments;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -337,7 +334,7 @@ class OrderHelper {
 	 * @param string                   $field Field suffix.
 	 * @return string
 	 */
-	private static function get_order_address_part( $order, $address_type, $field ) {
+	protected static function get_order_address_part( $order, $address_type, $field ) {
 		$method = 'get_' . $address_type . '_' . $field;
 
 		return method_exists( $order, $method ) ? (string) $order->$method() : '';
@@ -349,7 +346,7 @@ class OrderHelper {
 	 * @param string $country_code Country code.
 	 * @return string
 	 */
-	private static function resolve_country_name( $country_code ) {
+	protected static function resolve_country_name( $country_code ) {
 		$country_code = strtoupper( trim( (string) $country_code ) );
 		$countries    = array();
 
@@ -377,7 +374,7 @@ class OrderHelper {
 	 * @param string $state_code State code.
 	 * @return string
 	 */
-	private static function resolve_state_name( $country_code, $state_code ) {
+	protected static function resolve_state_name( $country_code, $state_code ) {
 		$state_code   = trim( (string) $state_code );
 		$country_code = strtoupper( trim( (string) $country_code ) );
 
@@ -403,6 +400,9 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_totals_data( $order ) {
+		$helper = apply_filters( 'winv_order_data_helper', __CLASS__ );
+		if ( __CLASS__ !== $helper ) {
+			return $helper::get_totals_data( $order ); }
 		$subtotal    = method_exists( $order, 'get_subtotal' ) ? (float) $order->get_subtotal() : 0;
 		$discount    = method_exists( $order, 'get_discount_total' ) ? (float) $order->get_discount_total() : 0;
 		$tax         = method_exists( $order, 'get_total_tax' ) ? (float) $order->get_total_tax() : 0;
@@ -410,46 +410,18 @@ class OrderHelper {
 		$fees        = self::get_fee_totals_data( $order );
 		$order_total = method_exists( $order, 'get_total' ) ? (float) $order->get_total() : 0;
 		$refunded    = method_exists( $order, 'get_total_refunded' ) ? (float) $order->get_total_refunded() : 0;
-		// Resolved (parent-fallback): a WooCommerce Deposits follow-up
-		// (balance) order invoiced on its own carries no deposit meta itself
-		// and its own total is just the remaining-balance amount, not the
-		// real order value — resolve via its parent the same way line items
-		// do (see PartialPayments::get_line_item_full_amount()).
-		$partial_payment_data = PartialPayments::get_resolved_data( $order );
-		$total                = '' !== $partial_payment_data['provider'] ? max( $order_total, (float) $partial_payment_data['total'] ) : $order_total;
-		$paid                 = 0.0;
-
-		// Some providers (WooCommerce Deposits) scale the order's own item
-		// totals down to just the deposit portion, which is why $total above
-		// can end up larger than $order_total — reconstructed from the
-		// items' real full price. Subtotal needs the same adjustment, or it
-		// would show the scaled (deposit) amount while the item rows and
-		// Total both show the real price.
-		if ( '' !== $partial_payment_data['provider'] && $total > $order_total ) {
-			$subtotal += ( $total - $order_total );
-		}
-
-		if ( '' !== $partial_payment_data['provider'] && $partial_payment_data['paid'] > 0 ) {
-			$paid = $partial_payment_data['paid'];
-		} elseif ( method_exists( $order, 'is_paid' ) && $order->is_paid() ) {
-			$paid = max( 0, $total - $refunded );
-		}
+		$total       = $order_total;
+		$paid        = method_exists( $order, 'is_paid' ) && $order->is_paid() ? max( 0, $total - $refunded ) : 0;
 
 		return array(
-			'subtotal'                      => $subtotal,
-			'discount'                      => $discount,
-			'tax'                           => $tax,
-			'shipping'                      => $shipping,
-			'fees'                          => $fees,
-			'total'                         => $total,
-			'refunded'                      => $refunded,
-			'paid'                          => $paid,
-			'partial_payment'               => $partial_payment_data['paid'],
-			'partial_payment_remaining'     => $partial_payment_data['remaining'],
-			'partial_payment_provider'      => $partial_payment_data['provider'],
-			'partial_payment_previous_paid' => (float) $partial_payment_data['previous_paid'],
-			'partial_payment_current_paid'  => (float) $partial_payment_data['current_paid'],
-			'partial_payment_is_final'      => (bool) $partial_payment_data['is_final'],
+			'subtotal' => $subtotal,
+			'discount' => $discount,
+			'tax'      => $tax,
+			'shipping' => $shipping,
+			'fees'     => $fees,
+			'total'    => $total,
+			'refunded' => $refunded,
+			'paid'     => $paid,
 		);
 	}
 
@@ -494,29 +466,19 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_line_item_data( WC_Order_Item_Product $item, $order ) {
+		$helper = apply_filters( 'winv_order_data_helper', __CLASS__ );
+		if ( __CLASS__ !== $helper ) {
+			return $helper::get_line_item_data( $item, $order ); }
 		$qty           = (float) $item->get_quantity();
 		$line_subtotal = (float) $item->get_subtotal();
 		$line_total    = (float) $item->get_total();
 		$line_tax      = (float) $item->get_total_tax();
 
-		// Some providers (WooCommerce Deposits) store the item's own
-		// get_total()/get_subtotal() as just the deposit portion, not the
-		// product's real price — show the real price on the row, with the
-		// deposit amount called out separately via the deposit_amount field
-		// below, rather than making the row look like the product itself
-		// only costs the deposit amount.
-		$full_amount = PartialPayments::get_line_item_full_amount( $item );
-
-		if ( $full_amount > 0 ) {
-			$line_subtotal = $full_amount;
-			$line_total    = $full_amount;
-		}
-
 		$unit_amount         = $qty > 0 ? $line_subtotal / $qty : $line_subtotal;
 		$after_discount      = $qty > 0 ? $line_total / $qty : $line_total;
 		$discount_percentage = $line_subtotal > 0 ? ( ( $line_subtotal - $line_total ) / $line_subtotal ) * 100 : 0;
 		$tax_percentage      = $line_total > 0 ? ( $line_tax / $line_total ) * 100 : 0;
-		$deposit_amount      = PartialPayments::get_line_item_deposit_amount( $item );
+		$deposit_amount      = 0;
 		$product             = $item->get_product();
 		$variation_html      = wc_display_item_meta(
 			$item,
@@ -588,7 +550,7 @@ class OrderHelper {
 	 * @param int $image_id Attachment ID.
 	 * @return bool True on success.
 	 */
-	private static function maybe_generate_pdf_thumb( int $image_id ): bool {
+	protected static function maybe_generate_pdf_thumb( int $image_id ): bool {
 		if ( ! function_exists( 'wp_get_image_editor' ) ) {
 			return false;
 		}
@@ -619,7 +581,7 @@ class OrderHelper {
 	 * @param object|null $product Product object.
 	 * @return string
 	 */
-	private static function get_product_weight_display( $product ) {
+	protected static function get_product_weight_display( $product ) {
 		if ( ! is_object( $product ) || ! method_exists( $product, 'get_weight' ) ) {
 			return '';
 		}
@@ -643,7 +605,7 @@ class OrderHelper {
 	 * @param object|null $product Product object.
 	 * @return string
 	 */
-	private static function get_product_dimensions_display( $product ) {
+	protected static function get_product_dimensions_display( $product ) {
 		if ( ! is_object( $product ) || ! method_exists( $product, 'get_dimensions' ) ) {
 			return '';
 		}
@@ -688,10 +650,8 @@ class OrderHelper {
 	 * @param array $totals Totals data from get_totals_data().
 	 * @return float
 	 */
-	private static function get_partial_payment_deposit_amount( array $totals ) {
-		return ! empty( $totals['partial_payment_is_final'] )
-			? (float) $totals['partial_payment_previous_paid']
-			: (float) $totals['partial_payment'];
+	protected static function get_partial_payment_deposit_amount( array $totals ) {
+		return null;
 	}
 
 	/**
@@ -801,26 +761,29 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_preview_data( WC_Order $order, $doc_type = 'inv' ) {
+		$helper = apply_filters( 'winv_order_data_helper', __CLASS__ );
+		if ( __CLASS__ !== $helper ) {
+			return $helper::get_preview_data( $order, $doc_type ); }
 		// Credit note previews show the combined credited lines/totals across
 		// all of the order's refunds, not the whole order — same
 		// case-classified logic as the PDF (CreditNoteCaseBuilder).
-		$is_credit_note      = ( 'cn' === $doc_type );
-		$credit_note_preview = $is_credit_note ? self::get_credit_note_preview_overrides( $order ) : null;
+		$is_credit_note      = false;
+		$credit_note_preview = $is_credit_note ? null : null;
 
-		$identity         = self::get_identity_data( $order, $doc_type );
-		$totals           = self::get_totals_data( $order );
-		$first_name       = method_exists( $order, 'get_billing_first_name' ) ? sanitize_text_field( $order->get_billing_first_name() ) : '';
-		$last_name        = method_exists( $order, 'get_billing_last_name' ) ? sanitize_text_field( $order->get_billing_last_name() ) : '';
-		$company          = method_exists( $order, 'get_billing_company' ) ? sanitize_text_field( $order->get_billing_company() ) : '';
-		$email            = method_exists( $order, 'get_billing_email' ) ? sanitize_email( $order->get_billing_email() ) : '';
-		$status           = method_exists( $order, 'get_status' ) ? (string) $order->get_status() : '';
-		$currency         = method_exists( $order, 'get_currency' ) ? (string) $order->get_currency() : get_woocommerce_currency();
-		$billing_name     = trim( $first_name . ' ' . $last_name );
-		$display_name     = $billing_name ? $billing_name : $company;
-		$display_name     = $display_name ? $display_name : $email;
-		$payment_method   = method_exists( $order, 'get_payment_method_title' ) ? (string) $order->get_payment_method_title() : '';
-		$customer_note    = method_exists( $order, 'get_customer_note' ) ? (string) $order->get_customer_note() : '';
-		$billing_phone    = method_exists( $order, 'get_billing_phone' ) ? trim( (string) $order->get_billing_phone() ) : '';
+		$identity       = self::get_identity_data( $order, $doc_type );
+		$totals         = self::get_totals_data( $order );
+		$first_name     = method_exists( $order, 'get_billing_first_name' ) ? sanitize_text_field( $order->get_billing_first_name() ) : '';
+		$last_name      = method_exists( $order, 'get_billing_last_name' ) ? sanitize_text_field( $order->get_billing_last_name() ) : '';
+		$company        = method_exists( $order, 'get_billing_company' ) ? sanitize_text_field( $order->get_billing_company() ) : '';
+		$email          = method_exists( $order, 'get_billing_email' ) ? sanitize_email( $order->get_billing_email() ) : '';
+		$status         = method_exists( $order, 'get_status' ) ? (string) $order->get_status() : '';
+		$currency       = method_exists( $order, 'get_currency' ) ? (string) $order->get_currency() : get_woocommerce_currency();
+		$billing_name   = trim( $first_name . ' ' . $last_name );
+		$display_name   = $billing_name ? $billing_name : $company;
+		$display_name   = $display_name ? $display_name : $email;
+		$payment_method = method_exists( $order, 'get_payment_method_title' ) ? (string) $order->get_payment_method_title() : '';
+		$customer_note  = method_exists( $order, 'get_customer_note' ) ? (string) $order->get_customer_note() : '';
+		$billing_phone  = method_exists( $order, 'get_billing_phone' ) ? trim( (string) $order->get_billing_phone() ) : '';
 
 		/** This filter is documented in includes/templates/class-template-data-preparer.php. */
 		$custom_meta_rows = apply_filters( 'winv_order_meta_rows', array(), $order, array() );
@@ -830,7 +793,7 @@ class OrderHelper {
 		$total_weight     = self::format_quantity( self::get_total_weight( $order ) );
 		$billing_address  = self::build_order_address_line( $order, 'billing' );
 		$shipping_address = self::build_order_address_line( $order, 'shipping' );
-		$vat_id           = self::get_preview_vat_id( $order, $doc_type );
+		$vat_id           = null;
 		$billing_tax_id   = null !== $vat_id ? $vat_id : '';
 		$shipping_tax_id  = null !== $vat_id ? $vat_id : '';
 
@@ -843,52 +806,41 @@ class OrderHelper {
 		);
 
 		return array(
-			'id'                    => $identity['order_id'],
-			'docId'                 => $identity['id'],
-			'orderNumber'           => $identity['order_number'],
-			'invoiceNumber'         => $identity['invoice_number'],
-			'invoiceDate'           => $identity['invoice_date'],
-			'billingName'           => $billing_name,
-			'billingCompany'        => $company,
-			'billingEmail'          => $email,
-			'dateCreated'           => $identity['date_created'],
-			'orderDate'             => $identity['order_date'],
-			'paymentMethod'         => $payment_method,
-			'billingAddress'        => $billing_address,
-			'billingPhone'          => $billing_phone,
-			'customMetaRows'        => $custom_meta_rows,
-			'billingTaxId'          => $billing_tax_id,
-			'shippingName'          => $shipping_name,
-			'shippingAddress'       => $shipping_address,
-			'shippingPhone'         => $shipping_phone,
-			'shippingTaxId'         => $shipping_tax_id,
-			'items'                 => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['items'] : array() ) : self::get_preview_items( $order ),
-			'freeLineItems'         => $is_credit_note ? array() : self::get_free_line_items( $order ),
-			'subtotal'              => $is_credit_note ? '' : self::format_money( $totals['subtotal'], $order, true ),
-			'discount'              => $is_credit_note ? '' : self::format_money( $totals['discount'], $order, true ),
-			'tax'                   => $is_credit_note ? '' : self::format_money( $totals['tax'], $order, true ),
-			'shippingAmount'        => $is_credit_note ? '' : self::format_money( $totals['shipping'], $order, true ),
-			'paid'                  => self::format_money( $totals['paid'], $order, true ),
-			'isPartialPayment'      => 'inv' === $doc_type && '' !== $totals['partial_payment_provider'],
-			'isFinalPartialPayment' => 'inv' === $doc_type && ! empty( $totals['partial_payment_is_final'] ),
-			'depositPaymentAmount'  => self::get_partial_payment_deposit_amount( $totals ) > 0
-				? self::format_money( -self::get_partial_payment_deposit_amount( $totals ), $order, true )
-				: '',
-			'depositPaymentDate'    => DateTimeFormatter::format_date_string( PartialPayments::get_deposit_paid_date( $order ) ),
-			'finalPaymentAmount'    => ! empty( $totals['partial_payment_is_final'] ) && $totals['partial_payment_current_paid'] > 0
-				? self::format_money( -$totals['partial_payment_current_paid'], $order, true )
-				: '',
-			'finalPaymentDate'      => DateTimeFormatter::format_date_string( PartialPayments::get_balance_paid_date( $order ) ),
-			'balanceDueAmount'      => self::format_money( $totals['partial_payment_remaining'], $order, true ),
-			'refunded'              => self::format_money( $totals['refunded'], $order, true ),
-			'status'                => $status,
-			'total'                 => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['total'] : 0.0 ) : $totals['total'],
-			'totalWeight'           => $total_weight,
-			'formattedTotal'        => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['formatted_total'] : self::format_money( 0.0, $order, true ) ) : $formatted_total,
-			'customerNote'          => $customer_note,
-			'currency'              => $currency,
-			'label'                 => $label,
-			'fees'                  => $is_credit_note ? array() : array_map(
+			'id'               => $identity['order_id'],
+			'docId'            => $identity['id'],
+			'orderNumber'      => $identity['order_number'],
+			'invoiceNumber'    => $identity['invoice_number'],
+			'invoiceDate'      => $identity['invoice_date'],
+			'billingName'      => $billing_name,
+			'billingCompany'   => $company,
+			'billingEmail'     => $email,
+			'dateCreated'      => $identity['date_created'],
+			'orderDate'        => $identity['order_date'],
+			'paymentMethod'    => $payment_method,
+			'billingAddress'   => $billing_address,
+			'billingPhone'     => $billing_phone,
+			'customMetaRows'   => $custom_meta_rows,
+			'billingTaxId'     => $billing_tax_id,
+			'shippingName'     => $shipping_name,
+			'shippingAddress'  => $shipping_address,
+			'shippingPhone'    => $shipping_phone,
+			'shippingTaxId'    => $shipping_tax_id,
+			'items'            => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['items'] : array() ) : self::get_preview_items( $order ),
+			'freeLineItems'    => $is_credit_note ? array() : self::get_free_line_items( $order ),
+			'subtotal'         => $is_credit_note ? '' : self::format_money( $totals['subtotal'], $order, true ),
+			'discount'         => $is_credit_note ? '' : self::format_money( $totals['discount'], $order, true ),
+			'tax'              => $is_credit_note ? '' : self::format_money( $totals['tax'], $order, true ),
+			'shippingAmount'   => $is_credit_note ? '' : self::format_money( $totals['shipping'], $order, true ),
+			'paid'             => self::format_money( $totals['paid'], $order, true ),
+			'refunded'         => self::format_money( $totals['refunded'], $order, true ),
+			'status'           => $status,
+			'total'            => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['total'] : 0.0 ) : $totals['total'],
+			'totalWeight'      => $total_weight,
+			'formattedTotal'   => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['formatted_total'] : self::format_money( 0.0, $order, true ) ) : $formatted_total,
+			'customerNote'     => $customer_note,
+			'currency'         => $currency,
+			'label'            => $label,
+			'fees'             => $is_credit_note ? array() : array_map(
 				static function ( $fee ) use ( $order ) {
 					return array(
 						'label'  => (string) ( $fee['label'] ?? '' ),
@@ -901,18 +853,9 @@ class OrderHelper {
 			// credit, Order adjustment, TOTAL CREDIT, etc.) from
 			// CreditNoteCaseBuilder — bypasses the generic subtotal/discount/
 			// tax/shipping totals shape for credit notes, same as the PDF path.
-			'totalsRows'            => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['totals_rows'] : array() ) : null,
-			'creditNoteCase'        => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['case'] : null ) : null,
-			'creditNoteReason'      => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['reason'] : null ) : null,
-			// 'paid'                   => self::format_money( $totals['paid'], $order, true ),
-			// 'refunded'               => self::format_money( $totals['refunded'], $order, true ),
-			// 'status'                 => $status,
-			// 'total'                  => $totals['total'],
-			// 'totalWeight'            => $total_weight,
-			// 'formattedTotal'         => $formatted_total,
-			// 'customerNote'           => $customer_note,
-			// 'currency'               => $currency,
-			// 'label'                  => $label,
+			'totalsRows'       => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['totals_rows'] : array() ) : null,
+			'creditNoteCase'   => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['case'] : null ) : null,
+			'creditNoteReason' => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['reason'] : null ) : null,
 		);
 	}
 
@@ -923,64 +866,8 @@ class OrderHelper {
 	 * back to the generic order-shaped preview upstream).
 	 *
 	 * @param WC_Order $order Parent order.
-	 * @return array{items: array, total: float, formatted_total: string, totals_rows: array, case: string, reason: string}|null
-	 */
-	private static function get_credit_note_preview_overrides( WC_Order $order ) {
-		$case_data = CreditNoteCaseBuilder::build_for_order( $order );
-
-		if ( ! $case_data ) {
-			return null;
-		}
-
-		$total = 0.0;
-		foreach ( $order->get_refunds() as $refund ) {
-			$total += abs( (float) $refund->get_amount() );
-		}
-
-		return array(
-			'items'           => array_map(
-				static function ( $item ) {
-					// CreditNoteCaseBuilder rows can carry a null name/sku
-					// (e.g. the unallocated "Order adjustment" row has no
-					// real product to name) — show '—' in the JS preview,
-					// matching how PHP already renders null qty/amount/tax
-					// as '—' in to_template_item().
-					return array(
-						'name'          => null !== $item['name'] && '' !== $item['name'] ? $item['name'] : '—',
-						'variant'       => $item['variation'],
-						'sku'           => null !== $item['sku'] && '' !== $item['sku'] ? $item['sku'] : '—',
-						'imageUrl'      => $item['image_url'],
-						'amount'        => $item['amount'],
-						'discount'      => $item['discount_percent'],
-						'afterDiscount' => $item['after_discount'],
-						'depositAmount' => $item['deposit_amount'],
-						'qty'           => $item['qty_display'],
-						'taxRate'       => $item['tax_percent'],
-						'taxAmount'     => $item['tax_amount'],
-						'total'         => $item['total'],
-						'weight'        => $item['weight'],
-						'dimensions'    => $item['dimensions'],
-					);
-				},
-				$case_data['items']
-			),
-			'total'           => $total,
-			'formatted_total' => self::format_money( $total, $order, true ),
-			// CreditNoteCaseBuilder::build_totals_rows() formats 'value' as
-			// HTML (wc_price()) for the PDF templates, which echo it
-			// unescaped. The JS builder renders totals as a plain React
-			// child (no dangerouslySetInnerHTML), so raw markup would leak
-			// onto the page as literal text — strip tags for this consumer.
-			'totals_rows'     => array_map(
-				static function ( $row ) {
-					$row['value'] = html_entity_decode( wp_strip_all_tags( (string) ( $row['value'] ?? '' ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
-					return $row;
-				},
-				$case_data['totals']
-			),
-			'case'            => $case_data['case'],
-			'reason'          => $case_data['reason'],
-		);
+	 * @return array{
+		return null;
 	}
 
 	/**
@@ -990,29 +877,8 @@ class OrderHelper {
 	 * @param string   $doc_type Document type.
 	 * @return string|null Null when no VAT source setting exists.
 	 */
-	private static function get_preview_vat_id( WC_Order $order, $doc_type ) {
-		$doc_type     = sanitize_key( (string) $doc_type );
-		$doc_settings = DB::get_instance()->get_data( $doc_type );
-
-		if ( ! is_array( $doc_settings ) ) {
-			$doc_settings = array();
-		}
-
-		$invoice_settings = 'inv' === $doc_type ? $doc_settings : DB::get_instance()->get_data( 'inv' );
-
-		if ( is_array( $invoice_settings ) ) {
-			$doc_settings = wp_parse_args( $doc_settings, $invoice_settings );
-		}
-
-		$vat_source = isset( $doc_settings['vatSource'] ) ? sanitize_key( (string) $doc_settings['vatSource'] ) : '';
-
-		if ( '' === $vat_source ) {
-			return null;
-		}
-
-		$vat_source_key = isset( $doc_settings['vatSourceKey'] ) ? trim( wp_strip_all_tags( (string) $doc_settings['vatSourceKey'] ) ) : '';
-
-		return Vat::get_vat_id( $order, $vat_source, $vat_source_key );
+	protected static function get_preview_vat_id( WC_Order $order, $doc_type ) {
+		return null;
 	}
 
 	/**
@@ -1108,7 +974,7 @@ class OrderHelper {
 	 * @param string $currency Currency code.
 	 * @return bool
 	 */
-	private static function currency_requires_symbol_font( $currency ) {
+	protected static function currency_requires_symbol_font( $currency ) {
 		$currencies = array(
 			'BDT',
 			'BTC',

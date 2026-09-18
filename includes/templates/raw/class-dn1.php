@@ -78,7 +78,6 @@ class Dn1 extends BaseTemplate {
 				<table style="width: 100%; border-collapse: collapse;">
 					<tr>
 						<td style="width: 65%; vertical-align: top; padding-right: 2.5mm; color: #555555;" class="<?php echo esc_attr( $footer_alignment_class ); ?> fs-body-small">
-							<?php echo $footer_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</td>
 						<td style="width: 35%; vertical-align: bottom;">
 							<table style="width: 100%; border-collapse: collapse;">
@@ -117,18 +116,7 @@ class Dn1 extends BaseTemplate {
 												</td>
 											</tr>
 										<?php endforeach; ?>
-										<?php if ( ! empty( $flags['enableBarCode'] ) && '' !== $barcode_code ) : ?>
-											<tr>
-												<td colspan="2" style="padding-top: 4px;">
-													<barcode 
-														code="<?php echo $barcode_code; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"
-														text="0"
-														size="0.8"
-														height="0.5"
-													/>
-												</td>
-											</tr>
-										<?php endif; ?>
+
 									</table>
 								</td>
 							</tr>

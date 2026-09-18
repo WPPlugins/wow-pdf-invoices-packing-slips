@@ -8,7 +8,6 @@
 namespace WINV\Includes\Rest;
 
 use WINV\Includes\DB;
-use WINV\Includes\Utils\DurbinClient;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -37,11 +36,6 @@ class OnboardingRest extends BaseRest {
 	 */
 	public function get_routes() {
 		return array(
-			array(
-				'path'     => 'wizard',
-				'methods'  => 'POST',
-				'callback' => array( $this, 'api_send_wizard_analytics' ),
-			),
 			array(
 				'path'     => 'status',
 				'methods'  => 'GET',
@@ -74,7 +68,7 @@ class OnboardingRest extends BaseRest {
 	 */
 	public function api_complete_onboarding( WP_REST_Request $request ) {
 		$document_id = sanitize_text_field( wp_unslash( $request->get_param( 'documentId' ) ?? '' ) );
-		$get_tips    = (bool) $request->get_param( 'getTips' );
+		$get_tips    = false;
 
 		$onboarding = DB::get_instance()->complete_onboarding(
 			array(
@@ -87,23 +81,6 @@ class OnboardingRest extends BaseRest {
 			array(
 				'success'    => true,
 				'onboarding' => $onboarding,
-			)
-		);
-	}
-
-	/**
-	 * Send wizard analytics
-	 *
-	 * @param WP_REST_Request $request request object.
-	 * @return WP_REST_Response|WP_Error
-	 */
-	public function api_send_wizard_analytics( WP_REST_Request $request ) {
-		DurbinClient::send( DurbinClient::WIZARD_ACTION );
-
-		return rest_ensure_response(
-			array(
-				'success' => true,
-				'message' => 'Wizard analytics sent successfully.',
 			)
 		);
 	}

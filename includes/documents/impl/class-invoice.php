@@ -11,10 +11,6 @@ use WINV\Includes\Documents\Abstracts\EmailAttachableDocument;
 use WINV\Includes\Documents\Abstracts\BaseNumberedDocument;
 use WINV\Includes\Documents\Abstracts\HistoricalSettingsDocument;
 use WINV\Includes\Documents\DocumentSettingsResolver;
-use WINV\Includes\Filesystem\TempDirs;
-use WINV\Includes\Makers\UblMaker;
-use WINV\Includes\Ubl\DocumentContext;
-use WINV\Includes\Utils\Flags;
 use WINV\Traits\CustomId;
 
 defined( 'ABSPATH' ) || exit;
@@ -22,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Invoice
  */
-final class Invoice extends BaseNumberedDocument implements HistoricalSettingsDocument, EmailAttachableDocument {
+class Invoice extends BaseNumberedDocument implements HistoricalSettingsDocument, EmailAttachableDocument {
 
 
 	use CustomId;
@@ -48,22 +44,18 @@ final class Invoice extends BaseNumberedDocument implements HistoricalSettingsDo
 			'status',
 			'creationTrigger',
 			'attachToEmail',
-			'emailAttachmentFiles',
 			'allowCustomerDownloadType',
 			'allowCustomerDownloadOrderStatus',
 			'enableGenerateForOldOrder',
 			'enableGenerateForFreeOrder',
 			'enablePrintButtonInOrderEmail',
 			'emailPrintButtonLabel',
-			'checkoutFieldLabel',
-			'checkoutFieldRequired',
 			'yearlyResetMonth',
 			'numberStart',
 			'numberType',
 			'customPrefix',
 			'customSuffix',
 			'customLength',
-			'ubl',
 			'enableUseLatestSettings',
 			'downloadButtonLabel',
 		);
@@ -162,31 +154,13 @@ final class Invoice extends BaseNumberedDocument implements HistoricalSettingsDo
 		return true;
 	}
 
-	/**
-	 * Get invoice email attachments.
+	/** Get the primary invoice PDF email attachment.
 	 *
-	 * @param string $email_id WooCommerce email id.
-	 * @return array
+	 * @param string $email_id WooCommerce email ID.
+	 * @return array<string> Attachment paths.
 	 */
 	public function get_email_attachment_paths( string $email_id = '' ): array {
-		$attachments = parent::get_primary_email_attachment_paths( $email_id );
-
-		if ( Flags::is_pro_active() ) {
-			$attachments = array_merge(
-				$attachments,
-				$this->resolve_selected_attachment_paths( (array) $this->get_settings( 'emailAttachmentFiles' ) )
-			);
-		}
-
-		if ( $this->should_attach_ubl_to_email( $email_id ) ) {
-			$ubl_path = $this->get_or_create_ubl_attachment_path();
-
-			if ( $ubl_path ) {
-				$attachments[] = $ubl_path;
-			}
-		}
-
-		return array_values( array_unique( $attachments ) );
+		return parent::get_primary_email_attachment_paths( $email_id );
 	}
 
 	/**
@@ -208,119 +182,5 @@ final class Invoice extends BaseNumberedDocument implements HistoricalSettingsDo
 		$this->order_meta->delete_metadata( 'data' );
 		DocumentSettingsResolver::forget( (int) $this->order->get_id(), $this->get_type() );
 		$this->increment_reset_count();
-	}
-
-	/**
-	 * Check whether nested UBL settings attach XML to the given email.
-	 *
-	 * @param string $email_id WooCommerce email id.
-	 * @return bool
-	 */
-	private function should_attach_ubl_to_email( string $email_id ): bool {
-
-		if ( Flags::is_free_user() ) {
-			return false;
-		}
-
-		if ( '' === $email_id ) {
-			return false;
-		}
-
-		$ubl_settings = $this->get_ubl_settings();
-
-		if ( empty( $ubl_settings['enabled'] ) ) {
-			return false;
-		}
-
-		$selected_email_types = array_map( 'strval', (array) ( $ubl_settings['attachToEmail'] ?? array() ) );
-
-		return in_array( $email_id, $selected_email_types, true );
-	}
-
-	/**
-	 * Resolve nested UBL settings from the invoice configuration.
-	 *
-	 * @return array
-	 */
-	private function get_ubl_settings() {
-		$ubl_settings = $this->get_settings( 'ubl' );
-
-		return is_array( $ubl_settings ) ? $ubl_settings : array();
-	}
-
-	/**
-	 * Generate and cache a UBL XML attachment.
-	 *
-	 * @return string|null
-	 */
-	private function get_or_create_ubl_attachment_path() {
-		$ubl_settings = $this->get_ubl_settings();
-
-		if ( empty( $ubl_settings['enabled'] ) ) {
-			return null;
-		}
-
-		$cache_path = $this->get_ubl_cache_path( $ubl_settings );
-
-		if ( TempDirs::cache_exists( $cache_path ) ) {
-			return $cache_path;
-		}
-
-		$bytes = $this->generate_ubl_document();
-
-		if ( '' === $bytes ) {
-			return null;
-		}
-
-		TempDirs::write_cache( $cache_path, $bytes );
-
-		return TempDirs::cache_exists( $cache_path ) ? $cache_path : null;
-	}
-
-	/**
-	 * Generate UBL XML bytes from the invoice context.
-	 *
-	 * @return string
-	 */
-	private function generate_ubl_document(): string {
-		$ubl_settings = $this->get_ubl_settings();
-
-		if ( empty( $ubl_settings['enabled'] ) ) {
-			return '';
-		}
-
-		$context = DocumentContext::from_order( $this->order, $ubl_settings );
-		$maker   = new UblMaker();
-
-		return $maker->render_xml_bytes( $context, $ubl_settings );
-	}
-
-	/**
-	 * Build a stable cache path for the UBL email attachment.
-	 *
-	 * @param array $ubl_settings UBL settings.
-	 * @return string
-	 */
-	private function get_ubl_cache_path( $ubl_settings ) {
-		$dirs     = TempDirs::ensure_all();
-		$modified = $this->order->get_date_modified();
-		$mtime    = $modified ? (int) $modified->getTimestamp() : 0;
-		$locale   = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
-		$hash     = md5(
-			wp_json_encode(
-				array(
-					'doc'      => 'inv-ubl',
-					'order'    => (int) $this->order->get_id(),
-					'mtime'    => $mtime,
-					'locale'   => $locale,
-					'settings' => $ubl_settings,
-				)
-			)
-		);
-
-		$order_number = $this->order->get_order_number();
-		$filename     = 'invoice-' . preg_replace( '/[^a-zA-Z0-9\-_]/', '-', (string) $order_number ) . '-' . $hash . '.xml';
-
-		return untrailingslashit( $dirs['attachments'] ) . '/' . $filename;
 	}
 }

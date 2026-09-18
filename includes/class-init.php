@@ -10,11 +10,8 @@ use WINV\Includes\Admin\OrderEditWidget;
 use WINV\Includes\Admin\OrderList;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentVerification;
-use WINV\Includes\Frontend\CheckoutField;
 use WINV\Includes\Frontend\FrontendDownload;
 use WINV\Includes\Integrations\DocumentNotificationManager;
-use WINV\Includes\Integrations\PartialPaymentDates;
-use WINV\Includes\Utils\Logger;
 use WINV\Includes\Utils\Options;
 use WINV\Includes\Utils\Notice;
 use WINV\Includes\Utils\Hooks;
@@ -23,11 +20,7 @@ use WINV\Includes\Integrations\EmailDownloadButton;
 use WINV\Includes\Integrations\EmailPlaceholders;
 use WINV\Includes\Rest\Rest;
 use WINV\Includes\Filesystem\CacheCleanup;
-use WINV\Includes\Filesystem\FontDownloader;
-use WINV\Includes\Integrations\Vat;
-use WINV\Includes\Utils\Deactive;
 use WINV\Includes\Utils\Flags;
-use WINV\Includes\Utils\OurPlugins;
 use WINV\Includes\Utils\PluginActions;
 use WINV\Includes\Utils\Utils;
 
@@ -44,8 +37,6 @@ class Init {
 	public function __construct() {
 		add_action( 'activated_plugin', array( $this, 'activation_redirect' ) );
 		add_action( 'plugins_loaded', array( $this, 'init' ) );
-
-		new CheckoutField();
 	}
 
 	/**
@@ -62,8 +53,7 @@ class Init {
 			'init',
 			function () {
 				DB::get_instance()->update_install_timestamp();
-				FontDownloader::register_hooks();
-				FontDownloader::maybe_queue_download();
+				wp_clear_scheduled_hook( 'winv_font_download_event' );
 				CacheCleanup::register_hooks();
 				CacheCleanup::maybe_schedule_cleanup();
 				add_image_size( 'winv_pdf_product_thumb', 60, 60, true );
@@ -76,17 +66,12 @@ class Init {
 		new EmailDownloadButton();
 		new EmailPlaceholders();
 		new DocumentNotificationManager();
-		new PartialPaymentDates();
 		new Hooks();
 		DocumentVerification::init();
-		Logger::get_instance();
-		new Notice();
 
 		if ( is_admin() ) {
-			new Deactive();
 			new PluginActions();
 			new Options();
-			new OurPlugins();
 			new OrderEditWidget();
 			new OrderList();
 			add_action( 'admin_init', array( $this, 'maybe_redirect_to_onboarding' ) );
@@ -119,7 +104,7 @@ class Init {
 		$page = sanitize_text_field( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		// Check for HPOS (High-Performance Order Storage) Screen.
-		if ( $page === 'wc-orders' && ! isset( $_GET['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( 'wc-orders' === $page && ! isset( $_GET['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			Utils::enqueue_script(
 				'winv-order-list-bulk-actions',
 				'order-list-bulk-actions',
@@ -215,46 +200,39 @@ class Init {
 
 		wp_set_script_translations( 'winv-editor-script', 'wow-pdf-invoices-packing-slips', WINV_PATH . 'languages/' );
 
-		$wow_plugins = Xpo::get_wow_products_details();
-
 		wp_localize_script(
 			'winv-editor-script',
 			'winvAdmin',
-			array(
-				'ajax'                                  => admin_url( 'admin-ajax.php' ),
-				'adminPost'                             => admin_url( 'admin-post.php' ),
-				'url'                                   => WINV_URL,
-				'db_url'                                => admin_url( 'admin.php?page=winv-dashboard#' ),
-				'version'                               => WINV_VER,
-				'isActive'                              => Xpo::is_lc_active() ? 'true' : 'false',
-				'isExpired'                             => Xpo::is_lc_expired() ? 'true' : 'false',
-				'renewLink'                             => Xpo::get_renew_link(),
-				'license'                               => get_option( 'edd_winv_license_key' ),
-				'nonce'                                 => wp_create_nonce( 'winv-nonce' ),
-				'previewNonce'                          => wp_create_nonce( 'winv_preview_document' ),
-				'decimal_sep'                           => get_option( 'woocommerce_price_decimal_sep', '.' ),
-				'num_decimals'                          => get_option( 'woocommerce_price_num_decimals', '2' ),
-				'currency_pos'                          => get_option( 'woocommerce_currency_pos', 'left' ),
-				'currencySymbol'                        => function_exists( 'get_woocommerce_currency_symbol' ) ? trim( get_woocommerce_currency_symbol() ) : '$',
-				'currencyCode'                          => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'USD',
-				'weightUnit'                            => get_option( 'woocommerce_weight_unit' ),
-				'dimensionUnit'                         => get_option( 'woocommerce_dimension_unit' ),
-				'products'                              => $wow_plugins['products'],
-				'products_active'                       => $wow_plugins['products_active'],
-				'userInfo'                              => array(
-					'name'  => $user_info->first_name ? $user_info->first_name . ( $user_info->last_name ? ' ' . $user_info->last_name : '' ) : $user_info->user_login,
-					'email' => $user_info->user_email,
-				),
-				'show_lic_page'                         => defined( 'WINV_PRO_VER' ) ? 'true' : 'false',
-				'settings'                              => DB::get_instance()->get_settings(),
-				'onboarding'                            => DB::get_instance()->get_onboarding_data(),
-				'storeDefaults'                         => Utils::get_localized_store_defaults(),
-				'documentNotificationEmailSettingsUrls' => DocumentNotificationManager::get_email_settings_urls(),
-				'helloBar'                              => Xpo::get_transient_without_cache( 'winv_helloBar_ysl_2026_1' ),
-				'isWooMarketplace'                      => defined( 'WINV_WOO_MARKETPLACE' ) && WINV_WOO_MARKETPLACE === true ? 'true' : 'false',
-				'nextNumbers'                           => DocumentService::get_preview_next_number(),
-				'productPlaceholderImageLink'           => wc_placeholder_img_src(),
-				'vatPlugins'                            => Vat::get_supported_vat_plugins(),
+			apply_filters(
+				'winv_admin_data',
+				array(
+					'ajax'                        => admin_url( 'admin-ajax.php' ),
+					'adminPost'                   => admin_url( 'admin-post.php' ),
+					'url'                         => WINV_URL,
+					'db_url'                      => admin_url( 'admin.php?page=winv-dashboard#' ),
+					'version'                     => WINV_VER,
+					'nonce'                       => wp_create_nonce( 'winv-nonce' ),
+					'previewNonce'                => wp_create_nonce( 'winv_preview_document' ),
+					'decimal_sep'                 => get_option( 'woocommerce_price_decimal_sep', '.' ),
+					'num_decimals'                => get_option( 'woocommerce_price_num_decimals', '2' ),
+					'currency_pos'                => get_option( 'woocommerce_currency_pos', 'left' ),
+					'currencySymbol'              => function_exists( 'get_woocommerce_currency_symbol' ) ? trim( get_woocommerce_currency_symbol() ) : '$',
+					'currencyCode'                => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'USD',
+					'weightUnit'                  => get_option( 'woocommerce_weight_unit' ),
+					'dimensionUnit'               => get_option( 'woocommerce_dimension_unit' ),
+					'userInfo'                    => array(
+						'name'  => $user_info->first_name ? $user_info->first_name . ( $user_info->last_name ? ' ' . $user_info->last_name : '' ) : $user_info->user_login,
+						'email' => $user_info->user_email,
+					),
+					'settings'                    => DB::get_instance()->get_settings(),
+					'onboarding'                  => DB::get_instance()->get_onboarding_data(),
+					'storeDefaults'               => Utils::get_localized_store_defaults(),
+					'documentNotificationEmailSettingsUrls' => DocumentNotificationManager::get_email_settings_urls(),
+					'isWooMarketplace'            => defined( 'WINV_WOO_MARKETPLACE' ) && WINV_WOO_MARKETPLACE === true ? 'true' : 'false',
+					'nextNumbers'                 => DocumentService::get_preview_next_number(),
+					'productPlaceholderImageLink' => wc_placeholder_img_src(),
+					'vatPlugins'                  => apply_filters( 'winv_vat_plugins', array() ),
+				)
 			)
 		);
 	}

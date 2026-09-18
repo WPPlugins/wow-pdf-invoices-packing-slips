@@ -68,7 +68,7 @@ class Hooks {
 			return;
 		}
 
-		DocumentService::initialize_credit_note_for_refund( $order );
+		do_action( 'winv_order_refund_created', $order );
 	}
 
 	/**

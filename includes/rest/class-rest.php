@@ -18,7 +18,6 @@ class Rest {
 	 * Setup class.
 	 */
 	public function __construct() {
-		BulkExportRest::register_background_hooks();
 		add_action( 'rest_api_init', array( $this, 'register_api_endpoints' ) );
 	}
 
@@ -32,12 +31,10 @@ class Rest {
 			StatusRest::class,
 			DocumentDownloadCountsRest::class,
 			BuilderRest::class,
-			FontsRest::class,
 			OnboardingRest::class,
-			'WINV\\Includes\\Rest\\BulkExportRest',
 		);
 
-		foreach ( $classes as $class ) {
+		foreach ( apply_filters( 'winv_rest_classes', $classes ) as $class ) {
 			$instance = new $class();
 			$instance->register_routes();
 		}

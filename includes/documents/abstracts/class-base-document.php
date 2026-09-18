@@ -298,36 +298,4 @@ abstract class BaseDocument implements Document {
 
 		return $path ? array( $path ) : array();
 	}
-
-	/**
-	 * Resolve uploaded attachment file paths from media selections.
-	 *
-	 * @param array $selected_files Selected media entries.
-	 * @return array
-	 */
-	protected function resolve_selected_attachment_paths( array $selected_files ): array {
-		$attachments = array();
-
-		foreach ( $selected_files as $selected_file ) {
-			if ( ! is_array( $selected_file ) ) {
-				continue;
-			}
-
-			$attachment_id = absint( $selected_file['id'] ?? 0 );
-
-			if ( ! $attachment_id ) {
-				continue;
-			}
-
-			$attachment_path = get_attached_file( $attachment_id );
-
-			if ( ! $attachment_path || ! file_exists( $attachment_path ) ) {
-				continue;
-			}
-
-			$attachments[] = $attachment_path;
-		}
-
-		return $attachments;
-	}
 }

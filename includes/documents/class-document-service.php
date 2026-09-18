@@ -18,7 +18,6 @@ use WINV\Includes\Documents\Abstracts\NumberedDocument;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Makers\MpdfMaker;
-use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
 
 defined( 'ABSPATH' ) || exit;
@@ -345,30 +344,6 @@ final class DocumentService {
 		}
 	}
 
-	/**
-	 * Initialize credit note documents when a refund is created.
-	 *
-	 * @param WC_Order|WC_Order_Refund $order WooCommerce order object.
-	 * @return void
-	 */
-	public static function initialize_credit_note_for_refund( $order ) {
-		if ( ! $order || ! is_callable( array( $order, 'get_id' ) ) ) {
-			return;
-		}
-
-		$doc_data          = DB::get_instance()->get_data()['cn'] ?? array();
-		$creation_triggers = array_map( 'strval', (array) ( $doc_data['creationTrigger'] ?? array() ) );
-
-		if ( ! in_array( 'wc-refunded', $creation_triggers, true ) ) {
-			return;
-		}
-
-		if ( self::should_skip_document( $order, 'cn', 'refund_created' ) ) {
-			return;
-		}
-
-		self::instantiate_document( $order, 'cn', true );
-	}
 
 	/**
 	 * Render a preview PDF without persisting document metadata.
@@ -635,11 +610,11 @@ final class DocumentService {
 		$hash = md5(
 			wp_json_encode(
 				array(
-					'doc'    => $doc_type,
-					'order'  => (int) $order->get_id(),
-					'mtime'  => $mtime,
-					'locale' => $locale,
-					'pro'    => Flags::is_pro_or_previewing(),
+					'doc'     => $doc_type,
+					'order'   => (int) $order->get_id(),
+					'mtime'   => $mtime,
+					'locale'  => $locale,
+					'context' => apply_filters( 'winv_document_cache_context', array(), $doc_type, $order ),
 				)
 			)
 		);

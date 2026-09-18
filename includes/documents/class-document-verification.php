@@ -221,7 +221,7 @@ final class DocumentVerification {
 		// subtotal/tax/total — same case-classified reconciliation used by
 		// the PDF (CreditNoteCaseBuilder), not the order-wide totals.
 		// See docs/credit-note-case-rendering-plan.md.
-		$credit_note_totals = 'cn' === $doc_type ? self::get_credit_note_verification_totals( $order ) : null;
+		$credit_note_totals = apply_filters( 'winv_verification_summary_rows', null, $order, $doc_type );
 
 		if ( null !== $credit_note_totals ) {
 			$summary_rows = array_merge( $summary_rows, $credit_note_totals );
@@ -471,24 +471,6 @@ final class DocumentVerification {
 		<?php
 	}
 
-	/**
-	 * Build credit-note summary rows (Net/Tax/Adjustment/TOTAL CREDIT)
-	 * aggregated across all refunds on the order, matching the PDF's
-	 * case-classified totals instead of the order's own subtotal/tax/total.
-	 *
-	 * @param WC_Order|WC_Order_Refund $order Order instance (always the parent
-	 *                                        WC_Order here — see OrderHelper::get_order()).
-	 * @return array<int, array{label: string, value: string}>|null Null when there is no refund to summarize.
-	 */
-	private static function get_credit_note_verification_totals( $order ) {
-		if ( ! $order instanceof WC_Order ) {
-			return null;
-		}
-
-		$case_data = CreditNoteCaseBuilder::build_for_order( $order );
-
-		return $case_data ? $case_data['totals'] : null;
-	}
 
 	/**
 	 * Resolve the primary document number label.
