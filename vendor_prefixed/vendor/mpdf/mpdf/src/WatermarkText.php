@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf;
 
+/** @internal */
 class WatermarkText implements \WINV_Vendor\Mpdf\Watermark
 {
     /** @var string */

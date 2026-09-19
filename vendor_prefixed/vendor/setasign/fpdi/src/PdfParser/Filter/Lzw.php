@@ -11,6 +11,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Filter;
 
 /**
  * Class for handling LZW encoded data
+ * @internal
  */
 class Lzw implements FilterInterface
 {

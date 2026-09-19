@@ -6,6 +6,7 @@ use WINV_Vendor\Mpdf\Css\CssMerger;
 use WINV_Vendor\Mpdf\Exception\InvalidArgumentException;
 use WINV_Vendor\Mpdf\Utils\Arrays;
 use WINV_Vendor\Mpdf\Css\CssParser;
+/** @internal */
 class CssManager
 {
     /**
@@ -106,7 +107,7 @@ class CssManager
      */
     public function readCss($html)
     {
-        if (!is_array($this->cascadeCSS)) {
+        if (!\is_array($this->cascadeCSS)) {
             $this->cascadeCSS = [];
         }
         $html = $this->cssParser->parse($html);

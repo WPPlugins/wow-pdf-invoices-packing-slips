@@ -4,6 +4,7 @@ namespace WINV_Vendor\DeepCopy\Filter;
 
 /**
  * Filter to apply to a property while copying an object
+ * @internal
  */
 interface Filter
 {

@@ -11,6 +11,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Type;
 
 /**
  * Class representing a PDF null object
+ * @internal
  */
 class PdfNull extends PdfType
 {

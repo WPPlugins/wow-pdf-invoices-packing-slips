@@ -4,6 +4,7 @@ namespace WINV_Vendor\Mpdf\Writer;
 
 use WINV_Vendor\Mpdf\Strict;
 use WINV_Vendor\Mpdf\Mpdf;
+/** @internal */
 final class FormWriter
 {
     use Strict;
@@ -32,8 +33,8 @@ final class FormWriter
             if ($this->mpdf->compress) {
                 $this->writer->write('/Filter /FlateDecode');
             }
-            $data = $this->mpdf->compress ? gzcompress($info['data']) : $info['data'];
-            $this->writer->write('/Length ' . strlen($data) . '>>');
+            $data = $this->mpdf->compress ? \gzcompress($info['data']) : $info['data'];
+            $this->writer->write('/Length ' . \strlen($data) . '>>');
             $this->writer->stream($data);
             unset($this->mpdf->formobjects[$file]['data']);
             $this->writer->write('endobj');

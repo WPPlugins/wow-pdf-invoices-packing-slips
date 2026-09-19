@@ -6,6 +6,7 @@ namespace WINV_Vendor\Mpdf\Barcode;
  * UPC-Based Extentions
  * 2-Digit Ext.: Used to indicate magazines and newspaper issue numbers
  * 5-Digit Ext.: Used to mark suggested retail price of books
+ * @internal
  */
 class EanExt extends \WINV_Vendor\Mpdf\Barcode\AbstractBarcode implements \WINV_Vendor\Mpdf\Barcode\BarcodeInterface
 {
@@ -39,7 +40,7 @@ class EanExt extends \WINV_Vendor\Mpdf\Barcode\AbstractBarcode implements \WINV_
     private function init($code, $length = 5)
     {
         // Padding
-        $code = str_pad($code, $length, '0', \STR_PAD_LEFT);
+        $code = \str_pad($code, $length, '0', \STR_PAD_LEFT);
         // Calculate check digit
         if ($length == 2) {
             $r = $code % 4;
@@ -47,7 +48,7 @@ class EanExt extends \WINV_Vendor\Mpdf\Barcode\AbstractBarcode implements \WINV_
             $r = 3 * ($code[0] + $code[2] + $code[4]) + 9 * ($code[1] + $code[3]);
             $r %= 10;
         } else {
-            throw new \WINV_Vendor\Mpdf\Barcode\BarcodeException(sprintf('Invalid EAN barcode value "%s"', $code));
+            throw new \WINV_Vendor\Mpdf\Barcode\BarcodeException(\sprintf('Invalid EAN barcode value "%s"', $code));
         }
         // Convert digits to bars
         $codes = ['A' => [

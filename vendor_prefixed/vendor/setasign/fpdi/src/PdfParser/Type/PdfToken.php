@@ -11,6 +11,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Type;
 
 /**
  * Class representing PDF token object
+ * @internal
  */
 class PdfToken extends PdfType
 {

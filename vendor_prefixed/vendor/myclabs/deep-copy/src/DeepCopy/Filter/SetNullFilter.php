@@ -5,6 +5,7 @@ namespace WINV_Vendor\DeepCopy\Filter;
 use WINV_Vendor\DeepCopy\Reflection\ReflectionHelper;
 /**
  * @final
+ * @internal
  */
 class SetNullFilter implements Filter
 {

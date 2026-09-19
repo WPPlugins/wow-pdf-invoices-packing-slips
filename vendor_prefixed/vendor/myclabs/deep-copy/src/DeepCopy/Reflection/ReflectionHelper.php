@@ -7,6 +7,7 @@ use ReflectionClass;
 use ReflectionException;
 use ReflectionObject;
 use ReflectionProperty;
+/** @internal */
 class ReflectionHelper
 {
     /**
@@ -51,13 +52,13 @@ class ReflectionHelper
      */
     public static function getProperty($object, $name)
     {
-        $reflection = is_object($object) ? new ReflectionObject($object) : new ReflectionClass($object);
+        $reflection = \is_object($object) ? new ReflectionObject($object) : new ReflectionClass($object);
         if ($reflection->hasProperty($name)) {
             return $reflection->getProperty($name);
         }
         if ($parentClass = $reflection->getParentClass()) {
             return self::getProperty($parentClass->getName(), $name);
         }
-        throw new PropertyException(sprintf('The class "%s" doesn\'t have a property with the given name: "%s".', is_object($object) ? get_class($object) : $object, $name));
+        throw new PropertyException(\sprintf('The class "%s" doesn\'t have a property with the given name: "%s".', \is_object($object) ? \get_class($object) : $object, $name));
     }
 }

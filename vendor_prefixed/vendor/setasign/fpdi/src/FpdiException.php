@@ -11,6 +11,7 @@ namespace WINV_Vendor\setasign\Fpdi;
 
 /**
  * Base exception class for the FPDI package.
+ * @internal
  */
 class FpdiException extends \Exception
 {

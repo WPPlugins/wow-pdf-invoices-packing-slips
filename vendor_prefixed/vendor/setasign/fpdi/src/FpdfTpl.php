@@ -13,6 +13,7 @@ namespace WINV_Vendor\setasign\Fpdi;
  * Class FpdfTpl
  *
  * This class adds a templating feature to FPDF.
+ * @internal
  */
 class FpdfTpl extends \WINV_Vendor\FPDF
 {

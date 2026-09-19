@@ -4,6 +4,7 @@ namespace WINV_Vendor\DeepCopy\Filter;
 
 /**
  * Defines a decorator filter that will not stop the chain of filters.
+ * @internal
  */
 class ChainableFilter implements Filter
 {

@@ -7,6 +7,7 @@ use WINV_Vendor\DeepCopy\Reflection\ReflectionHelper;
 use WINV_Vendor\Doctrine\Common\Collections\ArrayCollection;
 /**
  * @final
+ * @internal
  */
 class DoctrineEmptyCollectionFilter implements Filter
 {

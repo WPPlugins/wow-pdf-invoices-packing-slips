@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf;
 
+/** @internal */
 interface AssetFetcherInterface
 {
     /**

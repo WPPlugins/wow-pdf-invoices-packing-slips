@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\File;
 
+/** @internal */
 interface LocalContentLoaderInterface
 {
     /**

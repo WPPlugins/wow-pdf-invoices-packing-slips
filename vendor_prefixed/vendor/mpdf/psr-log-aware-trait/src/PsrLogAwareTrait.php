@@ -3,6 +3,7 @@
 namespace WINV_Vendor\Mpdf\PsrLogAwareTrait;
 
 use WINV_Vendor\Psr\Log\LoggerInterface;
+/** @internal */
 trait PsrLogAwareTrait
 {
     /**

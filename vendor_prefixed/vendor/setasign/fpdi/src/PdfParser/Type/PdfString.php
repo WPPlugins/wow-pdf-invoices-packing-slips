@@ -12,6 +12,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Type;
 use WINV_Vendor\setasign\Fpdi\PdfParser\StreamReader;
 /**
  * Class representing a PDF string object
+ * @internal
  */
 class PdfString extends PdfType
 {
@@ -80,7 +81,7 @@ class PdfString extends PdfType
         // Still a bit faster, than direct replacing
         if (\strpos($s, '\\') !== \false || \strpos($s, ')') !== \false || \strpos($s, '(') !== \false || \strpos($s, "\r") !== \false || \strpos($s, "\n") !== \false || \strpos($s, "\t") !== \false || \strpos($s, "\x08") !== \false || \strpos($s, "\f") !== \false) {
             // is faster than strtr(...)
-            return \str_replace(['\\', ')', '(', "\r", "\n", "\t", "\x08", "\f"], ['\\\\', '\)', '\(', '\r', '\n', '\t', '\b', '\f'], $s);
+            return \str_replace(['\\', ')', '(', "\r", "\n", "\t", "\x08", "\f"], ['\\\\', '\\)', '\\(', '\\r', '\\n', '\\t', '\\b', '\\f'], $s);
         }
         return $s;
     }

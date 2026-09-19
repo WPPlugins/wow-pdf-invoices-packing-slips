@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\Tag;
 
+/** @internal */
 class Tts extends SubstituteTag
 {
     public function open($attr, &$ahtml, &$ihtml)

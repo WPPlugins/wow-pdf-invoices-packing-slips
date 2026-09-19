@@ -4,6 +4,7 @@ namespace WINV_Vendor\DeepCopy\TypeFilter;
 
 /**
  * @final
+ * @internal
  */
 class ShallowCopyFilter implements TypeFilter
 {

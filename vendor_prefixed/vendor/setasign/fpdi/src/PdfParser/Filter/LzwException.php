@@ -11,6 +11,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Filter;
 
 /**
  * Exception for LZW filter class
+ * @internal
  */
 class LzwException extends FilterException
 {

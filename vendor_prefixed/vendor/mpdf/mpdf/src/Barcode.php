@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf;
 
+/** @internal */
 class Barcode
 {
     public function getBarcodeArray($code, $type, $pr = '', $quiet_zone_left = null, $quiet_zone_right = null)
@@ -23,7 +24,7 @@ class Barcode
      */
     public function getBarcode($code, $type, $pr = 0.0, $quiet_zone_left = null, $quiet_zone_right = null)
     {
-        switch (strtoupper($type)) {
+        switch (\strtoupper($type)) {
             case 'ISBN':
             case 'ISSN':
             case 'EAN13':
@@ -150,9 +151,9 @@ class Barcode
     }
     private function sanitizeCode($code)
     {
-        $code = str_replace(chr(194) . chr(160), ' ', $code);
+        $code = \str_replace(\chr(194) . \chr(160), ' ', $code);
         // mPDF 5.3.95  (for utf-8 encoded)
-        $code = str_replace(chr(160), ' ', $code);
+        $code = \str_replace(\chr(160), ' ', $code);
         // mPDF 5.3.95	(for win-1252)
         return $code;
     }

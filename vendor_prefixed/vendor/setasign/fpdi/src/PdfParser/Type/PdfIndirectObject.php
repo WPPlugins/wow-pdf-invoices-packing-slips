@@ -14,6 +14,7 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\StreamReader;
 use WINV_Vendor\setasign\Fpdi\PdfParser\Tokenizer;
 /**
  * Class representing an indirect object
+ * @internal
  */
 class PdfIndirectObject extends PdfType
 {

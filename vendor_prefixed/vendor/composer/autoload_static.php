@@ -12,7 +12,7 @@ class ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58
     );
 
     public static $prefixLengthsPsr4 = array (
-        'W' =>
+        'W' => 
         array (
             'WINV_Vendor\\setasign\\Fpdi\\' => 26,
             'WINV_Vendor\\Psr\\Log\\' => 20,
@@ -25,31 +25,31 @@ class ComposerStaticInit0ac401e3fbf12a3d6820263b91fb7f58
     );
 
     public static $prefixDirsPsr4 = array (
-        'WINV_Vendor\\setasign\\Fpdi\\' =>
+        'WINV_Vendor\\setasign\\Fpdi\\' => 
         array (
             0 => __DIR__ . '/..' . '/setasign/fpdi/src',
         ),
-        'WINV_Vendor\\Psr\\Log\\' =>
+        'WINV_Vendor\\Psr\\Log\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
-        'WINV_Vendor\\Psr\\Http\\Message\\' =>
+        'WINV_Vendor\\Psr\\Http\\Message\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'WINV_Vendor\\Mpdf\\PsrLogAwareTrait\\' =>
+        'WINV_Vendor\\Mpdf\\PsrLogAwareTrait\\' => 
         array (
             0 => __DIR__ . '/..' . '/mpdf/psr-log-aware-trait/src',
         ),
-        'WINV_Vendor\\Mpdf\\PsrHttpMessageShim\\' =>
+        'WINV_Vendor\\Mpdf\\PsrHttpMessageShim\\' => 
         array (
             0 => __DIR__ . '/..' . '/mpdf/psr-http-message-shim/src',
         ),
-        'WINV_Vendor\\Mpdf\\' =>
+        'WINV_Vendor\\Mpdf\\' => 
         array (
             0 => __DIR__ . '/..' . '/mpdf/mpdf/src',
         ),
-        'WINV_Vendor\\DeepCopy\\' =>
+        'WINV_Vendor\\DeepCopy\\' => 
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),

@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\Tag;
 
+/** @internal */
 class Em extends InlineTag
 {
 }

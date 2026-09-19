@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\Css;
 
+/** @internal */
 class CommentParser
 {
     /**
@@ -14,9 +15,9 @@ class CommentParser
      */
     public function removeHtmlComments($html)
     {
-        $html = preg_replace('/<!--mpdf/i', '', $html);
-        $html = preg_replace('/mpdf-->/i', '', $html);
-        $html = preg_replace('/<!--.*?-->/s', ' ', $html);
+        $html = \preg_replace('/<!--mpdf/i', '', $html);
+        $html = \preg_replace('/mpdf-->/i', '', $html);
+        $html = \preg_replace('/<!--.*?-->/s', ' ', $html);
         return $html;
     }
     /**
@@ -30,14 +31,14 @@ class CommentParser
      */
     public function removeCommentsFromStyleBlocks($html)
     {
-        preg_match_all('/<style.*?>(.*?)<\/style>/si', $html, $m);
-        if (count($m[1]) === 0) {
+        \preg_match_all('/<style.*?>(.*?)<\\/style>/si', $html, $m);
+        if (\count($m[1]) === 0) {
             return $html;
         }
         foreach ($m[1] as $style) {
-            $sub = str_replace(['<!--', '-->'], ' ', $style);
-            $sub = '>' . preg_replace('|/\*.*?\*/|s', ' ', $sub) . '</style>';
-            $html = str_replace('>' . $style . '</style>', $sub, $html);
+            $sub = \str_replace(['<!--', '-->'], ' ', $style);
+            $sub = '>' . \preg_replace('|/\\*.*?\\*/|s', ' ', $sub) . '</style>';
+            $html = \str_replace('>' . $style . '</style>', $sub, $html);
         }
         return $html;
     }

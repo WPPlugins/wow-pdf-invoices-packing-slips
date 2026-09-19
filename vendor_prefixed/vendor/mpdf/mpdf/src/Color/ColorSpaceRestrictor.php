@@ -3,6 +3,7 @@
 namespace WINV_Vendor\Mpdf\Color;
 
 use WINV_Vendor\Mpdf\Mpdf;
+/** @internal */
 class ColorSpaceRestrictor
 {
     const RESTRICT_TO_GRAYSCALE = 1;
@@ -44,7 +45,7 @@ class ColorSpaceRestrictor
      */
     public function restrictColorSpace($c, $color, &$PDFAXwarnings = [])
     {
-        if (!is_array($c)) {
+        if (!\is_array($c)) {
             return $c;
         }
         $mode = (int) $c[0];

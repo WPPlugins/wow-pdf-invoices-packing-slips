@@ -4,6 +4,7 @@ namespace WINV_Vendor\Psr\Log;
 
 /**
  * Describes log levels.
+ * @internal
  */
 class LogLevel
 {

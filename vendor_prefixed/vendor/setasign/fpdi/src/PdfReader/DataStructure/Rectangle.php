@@ -19,6 +19,7 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfType;
 use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfTypeException;
 /**
  * Class representing a rectangle
+ * @internal
  */
 class Rectangle
 {

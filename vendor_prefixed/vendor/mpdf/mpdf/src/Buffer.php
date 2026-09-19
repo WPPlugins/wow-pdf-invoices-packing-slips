@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf;
 
+/** @internal */
 class Buffer
 {
     /** @var array<int, string> */
@@ -17,7 +18,7 @@ class Buffer
             return;
         }
         $content = (string) $content;
-        $contentLength = strlen($content);
+        $contentLength = \strlen($content);
         // Do not create an additional buffer entry if the content is relatively small.
         if ($newLine && $contentLength < 1000000) {
             $content .= "\n";
@@ -37,7 +38,7 @@ class Buffer
     public function writeToFile($handle)
     {
         foreach ($this->contents as $content) {
-            fwrite($handle, $content);
+            \fwrite($handle, $content);
         }
     }
     public function writeToOutput()
@@ -48,13 +49,13 @@ class Buffer
     }
     public function writeToString()
     {
-        return implode('', $this->contents);
+        return \implode('', $this->contents);
     }
     public function getHash()
     {
         $hash = '';
         foreach ($this->contents as $content) {
-            $hash = md5($hash . $content);
+            $hash = \md5($hash . $content);
         }
         return $hash;
     }

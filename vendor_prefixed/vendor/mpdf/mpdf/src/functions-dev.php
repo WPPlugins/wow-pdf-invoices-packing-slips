@@ -2,10 +2,11 @@
 
 namespace WINV_Vendor;
 
-if (!\function_exists('WINV_Vendor\dd')) {
+if (!\function_exists('WINV_Vendor\\dd')) {
+    /** @internal */
     function dd(...$args)
     {
-        if (\function_exists('WINV_Vendor\dump')) {
+        if (\function_exists('WINV_Vendor\\dump')) {
             dump(...$args);
         } else {
             \var_dump(...$args);

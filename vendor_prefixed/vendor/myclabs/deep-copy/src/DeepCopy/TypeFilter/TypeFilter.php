@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\DeepCopy\TypeFilter;
 
+/** @internal */
 interface TypeFilter
 {
     /**

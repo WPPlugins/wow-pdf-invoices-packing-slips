@@ -5,6 +5,7 @@ namespace WINV_Vendor\DeepCopy\Filter\Doctrine;
 use WINV_Vendor\DeepCopy\Filter\Filter;
 /**
  * @final
+ * @internal
  */
 class DoctrineProxyFilter implements Filter
 {

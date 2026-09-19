@@ -12,6 +12,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\CrossReference;
 use WINV_Vendor\setasign\Fpdi\PdfParser\PdfParserException;
 /**
  * Exception used by the CrossReference and Reader classes.
+ * @internal
  */
 class CrossReferenceException extends PdfParserException
 {

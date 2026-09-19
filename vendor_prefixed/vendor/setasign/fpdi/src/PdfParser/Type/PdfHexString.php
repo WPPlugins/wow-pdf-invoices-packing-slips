@@ -12,6 +12,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Type;
 use WINV_Vendor\setasign\Fpdi\PdfParser\StreamReader;
 /**
  * Class representing a hexadecimal encoded PDF string object
+ * @internal
  */
 class PdfHexString extends PdfType
 {

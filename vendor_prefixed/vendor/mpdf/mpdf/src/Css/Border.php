@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\Css;
 
+/** @internal */
 class Border
 {
     const ALL = 15;

@@ -11,6 +11,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfReader;
 
 /**
  * An abstract class for page boundary constants and some helper methods
+ * @internal
  */
 abstract class PageBoundaries
 {

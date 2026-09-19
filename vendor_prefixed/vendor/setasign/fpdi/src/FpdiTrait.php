@@ -38,6 +38,7 @@ use WINV_Vendor\setasign\FpdiPdfParser\PdfParser\PdfParser as FpdiPdfParser;
  *
  * This trait offers the core functionalities of FPDI. By passing them to a trait we can reuse it with e.g. TCPDF in a
  * very easy way.
+ * @internal
  */
 trait FpdiTrait
 {
@@ -87,7 +88,7 @@ trait FpdiTrait
      */
     public function cleanUp($allReaders = \false)
     {
-        $readers = $allReaders ? array_keys($this->readers) : $this->createdReaders;
+        $readers = $allReaders ? \array_keys($this->readers) : $this->createdReaders;
         foreach ($readers as $id) {
             $this->readers[$id]->getParser()->getStreamReader()->cleanUp();
             unset($this->readers[$id]);
@@ -113,11 +114,7 @@ trait FpdiTrait
      * @param array $parserParams Individual parameters passed to the parser instance.
      * @return PdfParser|FpdiPdfParser
      */
-    protected function getPdfParserInstance(
-        StreamReader $streamReader,
-        #[\SensitiveParameter]
-        array $parserParams = []
-    )
+    protected function getPdfParserInstance(StreamReader $streamReader, #[\SensitiveParameter] array $parserParams = [])
     {
         // note: if you get an exception here - turn off errors/warnings on not found classes for your autoloader.
         // psr-4 (https://www.php-fig.org/psr/psr-4/) says: Autoloader implementations MUST NOT throw
@@ -137,11 +134,7 @@ trait FpdiTrait
      * @param array $parserParams Individual parameters passed to the parser instance.
      * @return string
      */
-    protected function getPdfReaderId(
-        $file,
-        #[\SensitiveParameter]
-        array $parserParams = []
-    )
+    protected function getPdfReaderId($file, #[\SensitiveParameter] array $parserParams = [])
     {
         if (\is_resource($file)) {
             $id = (string) $file;
@@ -207,11 +200,7 @@ trait FpdiTrait
      * @throws PdfParserException
      * @throws PdfTypeException
      */
-    public function setSourceFileWithParserParams(
-        $file,
-        #[\SensitiveParameter]
-        array $parserParams = []
-    )
+    public function setSourceFileWithParserParams($file, #[\SensitiveParameter] array $parserParams = [])
     {
         $this->currentReaderId = $this->getPdfReaderId($file, $parserParams);
         $this->objectsToCopy[$this->currentReaderId] = [];
@@ -393,7 +382,7 @@ trait FpdiTrait
             // reset standard values, translate and scale
             \sprintf('q 0 J 1 w 0 j 0 G 0 g %.4F 0 0 %.4F %.4F %.4F cm /%s Do Q', $scaleX, $scaleY, $xPt, $this->hPt - $yPt - $newHeightPt, $importedPage['id'])
         );
-        if (count($importedPage['externalLinks']) > 0) {
+        if (\count($importedPage['externalLinks']) > 0) {
             foreach ($importedPage['externalLinks'] as $externalLink) {
                 // mPDF uses also 'externalLinks' but doesn't come with a rect-value
                 if (!isset($externalLink['rect'])) {

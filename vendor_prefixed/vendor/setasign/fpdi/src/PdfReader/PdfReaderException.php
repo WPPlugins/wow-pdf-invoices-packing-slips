@@ -12,6 +12,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfReader;
 use WINV_Vendor\setasign\Fpdi\FpdiException;
 /**
  * Exception for the pdf reader class
+ * @internal
  */
 class PdfReaderException extends FpdiException
 {

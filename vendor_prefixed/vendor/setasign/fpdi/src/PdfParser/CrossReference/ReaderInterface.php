@@ -12,6 +12,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\CrossReference;
 use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfDictionary;
 /**
  * ReaderInterface for cross-reference readers.
+ * @internal
  */
 interface ReaderInterface
 {

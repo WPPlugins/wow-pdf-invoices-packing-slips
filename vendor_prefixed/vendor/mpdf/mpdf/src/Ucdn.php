@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf;
 
+/** @internal */
 class Ucdn
 {
     /* HarfBuzz ucdn/unicodedata_db.h */

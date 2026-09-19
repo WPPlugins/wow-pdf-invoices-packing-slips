@@ -21,6 +21,7 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\StreamReader;
 use WINV_Vendor\setasign\FpdiPdfParser\PdfParser\Filter\Predictor;
 /**
  * Class representing a PDF stream object
+ * @internal
  */
 class PdfStream extends PdfType
 {
@@ -125,13 +126,13 @@ class PdfStream extends PdfType
                 $this->reader->reset($this->stream, $length->value);
                 $buffer = $this->reader->getBuffer(\false);
                 if ($this->parser !== null) {
-                    $this->reader->reset($this->stream + strlen($buffer));
+                    $this->reader->reset($this->stream + \strlen($buffer));
                     $this->parser->getTokenizer()->clearStack();
                     $token = $this->parser->readValue();
                     if (!$token instanceof PdfToken || $token->value !== 'endstream') {
                         $this->reader->reset($this->stream, 100000);
                         $buffer = $this->extractStream();
-                        $this->reader->reset($this->stream + strlen($buffer));
+                        $this->reader->reset($this->stream + \strlen($buffer));
                     }
                 }
             }

@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\Log;
 
+/** @internal */
 class Context
 {
     const STATISTICS = 'statistics';

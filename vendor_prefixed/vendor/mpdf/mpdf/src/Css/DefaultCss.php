@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\Css;
 
+/** @internal */
 class DefaultCss
 {
     public static $definition = ['BODY' => [

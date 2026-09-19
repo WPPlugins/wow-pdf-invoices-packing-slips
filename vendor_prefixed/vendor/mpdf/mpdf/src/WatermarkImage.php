@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf;
 
+/** @internal */
 class WatermarkImage implements \WINV_Vendor\Mpdf\Watermark
 {
     const SIZE_DEFAULT = 'D';

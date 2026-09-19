@@ -11,6 +11,7 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Type;
 
 /**
  * Class representing an indirect object reference
+ * @internal
  */
 class PdfIndirectObjectReference extends PdfType
 {

@@ -31,6 +31,7 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfTypeException;
  * This class let you import pages of existing PDF documents into a reusable structure for TCPDF.
  *
  * @method _encrypt_data(int $n, string $s) string
+ * @internal
  */
 class Fpdi extends \WINV_Vendor\TCPDF
 {
@@ -297,7 +298,7 @@ class Fpdi extends \WINV_Vendor\TCPDF
                         break;
                     case 'Border':
                         $borderArray = PdfArray::ensure($value)->value;
-                        if (count($borderArray) < 3) {
+                        if (\count($borderArray) < 3) {
                             continue 2;
                         }
                         $border = [PdfNumeric::ensure($borderArray[0])->value, PdfNumeric::ensure($borderArray[1])->value, PdfNumeric::ensure($borderArray[2])->value];

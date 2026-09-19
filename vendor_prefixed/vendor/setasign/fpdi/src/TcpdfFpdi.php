@@ -15,6 +15,7 @@ namespace WINV_Vendor\setasign\Fpdi;
  * This class let you import pages of existing PDF documents into a reusable structure for TCPDF.
  *
  * @deprecated Class was moved to \setasign\Fpdi\Tcpdf\Fpdi
+ * @internal
  */
 class TcpdfFpdi extends \WINV_Vendor\setasign\Fpdi\Tcpdf\Fpdi
 {

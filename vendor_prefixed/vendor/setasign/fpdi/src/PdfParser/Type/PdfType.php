@@ -14,6 +14,7 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\PdfParser;
 use WINV_Vendor\setasign\Fpdi\PdfParser\PdfParserException;
 /**
  * A class defining a PDF data type
+ * @internal
  */
 class PdfType
 {

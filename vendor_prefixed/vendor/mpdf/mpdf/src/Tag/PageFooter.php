@@ -3,6 +3,7 @@
 namespace WINV_Vendor\Mpdf\Tag;
 
 use WINV_Vendor\Mpdf\Mpdf;
+/** @internal */
 class PageFooter extends Tag
 {
     public function open($attr, &$ahtml, &$ihtml)
@@ -133,7 +134,7 @@ class PageFooter extends Tag
         if (!empty($attr['LINE'])) {
             // 0|1|on|off
             $lineset = 0;
-            if ($attr['LINE'] == '1' || strtoupper($attr['LINE']) === 'ON') {
+            if ($attr['LINE'] == '1' || \strtoupper($attr['LINE']) === 'ON') {
                 $lineset = 1;
             }
             $p['line'] = $lineset;

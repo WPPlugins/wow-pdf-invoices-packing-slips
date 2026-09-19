@@ -3,6 +3,7 @@
 namespace WINV_Vendor\Mpdf\File;
 
 use WINV_Vendor\Mpdf\Mpdf;
+/** @internal */
 final class StreamWrapperChecker
 {
     private $mpdf;
@@ -17,14 +18,14 @@ final class StreamWrapperChecker
      */
     public function hasBlacklistedStreamWrapper($filename)
     {
-        if (strpos($filename, '://') > 0) {
-            $wrappers = stream_get_wrappers();
+        if (\strpos($filename, '://') > 0) {
+            $wrappers = \stream_get_wrappers();
             $whitelistStreamWrappers = $this->getWhitelistedStreamWrappers();
             foreach ($wrappers as $wrapper) {
-                if (in_array($wrapper, $whitelistStreamWrappers)) {
+                if (\in_array($wrapper, $whitelistStreamWrappers)) {
                     continue;
                 }
-                if (stripos($filename, $wrapper . '://') === 0) {
+                if (\stripos($filename, $wrapper . '://') === 0) {
                     return \true;
                 }
             }
@@ -33,7 +34,7 @@ final class StreamWrapperChecker
     }
     public function getWhitelistedStreamWrappers()
     {
-        return array_diff($this->mpdf->whitelistStreamWrappers, ['phar']);
+        return \array_diff($this->mpdf->whitelistStreamWrappers, ['phar']);
         // remove 'phar' (security issue)
     }
 }

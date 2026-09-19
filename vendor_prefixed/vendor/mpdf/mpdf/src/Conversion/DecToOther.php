@@ -4,6 +4,7 @@ namespace WINV_Vendor\Mpdf\Conversion;
 
 use WINV_Vendor\Mpdf\Mpdf;
 use WINV_Vendor\Mpdf\Utils\UtfString;
+/** @internal */
 class DecToOther
 {
     /**
@@ -20,7 +21,7 @@ class DecToOther
         // From docPageNum: font is not set, so no check
         $nstr = (string) $num;
         $rnum = '';
-        $len = strlen($nstr);
+        $len = \strlen($nstr);
         for ($i = 0; $i < $len; $i++) {
             if (!$check || $this->mpdf->_charDefined($this->mpdf->CurrentFont['cw'], $cp + (int) $nstr[$i])) {
                 $rnum .= UtfString::code2utf($cp + (int) $nstr[$i]);

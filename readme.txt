@@ -1,25 +1,27 @@
 === WowInvoice - PDF Invoices & Packing Slips for WooCommerce ===
 Contributors: wpxpo
-Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, shipping label
+Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, delivery notes
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Auto-generate WooCommerce invoices and send them via email, while saving hours with built-in picklists, packing slips, and shipping labels.
+Auto-generate WooCommerce invoices and send them via email, while saving hours with built-in packing slips and delivery notes.
 
 == Description ==
 
-Stop juggling multiple plugins. With WowInvoice, you can immediately manage all your WooCommerce documents in one place, including PDF invoices, packing slips, picklists, shipping labels, delivery notes, credit notes, and UBL invoices, so you can process orders faster with zero manual hassle.
+Stop juggling multiple plugins. With WowInvoice, you can immediately manage PDF invoices, packing slips, and delivery notes in one place, so you can process orders faster with less manual hassle.
 
-📄 Automate invoices, packing slips & shipping labels effortlessly.
+📄 Automate invoices, packing slips & delivery notes effortlessly.
 ⏱️ Save hours on WooCommerce order processing every day.
 🚀 Built by WPXPO, powering 65K+ websites worldwide.
 💬 Dedicated support team with 4.9/5 customer satisfaction.
 
 🔥 [WowInvoice Pro](https://www.wpxpo.com/product/wowinvoice/) | [📃 Documentation](https://www.wpxpo.com/docs/wowinvoice/)
+
+**Free vs Pro:** The free plugin generates PDF invoices, packing slips, and delivery notes. Picklists, shipping labels, credit notes, and UBL invoices are Pro features provided by the separately installed [WowInvoice Pro](https://www.wpxpo.com/product/wowinvoice/); they are not included in this plugin.
 
 == All-in-One WooCommerce PDF Invoices & Packing Slips Plugin for WooCommerce with EU VAT Support ==
 
@@ -27,13 +29,13 @@ Stop juggling multiple plugins. With WowInvoice, you can immediately manage all 
 
 WooCommerce order management is repetitive, as you need to create invoices manually and can get confused when picking and packing the product correctly. These create shipping delays and decrease customer satisfaction. That's why WowInvoice is built specially for WooCommerce to automate your entire order flow. You just need to set up the invoice once and decide when to generate it. So, WowInvoice automatically generates and sends invoices via email.
 
-Beyond invoices, it creates a complete order fulfillment system, where picklists guide your team to pick the right products. Packing slips ensure every order is double-checked before leaving the warehouse. Shipping labels guarantee automatic delivery. So instead of chaos after checkout, you get a streamlined, automated order workflow that runs your store efficiently and helps you scale your business.
+Beyond invoices, packing slips help your warehouse team verify that every order is packed correctly, while delivery notes document the items included in an order. This gives you a streamlined order workflow that runs your store efficiently and helps you scale your business.
 
 **Key Features:**
 
-✅ Automatically generate PDF invoices, packing slips, picklists, shipping labels, delivery notes, credit notes, and UBL invoices.
+✅ Automatically generate PDF invoices, packing slips, and delivery notes.
 
-✅ Bulk export and print multiple invoices at once for easy management.
+✅ Bulk export and print multiple invoices, packing slips, and delivery notes at once for easy management.
 
 ✅ Send invoices automatically via email based on order status.
 
@@ -85,7 +87,7 @@ WowInvoice makes it easy to automatically create and manage PDF invoices for you
 
 **Additional Options:** Add extra elements such as barcodes, QR codes, order notes, and terms & conditions to enhance the professional experience.
 
-**Bulk Export:** Export multiple invoices, packing slips, delivery notes, picklists, and more in a single click, making it easy to handle high order volumes and streamline your WooCommerce store’s order workflow.
+**Bulk Export:** Export multiple invoices, packing slips, and delivery notes in a single click, making it easy to handle high order volumes and streamline your WooCommerce store’s order workflow.
 
 **RTL Support:** WowInvoice supports right-to-left languages such as Arabic, Hebrew, Persian, and Urdu, allowing you to effortlessly adjust the layout and language formatting.
 
@@ -104,15 +106,9 @@ WowInvoice makes EU VAT compliance easy. You can automatically fetch EU VAT numb
 
 If you use a different plugin, WowInvoice can still display VAT numbers via custom meta fields, ensuring broader compatibility for your WooCommerce store.
 
-== Other Important Documents of WowInvoice ==
+== Packing Slips & Delivery Notes ==
 
-WowInvoice not only offers invoices but also includes other important documents that help you complete your order process efficiently.
-
-= Picklist =
-
-[youtube https://www.youtube.com/watch?v=rZ-DOsKzRss]
-
-Picklists list ordered products, helping the warehouse team collect the items that need to be packed. With WowInvoice, you can efficiently create picklists and ensure the order fulfillment workflow by reducing picking errors.
+WowInvoice also includes documents that help you complete your order process efficiently.
 
 = Packing Slips =
 
@@ -120,31 +116,17 @@ Picklists list ordered products, helping the warehouse team collect the items th
 
 Packing slips are one of the most essential documents in WooCommerce order management. They help your warehouse team verify that all items are packed correctly, ensuring accurate packing. And WowInvoice makes it easy to create and manage packing slips.
 
-= Shipping Label =
-
-Shipping labels include the customer's address and order invoice. WowInvoice makes it easy to create accurate shipping labels, helping you reduce shipping mistakes and ensure correct fulfillment.
-
-= Credit Note =
-
-[youtube https://www.youtube.com/watch?v=bqv-A-FBGNI]
-
-Credit notes are legal documents issued by the seller when products are refunded or when there is a pricing or delivery mistake. With credit notes, instead of editing or deleting the invoice, you can reduce the total amount in a traceable way, making processing more efficient and professional.
-
 = Delivery Note =
 
 Delivery notes are an important part of order fulfillment. It includes a list of ordered products and confirms successful delivery. So if you want to double-check, maintain a traceable document that makes customers check and confirm their orders; a delivery note would be handy.
 
-= UBL Invoice =
-
-UBL invoices are standardized, machine-readable invoices used to improve accounting accuracy and streamline financial data processing in WooCommerce order management. With Wowinvoice, you can easily generate UBL invoices by selecting a format from UBL 2.1, PEPPOL BIS 3.0, CIUS-AT, CIUS-IT, CIUS-NL, CIUS-ES, CIUS-IT, RO.
-
 == Get Started in 3 Simple Steps with an Intuitive PDF Invoice & Packing Slip Builder for WooCommerce ==
 
-WowInvoice's intuitive builder helps you quickly create and manage documents. Choose the document types, then start with an optimized template and set up everything within a few minutes. You can set when the documents, invoices, packing slips, etc, should be generated and attached to the email. And with flexible invoice numbering systems, you can add a prefix, a suffix, and a minimum length, so your documents stay organized and easy to track. Follow the simple steps below to get started.
+WowInvoice's intuitive builder helps you quickly create and manage documents. Choose invoices, packing slips, or delivery notes, then start with an optimized template and set up everything within a few minutes. You can set when these documents should be generated and attached to the email. And with flexible invoice numbering systems, you can add a prefix, a suffix, and a minimum length, so your documents stay organized and easy to track. Follow the simple steps below to get started.
 
 = Step 1: Choose the Document Type =
 
-Start by selecting the type of document you need for your WooCommerce store: invoice, packing slips, picklist, credit note, or delivery notes.
+Start by selecting the type of document you need for your WooCommerce store: invoice, packing slip, or delivery note.
 
 = Step 2: Configure Settings =
 
@@ -195,18 +177,15 @@ Of course, you can allow customers to download invoices from their my account pa
 
 Yes, WowInvoice will work perfectly with both small and large-scale WooCommerce stores.
 
-= Do I need separate plugins for packing slips and shipping labels? =
+= Which document types are included in the free plugin? =
 
-WowInvoice is an all-in-one solution offering all important document types, including picklists, packing slips, shipping labels, delivery notes, and credit notes.
+The free plugin generates PDF invoices, packing slips, and delivery notes. Picklists, shipping labels, credit notes, and UBL invoices are available only in the separately installed WowInvoice Pro plugin.
 
 == Screenshots ==
 
 1. PDF Invoices
 2. Packing Slips
-3. Picklist
-4. Shipping Label
-5. Credit Note
-6. RTL Support
+3. RTL Support
 
 == More Wow Plugins from WPXPO ==
 
@@ -271,8 +250,13 @@ Clicking a tutorial play button loads an embedded video from YouTube (Google). Y
 
 == Changelog ==
 
+= 1.1.1 - 19 Sep 2026 =
+- Fix: Readme updates.
+- Fix: Removed unnecessary files from the release package.
+
 = 1.1.0 - 18 Sep 2026 =
-* Improvement: Moved premium PHP features and license handling to the Pro plugin, free plugin contains no restrictions.
+* Improvement: Moved premium PHP features, document types, and license handling to the Pro plugin; the free plugin now contains only its free document types.
+* Clarification: Picklists, shipping labels, credit notes, and UBL invoices are provided by WowInvoice Pro and are not included in this free plugin.
 * Improvement: Bundled PDF fonts locally and removed Dropbox font downloads and remote font CSS.
 * Improvement: Removed analytics tracking and the deactivation survey, and clarified external service disclosures.
 * Fix: Disabled Pro document configuration, premium fields, and premium template selection for Free users.
@@ -286,7 +270,6 @@ Clicking a tutorial play button loads an embedded video from YouTube (Google). Y
 * Fix: Performance improvements.
 
 = 1.0.11 - 07 Sep 2026 =
-* New: Credit note improvement.
 * New: Support for WowStore partial payment addon.
 * New: Hook for adding custom metadata in all documents (winv_order_meta_rows).
 
@@ -295,10 +278,10 @@ Clicking a tutorial play button loads an embedded video from YouTube (Google). Y
 
 = 1.0.9 - 24 Aug 2026 =
 * Fix: Invoice total section alignment was not correct.
-* Fix: Formatting issue with the "Total" section in the credit note document.
+* Fix: Formatting issue with document total sections.
 
 = 1.0.8 - 16 Aug 2026 =
-* New: Tax amount column in invoice, credit note, and delivery note document.
+* New: Tax amount column in invoice and delivery note documents.
 * Fix: Currency symbol not rendering properly for some currencies.
 * Fix: Dynamic currency support for demo preview
 

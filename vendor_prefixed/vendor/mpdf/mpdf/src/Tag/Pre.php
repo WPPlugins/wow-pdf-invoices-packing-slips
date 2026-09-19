@@ -2,6 +2,7 @@
 
 namespace WINV_Vendor\Mpdf\Tag;
 
+/** @internal */
 class Pre extends BlockTag
 {
     public function open($attr, &$ahtml, &$ihtml)

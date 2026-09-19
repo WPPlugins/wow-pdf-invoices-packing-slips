@@ -5,6 +5,7 @@ namespace WINV_Vendor\Mpdf\Barcode;
 /**
  * MSI - Variation of Plessey code, with similar applications
  * Contains digits (0 to 9) and encodes the data only in the width of bars.
+ * @internal
  */
 class Msi extends \WINV_Vendor\Mpdf\Barcode\AbstractBarcode implements \WINV_Vendor\Mpdf\Barcode\BarcodeInterface
 {
@@ -36,11 +37,11 @@ class Msi extends \WINV_Vendor\Mpdf\Barcode\AbstractBarcode implements \WINV_Ven
         $checkdigit = '';
         if ($checksum) {
             // add checksum
-            $clen = strlen($code);
+            $clen = \strlen($code);
             $p = 2;
             $check = 0;
             for ($i = $clen - 1; $i >= 0; --$i) {
-                $check += hexdec($code[$i]) * $p;
+                $check += \hexdec($code[$i]) * $p;
                 ++$p;
                 if ($p > 7) {
                     $p = 2;
@@ -55,12 +56,12 @@ class Msi extends \WINV_Vendor\Mpdf\Barcode\AbstractBarcode implements \WINV_Ven
         }
         $seq = '110';
         // left guard
-        $clen = strlen($code);
+        $clen = \strlen($code);
         for ($i = 0; $i < $clen; ++$i) {
             $digit = $code[$i];
             if (!isset($chr[$digit])) {
                 // invalid character
-                throw new \WINV_Vendor\Mpdf\Barcode\BarcodeException(sprintf('Invalid character "%s" in MSI barcode value "%s"', $digit, $code));
+                throw new \WINV_Vendor\Mpdf\Barcode\BarcodeException(\sprintf('Invalid character "%s" in MSI barcode value "%s"', $digit, $code));
             }
             $seq .= $chr[$digit];
         }
