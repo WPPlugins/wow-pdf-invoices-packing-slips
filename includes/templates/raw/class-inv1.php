@@ -1,4 +1,4 @@
-<?php // phpcs:ignore -- PDF template markup is rendered directly by the PDF engine and intentionally keeps trusted HTML fragments, inline styles, and barcode codes unescaped.
+<?php
 
 namespace WINV\Includes\Templates\Raw;
 
@@ -130,7 +130,7 @@ class Inv1 extends BaseTemplate {
 											<tr>
 												<td style="padding: 0 0 <?php echo 'name' === $profile_row['type'] ? '6' : '4'; ?>px 0; <?php echo 'name' === $profile_row['type'] ? 'font-weight: bold; color: #191919;' : 'color: #737373;'; ?>" class="<?php echo 'name' === $profile_row['type'] ? 'fs-h2' : 'fs-body-small'; ?>">
 													<?php if ( 'html' === $profile_row['type'] ) : ?>
-														<?php echo $profile_row['value']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+														<?php echo wp_kses_post( $profile_row['value'] ); ?>
 													<?php else : ?>
 														<?php echo esc_html( (string) $profile_row['value'] ); ?>
 													<?php endif; ?>
@@ -311,15 +311,15 @@ class Inv1 extends BaseTemplate {
 										<?php elseif ( 'sku' === $column['key'] ) : ?>
 											<?php echo esc_html( $item['sku'] ); ?>
 										<?php elseif ( 'amount' === $column['key'] ) : ?>
-											<?php echo $item['amount']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php echo wp_kses( $item['amount'], self::price_allowed_html() ); ?>
 										<?php elseif ( 'discount' === $column['key'] ) : ?>
 											<?php echo esc_html( $item['discount_percent'] ); ?>
 										<?php elseif ( 'afterDiscount' === $column['key'] ) : ?>
-											<?php echo $item['after_discount']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php echo wp_kses( $item['after_discount'], self::price_allowed_html() ); ?>
 										<?php elseif ( 'qty' === $column['key'] ) : ?>
 											<?php echo esc_html( $item['qty_display'] ); ?>
 										<?php else : ?>
-											<?php echo $item['total'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php echo wp_kses( $item['total'] ?? '', self::price_allowed_html() ); ?>
 										<?php endif; ?>
 									</td>
 								<?php endforeach; ?>
@@ -393,7 +393,7 @@ class Inv1 extends BaseTemplate {
 										width: 44%; 
 										color: #2f2f2f;
 										vertical-align: top;
-										<?php echo $total_row_style; // phpcs:ignore ?>
+										<?php echo esc_attr( $total_row_style ); ?>
 									" class="fs-body-small">
 										<?php echo esc_html( $row['label'] ); ?>
 									</td>
@@ -401,7 +401,7 @@ class Inv1 extends BaseTemplate {
 										width: 8%; 
 										color: #2f2f2f;
 										vertical-align: top;
-										<?php echo $total_row_style; // phpcs:ignore ?>
+										<?php echo esc_attr( $total_row_style ); ?>
 										"
 										class="winv-center fs-body-small"
 									>:</td>
@@ -409,12 +409,12 @@ class Inv1 extends BaseTemplate {
 
 										color: #242424;
 										vertical-align: top;
-										<?php echo $total_row_style; // phpcs:ignore ?>
+										<?php echo esc_attr( $total_row_style ); ?>
 										<?php echo $is_total ? 'font-weight: bold;' : ''; ?>
 										"
 										class="winv-right fs-body-small"
 									>
-										<?php echo $row['value']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+										<?php echo wp_kses( $row['value'], self::price_allowed_html() ); ?>
 									</td>
 								</tr>
 							<?php endforeach; ?>

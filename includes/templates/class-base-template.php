@@ -53,6 +53,19 @@ abstract class BaseTemplate implements Template {
 	 */
 	abstract public function echo_html();
 
+	/**
+	 * Allowed price markup, including WooCommerce's bidirectional isolation tag.
+	 *
+	 * @return array HTML allowlist for late escaping of formatted money.
+	 */
+	protected static function price_allowed_html() {
+		return array(
+			'span'  => array( 'class' => true, 'style' => true ),
+			'bdi'   => array( 'dir' => true ),
+			'small' => array( 'class' => true ),
+		);
+	}
+
 	/** Render HTML and release this renderer's buffer even when rendering fails.
 	 *
 	 * @return string Rendered HTML.

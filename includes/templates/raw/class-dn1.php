@@ -1,4 +1,4 @@
-<?php // phpcs:ignore -- PDF template markup is rendered directly by the PDF engine and intentionally keeps trusted HTML fragments, inline styles, and barcode codes unescaped.
+<?php
 
 namespace WINV\Includes\Templates\Raw;
 
@@ -166,7 +166,7 @@ class Dn1 extends BaseTemplate {
 											<tr>
 												<td style="padding-bottom: 7px; color: #6b6b6b; line-height: 1.35;" class="fs-body-small">
 													<?php if ( 'html' === $profile_type ) : ?>
-														<?php echo $profile_value; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+														<?php echo wp_kses_post( $profile_value ); ?>
 													<?php else : ?>
 														<?php echo esc_html( (string) $profile_value ); ?>
 													<?php endif; ?>
@@ -298,7 +298,7 @@ class Dn1 extends BaseTemplate {
 										<?php elseif ( 'qty' === ( $column['key'] ?? '' ) ) : ?>
 											<?php echo esc_html( (string) ( $item['qty_display'] ?? '' ) ); ?>
 										<?php else : ?>
-											<?php echo $item['total'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php echo wp_kses( $item['total'] ?? '', self::price_allowed_html() ); ?>
 										<?php endif; ?>
 									</td>
 								<?php endforeach; ?>
@@ -340,7 +340,7 @@ class Dn1 extends BaseTemplate {
 											</td>
 											<td style="width: 8%; padding-bottom: 6px; color: #2f2f2f; vertical-align: top;" class="winv-center fs-body-small">:</td>
 											<td style="padding-bottom: 6px; color: #242424; vertical-align: top;" class="winv-right fs-body-small">
-												<?php echo $row['value'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+												<?php echo wp_kses( $row['value'] ?? '', self::price_allowed_html() ); ?>
 											</td>
 										</tr>
 									<?php endforeach; ?>

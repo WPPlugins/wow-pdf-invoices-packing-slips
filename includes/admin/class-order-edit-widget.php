@@ -230,8 +230,7 @@ final class OrderEditWidget {
 			?>
 			<div id="winv-order-widget">
 				<div>
-					<?php // Review note: $header_metadata is already escaped and sanitized before output. ?>
-					<?php echo $header_metadata; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>	
+					<?php echo wp_kses_post( $header_metadata ); ?>
 				</div>
 
 				<?php if ( empty( $table_render_data ) ) : ?>

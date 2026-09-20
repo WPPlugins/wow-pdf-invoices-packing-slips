@@ -221,7 +221,7 @@ final class CssHelper {
 	public function output_font_size_classes( array $font_sizes ) {
 		foreach ( $font_sizes as $class => $size ) {
 			?>
-			.fs-<?php echo sanitize_html_class( $class ); ?> {
+			.fs-<?php echo esc_html( sanitize_html_class( $class ) ); ?> {
 				font-size: <?php echo esc_html( ( $size * $this->font_size_mul ) . 'pt' ); ?>;
 			}
 			<?php

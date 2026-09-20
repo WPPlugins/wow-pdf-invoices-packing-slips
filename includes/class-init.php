@@ -251,7 +251,8 @@ class Init {
 
 			$hash = DB::get_instance()->get_onboarding_data()['completed'] ? 'overview' : 'onboarding';
 
-			exit( wp_safe_redirect( admin_url( "admin.php?page=winv-dashboard#{$hash}" ) ) ); // phpcs:ignore
+			wp_safe_redirect( admin_url( "admin.php?page=winv-dashboard#{$hash}" ) );
+			exit;
 		}
 	}
 

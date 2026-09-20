@@ -4,7 +4,7 @@ Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, delivery n
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -23,7 +23,7 @@ Stop juggling multiple plugins. With WowInvoice, you can immediately manage PDF 
 
 **Free vs Pro:** The free plugin generates PDF invoices, packing slips, and delivery notes. Picklists, shipping labels, credit notes, and UBL invoices are Pro features provided by the separately installed [WowInvoice Pro](https://www.wpxpo.com/product/wowinvoice/); they are not included in this plugin.
 
-== All-in-One WooCommerce PDF Invoices & Packing Slips Plugin for WooCommerce with EU VAT Support ==
+== All-in-One WooCommerce PDF Invoices & Packing Slips Plugin for WooCommerce ==
 
 [youtube https://www.youtube.com/watch?v=u0-vDQtC-XI&feature=youtu.be]
 
@@ -34,8 +34,6 @@ Beyond invoices, packing slips help your warehouse team verify that every order 
 **Key Features:**
 
 ✅ Automatically generate PDF invoices, packing slips, and delivery notes.
-
-✅ Bulk export and print multiple invoices, packing slips, and delivery notes at once for easy management.
 
 ✅ Send invoices automatically via email based on order status.
 
@@ -51,15 +49,7 @@ Beyond invoices, packing slips help your warehouse team verify that every order 
 
 ✅ Allow customers to download invoices from the My Account page and emails.
 
-✅ Add barcode and QR code for faster tracking and scanning.
-
-✅ Attach up to 3 additional files like terms, policies, and warranties with invoices.
-
 ✅ Customize product tables (images, SKU, tax, discounts, labels).
-
-✅ Add order notes, terms & conditions, and extra invoice elements.
-
-✅ Display EU VAT numbers and Tax IDs on PDF invoices for legal compliance.
 
 == PDF Invoices for WooCommerce ==
 
@@ -70,8 +60,6 @@ WowInvoice makes it easy to automatically create and manage PDF invoices for you
 **Premade Templates:** Get started fast with the premade templates, and then you can configure and customize them as per your business needs.
 
 **Generate and send invoices automatically:** Set when invoices should be generated and which order status emails they should be attached to, reducing manual work and ensuring consistent, branded invoices.
-
-**Attach Additional Files:** Add up to 3 additional files to send via email along with the invoice, such as terms & conditions, return policy, warranty, etc.
 
 **PDF Numbering Strategy:** Choose between order number and invoice number. Add a prefix, suffix, and set a minimum length to generate professional and traceable invoice numbers.
 
@@ -85,26 +73,9 @@ WowInvoice makes it easy to automatically create and manage PDF invoices for you
 
 **Financial Breakdowns:** Show clear financial details by displaying discounts, tax, shipping costs, and the total cost of goods. It helps you ensure full transparency for every invoice.
 
-**Additional Options:** Add extra elements such as barcodes, QR codes, order notes, and terms & conditions to enhance the professional experience.
-
-**Bulk Export:** Export multiple invoices, packing slips, and delivery notes in a single click, making it easy to handle high order volumes and streamline your WooCommerce store’s order workflow.
+**Additional Options:** Add order notes and extra invoice elements to enhance the professional experience.
 
 **RTL Support:** WowInvoice supports right-to-left languages such as Arabic, Hebrew, Persian, and Urdu, allowing you to effortlessly adjust the layout and language formatting.
-
-== Generate EU VAT Compliant PDF Invoices for Your WooCommerce Store ==
-
-[youtube https://youtu.be/cw4aDi0Ihvc]
-
-WowInvoice makes EU VAT compliance easy. You can automatically fetch EU VAT numbers from the popular VAT plugins. Or, you can also use our built-in checkout field to collect and show VAT numbers on invoices. Currently, we support integrations with the following plugins:
-
-- Germanized for WooCommerce
-- EU/UK VAT Validation Manager for WooCommerce
-- EU VAT Assistant for WooCommerce
-- European VAT Compliance Assistant for WooCommerce 
-- EU VAT Guard for WooCommerce
-- EU VAT Number for WooCommerce
-
-If you use a different plugin, WowInvoice can still display VAT numbers via custom meta fields, ensuring broader compatibility for your WooCommerce store.
 
 == Packing Slips & Delivery Notes ==
 
@@ -250,6 +221,10 @@ Clicking a tutorial play button loads an embedded video from YouTube (Google). Y
 
 == Changelog ==
 
+= 1.1.2 - 20 Sep 2026 =
+- Fix: Readme updates.
+- Fix: Unescaped HTML in raw templates.
+
 = 1.1.1 - 19 Sep 2026 =
 - Fix: Readme updates.
 - Fix: Removed unnecessary files from the release package.
@@ -263,42 +238,5 @@ Clicking a tutorial play button loads an embedded video from YouTube (Google). Y
 * Fix: Preserved the document type when falling back from an unavailable Pro template.
 * Fix: Improved output buffer cleanup during document rendering and removed request-wide AJAX buffering.
 
-= 1.0.13 - 15 Sep 2026 =
-* New: Quick onboarding walkthrough for document types and settings.
-
-= 1.0.12 - 10 Sep 2026 =
-* Fix: Performance improvements.
-
-= 1.0.11 - 07 Sep 2026 =
-* New: Support for WowStore partial payment addon.
-* New: Hook for adding custom metadata in all documents (winv_order_meta_rows).
-
-= 1.0.10 - 30 Aug 2026 =
-* Fix: Performance improvements.
-
-= 1.0.9 - 24 Aug 2026 =
-* Fix: Invoice total section alignment was not correct.
-* Fix: Formatting issue with document total sections.
-
-= 1.0.8 - 16 Aug 2026 =
-* New: Tax amount column in invoice and delivery note documents.
-* Fix: Currency symbol not rendering properly for some currencies.
-* Fix: Dynamic currency support for demo preview
-
-= 1.0.7 - 11 Aug 2026 =
-* New: Partial payments support (Acowebs, WooCommerce Deposits, YITH WooCommerce Deposits).
-
-= 1.0.6 - 10 Aug 2026 =
-* Fix: Performance improvements.
-
-= 1.0.5 - 30 Jul 2026 =
-* Fix: Reduced generated invoice file size for faster loading and lower storage usage.
-* Fix: Bulk export now auto-cleans stale/orphaned files, preventing unnecessary disk usage buildup.
-* Fix: Free line items no longer duplicate in the main product table when using WholeSaleX "Buy X Get Y" campaigns, keeping order totals accurate.
-* Fix: Resolved bulk export getting stuck/frozen on large order batches, improving export success rate.
-
-= 1.0.4 - 06 Jul 2026 =
-* New: Templates for all documents.
-* Fix: Plugin size optimization.
 
 [View the changelogs for older versions.](https://bitbucket.org/wpstabon/wow-pdf-invoices-packing-slips/src/release/changelog.txt)

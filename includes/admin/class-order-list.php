@@ -410,7 +410,16 @@ final class OrderList {
 			return;
 		}
 
-		echo '<div class="winv-order-list-docs" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' . implode( '', $buttons ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		// Preserve the bundled document icons without allowing executable SVG content.
+		$allowed_html        = wp_kses_allowed_html( 'post' );
+		$allowed_html['svg'] = array_fill_keys( array( 'width', 'height', 'viewbox', 'fill', 'xmlns' ), true );
+		$shape_attributes       = array_fill_keys( array( 'd', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit' ), true );
+		$allowed_html['path']   = $shape_attributes;
+		$allowed_html['rect']   = $shape_attributes;
+		$allowed_html['circle'] = $shape_attributes;
+		$allowed_html['g']      = array( 'mask' => true );
+		$allowed_html['mask']   = array_fill_keys( array( 'id', 'style', 'maskunits', 'x', 'y', 'width', 'height' ), true );
+		echo '<div class="winv-order-list-docs" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' . wp_kses( implode( '', $buttons ), $allowed_html ) . '</div>';
 	}
 
 	/**

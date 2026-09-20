@@ -1,3 +1,41 @@
+= 1.0.13 - 15 Sep 2026 =
+* New: Quick onboarding walkthrough for document types and settings.
+
+= 1.0.12 - 10 Sep 2026 =
+* Fix: Performance improvements.
+
+= 1.0.11 - 07 Sep 2026 =
+* New: Support for WowStore partial payment addon.
+* New: Hook for adding custom metadata in all documents (winv_order_meta_rows).
+
+= 1.0.10 - 30 Aug 2026 =
+* Fix: Performance improvements.
+
+= 1.0.9 - 24 Aug 2026 =
+* Fix: Invoice total section alignment was not correct.
+* Fix: Formatting issue with document total sections.
+
+= 1.0.8 - 16 Aug 2026 =
+* New: Tax amount column in invoice and delivery note documents.
+* Fix: Currency symbol not rendering properly for some currencies.
+* Fix: Dynamic currency support for demo preview
+
+= 1.0.7 - 11 Aug 2026 =
+* New: Partial payments support (Acowebs, WooCommerce Deposits, YITH WooCommerce Deposits).
+
+= 1.0.6 - 10 Aug 2026 =
+* Fix: Performance improvements.
+
+= 1.0.5 - 30 Jul 2026 =
+* Fix: Reduced generated invoice file size for faster loading and lower storage usage.
+* Fix: Bulk export now auto-cleans stale/orphaned files, preventing unnecessary disk usage buildup.
+* Fix: Free line items no longer duplicate in the main product table when using WholeSaleX "Buy X Get Y" campaigns, keeping order totals accurate.
+* Fix: Resolved bulk export getting stuck/frozen on large order batches, improving export success rate.
+
+= 1.0.4 - 06 Jul 2026 =
+* New: Templates for all documents.
+* Fix: Plugin size optimization.
+
 = 1.0.3 - 25 Jun 2026 =
 * Fix: Fatal error on credit note generation in some cases.
 * Fix: Various style related fixes.
