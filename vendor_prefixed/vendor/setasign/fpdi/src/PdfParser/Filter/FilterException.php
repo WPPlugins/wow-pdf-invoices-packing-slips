@@ -12,7 +12,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Filter;
 use WINV_Vendor\setasign\Fpdi\PdfParser\PdfParserException;
 /**
  * Exception for filters
- * @internal
  */
 class FilterException extends PdfParserException
 {

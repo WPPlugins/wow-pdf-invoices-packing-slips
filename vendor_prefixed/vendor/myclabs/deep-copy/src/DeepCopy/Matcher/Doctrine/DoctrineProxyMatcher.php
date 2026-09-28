@@ -6,7 +6,6 @@ use WINV_Vendor\DeepCopy\Matcher\Matcher;
 use WINV_Vendor\Doctrine\Persistence\Proxy;
 /**
  * @final
- * @internal
  */
 class DoctrineProxyMatcher implements Matcher
 {

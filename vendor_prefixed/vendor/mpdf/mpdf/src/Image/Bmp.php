@@ -3,7 +3,6 @@
 namespace WINV_Vendor\Mpdf\Image;
 
 use WINV_Vendor\Mpdf\Mpdf;
-/** @internal */
 class Bmp
 {
     /**
@@ -18,22 +17,22 @@ class Bmp
     {
         // Adapted from script by Valentin Schmidt
         // http://staff.dasdeck.de/valentin/fpdf/fpdf_bmp/
-        $bfOffBits = $this->_fourbytes2int_le(\substr($data, 10, 4));
-        $width = $this->_fourbytes2int_le(\substr($data, 18, 4));
-        $height = $this->_fourbytes2int_le(\substr($data, 22, 4));
+        $bfOffBits = $this->_fourbytes2int_le(substr($data, 10, 4));
+        $width = $this->_fourbytes2int_le(substr($data, 18, 4));
+        $height = $this->_fourbytes2int_le(substr($data, 22, 4));
         $flip = $height < 0;
         if ($flip) {
             $height = -$height;
         }
-        $biBitCount = $this->_twobytes2int_le(\substr($data, 28, 2));
-        $biCompression = $this->_fourbytes2int_le(\substr($data, 30, 4));
+        $biBitCount = $this->_twobytes2int_le(substr($data, 28, 2));
+        $biCompression = $this->_fourbytes2int_le(substr($data, 30, 4));
         $info = ['w' => $width, 'h' => $height];
         if ($biBitCount < 16) {
             $info['cs'] = 'Indexed';
             $info['bpc'] = $biBitCount;
-            $palStr = \substr($data, 54, $bfOffBits - 54);
+            $palStr = substr($data, 54, $bfOffBits - 54);
             $pal = '';
-            $cnt = \strlen($palStr) / 4;
+            $cnt = strlen($palStr) / 4;
             for ($i = 0; $i < $cnt; $i++) {
                 $n = 4 * $i;
                 $pal .= $palStr[$n + 2] . $palStr[$n + 1] . $palStr[$n];
@@ -49,32 +48,32 @@ class Bmp
             }
             return ['error' => "BMP Image cannot be converted to suitable colour space - {$file} - (Image replaced by 'no-image'.)"];
         }
-        $biXPelsPerMeter = $this->_fourbytes2int_le(\substr($data, 38, 4));
+        $biXPelsPerMeter = $this->_fourbytes2int_le(substr($data, 38, 4));
         // horizontal pixels per meter, usually set to zero
         //$biYPelsPerMeter=$this->_fourbytes2int_le(substr($data,42,4));	// vertical pixels per meter, usually set to zero
-        $biXPelsPerMeter = \round($biXPelsPerMeter / 1000 * 25.4);
+        $biXPelsPerMeter = round($biXPelsPerMeter / 1000 * 25.4);
         //$biYPelsPerMeter=round($biYPelsPerMeter/1000 *25.4);
         $info['set-dpi'] = $biXPelsPerMeter;
         switch ($biCompression) {
             case 0:
-                $str = \substr($data, $bfOffBits);
+                $str = substr($data, $bfOffBits);
                 break;
             case 1:
                 # BI_RLE8
-                $str = $this->rle8_decode(\substr($data, $bfOffBits), $width);
+                $str = $this->rle8_decode(substr($data, $bfOffBits), $width);
                 break;
             case 2:
                 # BI_RLE4
-                $str = $this->rle4_decode(\substr($data, $bfOffBits), $width);
+                $str = $this->rle4_decode(substr($data, $bfOffBits), $width);
                 break;
         }
         $bmpdata = '';
-        $padCnt = (4 - \ceil($width / (8 / $biBitCount)) % 4) % 4;
+        $padCnt = (4 - ceil($width / (8 / $biBitCount)) % 4) % 4;
         switch ($biBitCount) {
             case 1:
             case 4:
             case 8:
-                $w = \floor($width / (8 / $biBitCount)) + ($width % (8 / $biBitCount) ? 1 : 0);
+                $w = floor($width / (8 / $biBitCount)) + ($width % (8 / $biBitCount) ? 1 : 0);
                 $w_row = $w + $padCnt;
                 if ($flip) {
                     for ($y = 0; $y < $height; $y++) {
@@ -98,22 +97,22 @@ class Bmp
                     for ($y = 0; $y < $height; $y++) {
                         $y0 = $y * $w_row;
                         for ($x = 0; $x < $width; $x++) {
-                            $n = \ord($str[$y0 + 2 * $x + 1]) * 256 + \ord($str[$y0 + 2 * $x]);
+                            $n = ord($str[$y0 + 2 * $x + 1]) * 256 + ord($str[$y0 + 2 * $x]);
                             $b = ($n & 31) << 3;
                             $g = ($n & 992) >> 2;
                             $r = ($n & 31744) >> 7;
-                            $bmpdata .= \chr($r) . \chr($g) . \chr($b);
+                            $bmpdata .= chr($r) . chr($g) . chr($b);
                         }
                     }
                 } else {
                     for ($y = $height - 1; $y >= 0; $y--) {
                         $y0 = $y * $w_row;
                         for ($x = 0; $x < $width; $x++) {
-                            $n = \ord($str[$y0 + 2 * $x + 1]) * 256 + \ord($str[$y0 + 2 * $x]);
+                            $n = ord($str[$y0 + 2 * $x + 1]) * 256 + ord($str[$y0 + 2 * $x]);
                             $b = ($n & 31) << 3;
                             $g = ($n & 992) >> 2;
                             $r = ($n & 31744) >> 7;
-                            $bmpdata .= \chr($r) . \chr($g) . \chr($b);
+                            $bmpdata .= chr($r) . chr($g) . chr($b);
                         }
                     }
                 }
@@ -146,7 +145,7 @@ class Bmp
                 return ['error' => 'Error parsing BMP image - Unsupported image biBitCount'];
         }
         if ($this->mpdf->compress) {
-            $bmpdata = \gzcompress($bmpdata);
+            $bmpdata = gzcompress($bmpdata);
             $info['f'] = 'FlateDecode';
         }
         $info['data'] = $bmpdata;
@@ -161,7 +160,7 @@ class Bmp
      */
     private function _fourbytes2int_le($s)
     {
-        return (\ord($s[3]) << 24) + (\ord($s[2]) << 16) + (\ord($s[1]) << 8) + \ord($s[0]);
+        return (ord($s[3]) << 24) + (ord($s[2]) << 16) + (ord($s[1]) << 8) + ord($s[0]);
     }
     /**
      * Read a 2-byte integer from string
@@ -171,7 +170,7 @@ class Bmp
      */
     private function _twobytes2int_le($s)
     {
-        return (\ord(\substr($s, 1, 1)) << 8) + \ord(\substr($s, 0, 1));
+        return (ord(substr($s, 1, 1)) << 8) + ord(substr($s, 0, 1));
     }
     /**
      * Decoder for RLE8 compression in windows bitmaps
@@ -185,26 +184,26 @@ class Bmp
     {
         $lineWidth = $width + (3 - ($width - 1) % 4);
         $out = '';
-        $cnt = \strlen($str);
+        $cnt = strlen($str);
         for ($i = 0; $i < $cnt; $i++) {
-            $o = \ord($str[$i]);
+            $o = ord($str[$i]);
             if ($o === 0) {
                 # ESCAPE
                 $i++;
-                switch (\ord($str[$i])) {
+                switch (ord($str[$i])) {
                     case 0:
                         # NEW LINE
-                        $padCnt = $lineWidth - \strlen($out) % $lineWidth;
+                        $padCnt = $lineWidth - strlen($out) % $lineWidth;
                         if ($padCnt < $lineWidth) {
-                            $out .= \str_repeat(\chr(0), $padCnt);
+                            $out .= str_repeat(chr(0), $padCnt);
                             # pad line
                         }
                         break;
                     case 1:
                         # END OF FILE
-                        $padCnt = $lineWidth - \strlen($out) % $lineWidth;
+                        $padCnt = $lineWidth - strlen($out) % $lineWidth;
                         if ($padCnt < $lineWidth) {
-                            $out .= \str_repeat(\chr(0), $padCnt);
+                            $out .= str_repeat(chr(0), $padCnt);
                             # pad line
                         }
                         break 2;
@@ -214,7 +213,7 @@ class Bmp
                         break;
                     default:
                         # ABSOLUTE MODE
-                        $num = \ord($str[$i]);
+                        $num = ord($str[$i]);
                         for ($j = 0; $j < $num; $j++) {
                             $out .= $str[++$i];
                         }
@@ -223,7 +222,7 @@ class Bmp
                         }
                 }
             } else {
-                $out .= \str_repeat($str[++$i], $o);
+                $out .= str_repeat($str[++$i], $o);
             }
         }
         return $out;
@@ -238,25 +237,25 @@ class Bmp
      */
     private function rle4_decode($str, $width)
     {
-        $w = \floor($width / 2) + $width % 2;
+        $w = floor($width / 2) + $width % 2;
         $lineWidth = $w + (3 - ($width - 1) / 2 % 4);
         $pixels = [];
-        $cnt = \strlen($str);
+        $cnt = strlen($str);
         for ($i = 0; $i < $cnt; $i++) {
-            $o = \ord($str[$i]);
+            $o = ord($str[$i]);
             if ($o === 0) {
                 # ESCAPE
                 $i++;
-                switch (\ord($str[$i])) {
+                switch (ord($str[$i])) {
                     case 0:
                         # NEW LINE
-                        while (\count($pixels) % $lineWidth !== 0) {
+                        while (count($pixels) % $lineWidth !== 0) {
                             $pixels[] = 0;
                         }
                         break;
                     case 1:
                         # END OF FILE
-                        while (\count($pixels) % $lineWidth !== 0) {
+                        while (count($pixels) % $lineWidth !== 0) {
                             $pixels[] = 0;
                         }
                         break 2;
@@ -266,10 +265,10 @@ class Bmp
                         break;
                     default:
                         # ABSOLUTE MODE
-                        $num = \ord($str[$i]);
+                        $num = ord($str[$i]);
                         for ($j = 0; $j < $num; $j++) {
                             if ($j % 2 === 0) {
-                                $c = \ord($str[++$i]);
+                                $c = ord($str[++$i]);
                                 $pixels[] = ($c & 240) >> 4;
                             } else {
                                 $pixels[] = $c & 15;
@@ -281,19 +280,19 @@ class Bmp
                         }
                 }
             } else {
-                $c = \ord($str[++$i]);
+                $c = ord($str[++$i]);
                 for ($j = 0; $j < $o; $j++) {
                     $pixels[] = $j % 2 === 0 ? ($c & 240) >> 4 : $c & 15;
                 }
             }
         }
         $out = '';
-        if (\count($pixels) % 2) {
+        if (count($pixels) % 2) {
             $pixels[] = 0;
         }
-        $cnt = \count($pixels) / 2;
+        $cnt = count($pixels) / 2;
         for ($i = 0; $i < $cnt; $i++) {
-            $out .= \chr(16 * $pixels[2 * $i] + $pixels[2 * $i + 1]);
+            $out .= chr(16 * $pixels[2 * $i] + $pixels[2 * $i + 1]);
         }
         return $out;
     }

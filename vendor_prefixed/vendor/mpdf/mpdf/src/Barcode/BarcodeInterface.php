@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Barcode;
 
-/** @internal */
 interface BarcodeInterface
 {
     /**

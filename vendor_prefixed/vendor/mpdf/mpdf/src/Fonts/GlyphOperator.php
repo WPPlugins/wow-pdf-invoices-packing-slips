@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Fonts;
 
-/** @internal */
 class GlyphOperator
 {
     const WORDS = 1 << 0;

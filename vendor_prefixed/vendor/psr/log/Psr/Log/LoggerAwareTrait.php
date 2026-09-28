@@ -4,7 +4,6 @@ namespace WINV_Vendor\Psr\Log;
 
 /**
  * Basic Implementation of LoggerAwareInterface.
- * @internal
  */
 trait LoggerAwareTrait
 {

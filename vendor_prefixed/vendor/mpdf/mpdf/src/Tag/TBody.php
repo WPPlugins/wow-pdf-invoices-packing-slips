@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Tag;
 
-/** @internal */
 class TBody extends Tag
 {
     public function open($attr, &$ahtml, &$ihtml)

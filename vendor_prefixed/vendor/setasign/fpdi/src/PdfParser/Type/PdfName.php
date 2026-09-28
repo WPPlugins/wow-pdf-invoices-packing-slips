@@ -13,7 +13,6 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\StreamReader;
 use WINV_Vendor\setasign\Fpdi\PdfParser\Tokenizer;
 /**
  * Class representing a PDF name object
- * @internal
  */
 class PdfName extends PdfType
 {
@@ -45,7 +44,7 @@ class PdfName extends PdfType
         if (\strpos($value, '#') === \false) {
             return $value;
         }
-        return \preg_replace_callback('/#([a-fA-F\\d]{2})/', function ($matches) {
+        return \preg_replace_callback('/#([a-fA-F\d]{2})/', function ($matches) {
             return \chr(\hexdec($matches[1]));
         }, $value);
     }

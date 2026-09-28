@@ -6,7 +6,6 @@ use DatePeriod;
 use WINV_Vendor\DeepCopy\TypeFilter\TypeFilter;
 /**
  * @final
- * @internal
  */
 class DatePeriodFilter implements TypeFilter
 {

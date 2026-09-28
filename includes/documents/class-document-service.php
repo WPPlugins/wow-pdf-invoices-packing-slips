@@ -19,6 +19,7 @@ use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Makers\MpdfMaker;
 use WINV\Includes\Utils\OrderHelper;
+use WINV\Includes\Utils\Sanitizer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -404,7 +405,10 @@ final class DocumentService {
 		$doc_data = DB::get_instance()->get_data()[ $doc_type ] ?? array();
 
 		if ( $is_preview ) {
-			$doc_data = array_replace( $doc_data, $preview_data );
+			// Defense in depth: this is a public static entry point, so re-sanitize
+			// the preview payload here even though callers should sanitize at intake.
+			$preview_data = Sanitizer::sanitize_document_data( $preview_data, $doc_type );
+			$doc_data     = array_replace( $doc_data, $preview_data );
 		} elseif ( empty( $doc_data ) ) {
 			return null;
 		}
@@ -464,19 +468,18 @@ final class DocumentService {
 			return null;
 		}
 
-		$cache_path = self::get_cache_path( $doc_type, $order );
-		if ( TempDirs::cache_exists( $cache_path ) ) {
-			return $cache_path;
-		}
-
+		// No caching: always regenerate. A transient file is written only
+		// because email attachments require a real file path; it lives in the
+		// private temp dir (never the public uploads folder) and is not reused.
 		$result = self::render_document_for_order( $order_id, $doc_type );
 		if ( ! $result || '' === $result['bytes'] ) {
 			return null;
 		}
 
-		TempDirs::write_cache( $cache_path, $result['bytes'] );
+		$path = self::get_attachment_path( $doc_type, $order );
+		TempDirs::write_cache( $path, $result['bytes'] );
 
-		return TempDirs::cache_exists( $cache_path ) ? $cache_path : null;
+		return TempDirs::cache_exists( $path ) ? $path : null;
 	}
 
 	/**
@@ -594,43 +597,21 @@ final class DocumentService {
 	}
 
 	/**
-	 * Cache path.
+	 * Build the transient attachment file path for an email PDF.
+	 *
+	 * Lives in the private temp dir (never public uploads). The file is
+	 * rewritten on every send — it is not a cache — so a fresh random suffix
+	 * avoids clashing with a concurrent send for the same order.
 	 *
 	 * @param string    $doc_type Doc type.
 	 * @param \WC_Order $order Order.
 	 * @return string
 	 */
-	private static function get_cache_path( $doc_type, $order ) {
+	private static function get_attachment_path( $doc_type, $order ) {
 		$dirs = TempDirs::ensure_all();
 
-		$modified = $order->get_date_modified();
-		$mtime    = $modified ? (int) $modified->getTimestamp() : 0;
-		$locale   = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+		$suffix = function_exists( 'wp_generate_uuid4' ) ? wp_generate_uuid4() : uniqid( '', true );
 
-		$hash = md5(
-			wp_json_encode(
-				array(
-					'doc'     => $doc_type,
-					'order'   => (int) $order->get_id(),
-					'mtime'   => $mtime,
-					'locale'  => $locale,
-					'context' => apply_filters( 'winv_document_cache_context', array(), $doc_type, $order ),
-				)
-			)
-		);
-
-		return untrailingslashit( $dirs['attachments'] ) . '/' . $doc_type . '-' . (int) $order->get_id() . '-' . $hash . '.pdf';
-	}
-
-	/**
-	 * Lock key.
-	 *
-	 * @param string $doc_type Doc type.
-	 * @param int    $order_id Order id.
-	 * @return string
-	 */
-	private static function get_lock_key( $doc_type, $order_id ) {
-		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
-		return 'pdf_' . $doc_type . '_' . (int) $order_id . '_' . md5( (string) $locale );
+		return untrailingslashit( $dirs['attachments'] ) . '/' . $doc_type . '-' . (int) $order->get_id() . '-' . $suffix . '.pdf';
 	}
 }

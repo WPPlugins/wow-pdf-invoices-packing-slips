@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\DeepCopy\Filter;
 
-/** @internal */
 class KeepFilter implements Filter
 {
     /**

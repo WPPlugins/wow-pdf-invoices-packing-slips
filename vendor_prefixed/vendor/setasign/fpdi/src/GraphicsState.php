@@ -13,7 +13,6 @@ use WINV_Vendor\setasign\Fpdi\Math\Matrix;
 use WINV_Vendor\setasign\Fpdi\Math\Vector;
 /**
  * A simple graphic state class which holds the current transformation matrix.
- * @internal
  */
 class GraphicsState
 {

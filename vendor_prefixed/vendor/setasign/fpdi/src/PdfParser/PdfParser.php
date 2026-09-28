@@ -27,7 +27,6 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfType;
 use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfTypeException;
 /**
  * A PDF parser class
- * @internal
  */
 class PdfParser
 {
@@ -150,14 +149,14 @@ class PdfParser
     public function getPdfVersion()
     {
         $this->resolveFileHeader();
-        if (\preg_match('/%PDF-(\\d)\\.(\\d)/', $this->fileHeader, $result) === 0) {
+        if (\preg_match('/%PDF-(\d)\.(\d)/', $this->fileHeader, $result) === 0) {
             throw new PdfParserException('Unable to extract PDF version from file header.', PdfParserException::PDF_VERSION_NOT_FOUND);
         }
         [, $major, $minor] = $result;
         $catalog = $this->getCatalog();
         if (isset($catalog->value['Version'])) {
             $versionParts = \explode('.', PdfName::unescape(PdfType::resolve($catalog->value['Version'], $this)->value));
-            if (\count($versionParts) === 2) {
+            if (count($versionParts) === 2) {
                 [$major, $minor] = $versionParts;
             }
         }

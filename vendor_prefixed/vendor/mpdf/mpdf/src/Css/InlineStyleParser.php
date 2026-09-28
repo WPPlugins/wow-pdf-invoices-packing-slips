@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Css;
 
-/** @internal */
 class InlineStyleParser
 {
     /**
@@ -24,7 +23,7 @@ class InlineStyleParser
      */
     public function parse($html)
     {
-        $html = \htmlspecialchars_decode($html);
+        $html = htmlspecialchars_decode($html);
         // mPDF 5.7.4 URLs
         // mPDF 5.7.4 URLs
         // Characters "(", ")", and ";" in url() e.g. background-image, cause problems parsing the CSS string
@@ -32,26 +31,26 @@ class InlineStyleParser
         // with a segment delimiter in the URI)
         $html = $this->processUrlsInCss($html);
         // Fix incomplete CSS code
-        $size = \strlen($html) - 1;
-        if (\substr($html, $size, 1) !== ';') {
+        $size = strlen($html) - 1;
+        if (substr($html, $size, 1) !== ';') {
             $html .= ';';
         }
         // Make CSS[Name-of-the-class] = array(key => value)
-        $regexp = '|\\s*?(\\S+?):(.+?);|i';
-        \preg_match_all($regexp, $html, $styleinfo);
+        $regexp = '|\s*?(\S+?):(.+?);|i';
+        preg_match_all($regexp, $html, $styleinfo);
         $properties = $styleinfo[1];
         $values = $styleinfo[2];
         // Array-properties and Array-values must have the SAME SIZE!
         $classproperties = [];
-        $properties_count = \count($properties);
+        $properties_count = count($properties);
         for ($i = 0; $i < $properties_count; $i++) {
             // Ignores -webkit-gradient so doesn't override -moz-
-            if ((\strtoupper($properties[$i]) === 'BACKGROUND-IMAGE' || \strtoupper($properties[$i]) === 'BACKGROUND') && \false !== \stripos($values[$i], '-webkit-gradient')) {
+            if ((strtoupper($properties[$i]) === 'BACKGROUND-IMAGE' || strtoupper($properties[$i]) === 'BACKGROUND') && \false !== stripos($values[$i], '-webkit-gradient')) {
                 continue;
             }
-            $values[$i] = \str_replace('%ZZ', ';', $values[$i]);
+            $values[$i] = str_replace('%ZZ', ';', $values[$i]);
             // mPDF 5.7.4 URLs
-            $classproperties[\strtoupper($properties[$i])] = \trim($values[$i]);
+            $classproperties[strtoupper($properties[$i])] = trim($values[$i]);
         }
         return $this->normalizeProperties->normalize($classproperties);
     }
@@ -67,26 +66,26 @@ class InlineStyleParser
      */
     public function processUrlsInCss($css)
     {
-        if (\strpos($css, 'url(') === \false) {
+        if (strpos($css, 'url(') === \false) {
             return $css;
         }
         // Process urls with double quotes
-        \preg_match_all('/url\\(\\"(.*?)\\"\\)/', $css, $m);
+        preg_match_all('/url\(\"(.*?)\"\)/', $css, $m);
         foreach ($m[1] as $i => $url) {
-            $tmp = \str_replace(['(', ')', ';'], ['%28', '%29', '%ZZ'], $m[1][$i]);
-            $css = \str_replace($m[0][$i], 'url(\'' . $tmp . '\')', $css);
+            $tmp = str_replace(['(', ')', ';'], ['%28', '%29', '%ZZ'], $m[1][$i]);
+            $css = str_replace($m[0][$i], 'url(\'' . $tmp . '\')', $css);
         }
         // Process urls with single quotes
-        \preg_match_all('/url\\(\'(.*?)\'\\)/', $css, $m);
+        preg_match_all('/url\(\'(.*?)\'\)/', $css, $m);
         foreach ($m[1] as $i => $url) {
-            $tmp = \str_replace(['(', ')', ';'], ['%28', '%29', '%ZZ'], $m[1][$i]);
-            $css = \str_replace($m[0][$i], 'url(\'' . $tmp . '\')', $css);
+            $tmp = str_replace(['(', ')', ';'], ['%28', '%29', '%ZZ'], $m[1][$i]);
+            $css = str_replace($m[0][$i], 'url(\'' . $tmp . '\')', $css);
         }
         // Process urls without quotes
-        \preg_match_all('/url\\(([^\'\\"].*?[^\'\\"])\\)/', $css, $m);
+        preg_match_all('/url\(([^\'\"].*?[^\'\"])\)/', $css, $m);
         foreach ($m[1] as $i => $url) {
-            $tmp = \str_replace(['(', ')', ';'], ['%28', '%29', '%ZZ'], $m[1][$i]);
-            $css = \str_replace($m[0][$i], 'url(\'' . $tmp . '\')', $css);
+            $tmp = str_replace(['(', ')', ';'], ['%28', '%29', '%ZZ'], $m[1][$i]);
+            $css = str_replace($m[0][$i], 'url(\'' . $tmp . '\')', $css);
         }
         return $css;
     }

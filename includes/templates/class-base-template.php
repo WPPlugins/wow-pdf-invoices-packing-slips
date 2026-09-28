@@ -60,7 +60,10 @@ abstract class BaseTemplate implements Template {
 	 */
 	protected static function price_allowed_html() {
 		return array(
-			'span'  => array( 'class' => true, 'style' => true ),
+			'span'  => array(
+				'class' => true,
+				'style' => true,
+			),
 			'bdi'   => array( 'dir' => true ),
 			'small' => array( 'class' => true ),
 		);

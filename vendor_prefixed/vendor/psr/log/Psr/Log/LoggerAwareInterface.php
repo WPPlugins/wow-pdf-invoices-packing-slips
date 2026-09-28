@@ -4,7 +4,6 @@ namespace WINV_Vendor\Psr\Log;
 
 /**
  * Describes a logger-aware instance.
- * @internal
  */
 interface LoggerAwareInterface
 {

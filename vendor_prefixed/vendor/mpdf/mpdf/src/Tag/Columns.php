@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Tag;
 
-/** @internal */
 class Columns extends Tag
 {
     /**
@@ -12,7 +11,7 @@ class Columns extends Tag
     private function getTagInstance($tag)
     {
         $className = \WINV_Vendor\Mpdf\Tag::getTagClassName($tag);
-        if (\class_exists($className)) {
+        if (class_exists($className)) {
             return new $className($this->mpdf, $this->cache, $this->cssManager, $this->form, $this->otl, $this->tableOfContents, $this->sizeConverter, $this->colorConverter, $this->imageProcessor, $this->languageToFont);
         }
         return null;

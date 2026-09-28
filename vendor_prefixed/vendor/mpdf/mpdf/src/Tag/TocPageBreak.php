@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Tag;
 
-/** @internal */
 class TocPageBreak extends FormFeed
 {
     public function open($attr, &$ahtml, &$ihtml)

@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Filter;
 
 /**
  * Class for handling ASCII hexadecimal encoded data
- * @internal
  */
 class AsciiHex implements FilterInterface
 {

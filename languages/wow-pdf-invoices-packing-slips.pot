@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.2\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-20T07:25:16+00:00\n"
+"POT-Creation-Date: 2026-09-28T11:59:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -110,78 +110,78 @@ msgstr ""
 msgid "Download %s PDF"
 msgstr ""
 
-#: includes/class-ajax.php:56
+#: includes/class-ajax.php:57
 msgid "Invalid Order ID."
 msgstr ""
 
-#: includes/class-ajax.php:60
+#: includes/class-ajax.php:61
 msgid "Invalid Doc Type."
 msgstr ""
 
-#: includes/class-ajax.php:64
-#: includes/class-ajax.php:108
-#: includes/class-ajax.php:166
-#: includes/class-ajax.php:287
-#: includes/class-ajax.php:366
-#: includes/class-ajax.php:415
+#: includes/class-ajax.php:65
+#: includes/class-ajax.php:109
+#: includes/class-ajax.php:167
+#: includes/class-ajax.php:289
+#: includes/class-ajax.php:368
+#: includes/class-ajax.php:417
 msgid "Invalid nonce."
 msgstr ""
 
-#: includes/class-ajax.php:68
+#: includes/class-ajax.php:69
 msgid "You do not have permission to regenerate this order."
 msgstr ""
 
-#: includes/class-ajax.php:72
-#: includes/class-ajax.php:295
-#: includes/class-ajax.php:374
+#: includes/class-ajax.php:73
+#: includes/class-ajax.php:297
+#: includes/class-ajax.php:376
 msgid "WooCommerce is required."
 msgstr ""
 
-#: includes/class-ajax.php:78
-#: includes/class-ajax.php:114
-#: includes/class-ajax.php:149
-#: includes/class-ajax.php:188
+#: includes/class-ajax.php:79
+#: includes/class-ajax.php:115
+#: includes/class-ajax.php:150
+#: includes/class-ajax.php:189
 #: includes/documents/class-document-verification.php:130
 msgid "Order not found."
 msgstr ""
 
-#: includes/class-ajax.php:87
+#: includes/class-ajax.php:88
 msgid "Document regeneration successfully."
 msgstr ""
 
-#: includes/class-ajax.php:87
+#: includes/class-ajax.php:88
 msgid "Failed to regenerate document."
 msgstr ""
 
-#: includes/class-ajax.php:104
-#: includes/class-ajax.php:139
+#: includes/class-ajax.php:105
+#: includes/class-ajax.php:140
 msgid "Invalid request."
 msgstr ""
 
-#: includes/class-ajax.php:118
+#: includes/class-ajax.php:119
 msgid "You do not have permission to access this order."
 msgstr ""
 
-#: includes/class-ajax.php:122
+#: includes/class-ajax.php:123
 msgid "This order has no refund, so a credit note is not available."
 msgstr ""
 
-#: includes/class-ajax.php:143
+#: includes/class-ajax.php:144
 msgid "Invalid download hash."
 msgstr ""
 
-#: includes/class-ajax.php:170
-#: includes/class-ajax.php:283
-#: includes/class-ajax.php:362
+#: includes/class-ajax.php:171
+#: includes/class-ajax.php:285
+#: includes/class-ajax.php:364
 msgid "Invalid document type."
 msgstr ""
 
-#: includes/class-ajax.php:174
+#: includes/class-ajax.php:175
 msgid "You do not have permission to preview this document."
 msgstr ""
 
-#: includes/class-ajax.php:180
-#: includes/rest/class-builder-rest.php:237
+#: includes/class-ajax.php:181
+#: includes/rest/class-builder-rest.php:240
 msgid "No order found for preview."
 msgstr ""
 
@@ -189,176 +189,176 @@ msgstr ""
 msgid "Invalid builder data."
 msgstr ""
 
-#: includes/class-ajax.php:216
+#: includes/class-ajax.php:218
 msgid "Failed to generate document preview."
 msgstr ""
 
-#: includes/class-ajax.php:217
+#: includes/class-ajax.php:219
 msgid "Document engine not available."
 msgstr ""
 
-#: includes/class-ajax.php:275
+#: includes/class-ajax.php:277
 msgid "Invalid action mode."
 msgstr ""
 
-#: includes/class-ajax.php:279
-#: includes/class-ajax.php:358
+#: includes/class-ajax.php:281
+#: includes/class-ajax.php:360
 msgid "No orders selected."
 msgstr ""
 
-#: includes/class-ajax.php:291
-#: includes/class-ajax.php:370
-#: includes/class-ajax.php:419
+#: includes/class-ajax.php:293
+#: includes/class-ajax.php:372
+#: includes/class-ajax.php:421
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-ajax.php:299
-#: includes/class-ajax.php:378
+#: includes/class-ajax.php:301
+#: includes/class-ajax.php:380
 msgid "Invoice is not published."
 msgstr ""
 
-#: includes/class-ajax.php:305
-#: includes/class-ajax.php:392
-#: includes/class-init.php:146
+#: includes/class-ajax.php:307
+#: includes/class-ajax.php:394
+#: includes/class-init.php:148
 msgid "No invoices available for selected orders."
 msgstr ""
 
-#: includes/class-ajax.php:309
+#: includes/class-ajax.php:311
 msgid "ZIP extension is required for bulk download."
 msgstr ""
 
-#: includes/class-ajax.php:314
+#: includes/class-ajax.php:316
 msgid "Failed to prepare ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:320
+#: includes/class-ajax.php:322
 msgid "Failed to open ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:333
+#: includes/class-ajax.php:335
 msgid "Failed to build ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:424
-#: includes/class-ajax.php:433
+#: includes/class-ajax.php:426
+#: includes/class-ajax.php:435
 msgid "Combined print document not found."
 msgstr ""
 
-#: includes/class-init.php:129
+#: includes/class-init.php:131
 msgid "Bulk Print Invoices"
 msgstr ""
 
-#: includes/class-init.php:130
+#: includes/class-init.php:132
 msgid "Preparing print jobs..."
 msgstr ""
 
 #. translators: 1: current print job number, 2: total number of print jobs
-#: includes/class-init.php:132
+#: includes/class-init.php:134
 msgid "Printing %1$d of %2$d..."
 msgstr ""
 
-#: includes/class-init.php:133
+#: includes/class-init.php:135
 msgid "Print jobs sent. You can close this dialog."
 msgstr ""
 
-#: includes/class-init.php:134
+#: includes/class-init.php:136
 msgid "Printing cancelled."
 msgstr ""
 
-#: includes/class-init.php:135
+#: includes/class-init.php:137
 msgid "Bulk print failed:"
 msgstr ""
 
-#: includes/class-init.php:136
+#: includes/class-init.php:138
 msgid "Close"
 msgstr ""
 
-#: includes/class-init.php:137
+#: includes/class-init.php:139
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:30
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-init.php:138
+#: includes/class-init.php:140
 msgid "Print Current PDF"
 msgstr ""
 
-#: includes/class-init.php:139
+#: includes/class-init.php:141
 msgid "Next PDF"
 msgstr ""
 
-#: includes/class-init.php:140
+#: includes/class-init.php:142
 msgid "Finish"
 msgstr ""
 
-#: includes/class-init.php:141
+#: includes/class-init.php:143
 msgid "Starting..."
 msgstr ""
 
 #. translators: 1: current PDF number, 2: total number of PDFs
-#: includes/class-init.php:143
+#: includes/class-init.php:145
 msgid "PDF %1$d of %2$d is ready. Print it, then continue to the next PDF."
 msgstr ""
 
-#: includes/class-init.php:144
+#: includes/class-init.php:146
 msgid "Could not prepare print jobs."
 msgstr ""
 
-#: includes/class-init.php:145
+#: includes/class-init.php:147
 msgid "Please select at least one order to print."
 msgstr ""
 
-#: includes/class-init.php:147
+#: includes/class-init.php:149
 msgid "Iframe load timeout."
 msgstr ""
 
-#: includes/class-init.php:148
+#: includes/class-init.php:150
 msgid "Iframe load failed."
 msgstr ""
 
-#: includes/class-init.php:149
+#: includes/class-init.php:151
 msgid "PDF request failed."
 msgstr ""
 
-#: includes/class-init.php:150
+#: includes/class-init.php:152
 msgid "PDF request returned an empty file."
 msgstr ""
 
 #. translators: 1: number of selected orders
-#: includes/class-init.php:152
+#: includes/class-init.php:154
 msgid "%1$d selected"
 msgstr ""
 
 #. translators: 1: number of print jobs ready
-#: includes/class-init.php:154
+#: includes/class-init.php:156
 msgid "%1$d print jobs ready"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs, 3: number of selected orders
-#: includes/class-init.php:156
+#: includes/class-init.php:158
 msgid "%1$d/%2$d completed - %3$d selected"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs
-#: includes/class-init.php:158
+#: includes/class-init.php:160
 msgid "%1$d/%2$d completed"
 msgstr ""
 
-#: includes/class-init.php:159
+#: includes/class-init.php:161
 msgid "Choose print layout options."
 msgstr ""
 
-#: includes/class-init.php:160
+#: includes/class-init.php:162
 #: assets/js/winv-backend.js:30
 msgid "Multiple documents in one page"
 msgstr ""
 
-#: includes/class-init.php:161
+#: includes/class-init.php:163
 #: assets/js/winv-backend.js:30
 msgid "Documents per row"
 msgstr ""
 
-#: includes/class-init.php:162
+#: includes/class-init.php:164
 #: assets/js/winv-backend.js:1
 msgid "Continue"
 msgstr ""
@@ -1894,7 +1894,7 @@ msgid "1 of 2"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "This document type is available in the Pro plugin."
+msgid "This feature is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -2016,6 +2016,334 @@ msgstr ""
 
 #: assets/js/winv-backend.js:1
 msgid "More Documents Available in the Pro Plugin"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Ready to Get More From WowInvoice?"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Give your WooCommerce store a more complete, professional order-document workflow with WowInvoice Pro."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Upgrade WowInvoice Pro"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "14-Day Money-Back Guarantee · Cancel Anytime"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Do I need to rebuild my existing invoice setup after upgrading?"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "No. Your existing invoice settings will remain available after upgrading, so you can continue using your current setup while accessing the additional Pro capabilities."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "What kind of support do I get with WowInvoice Pro?"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Pro users get premium support from the WowInvoice team to help with setup, configuration, and troubleshooting whenever you need assistance."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Can I get a refund if WowInvoice Pro isn't right for my store?"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Yes. WowInvoice Pro comes with a 14-day money-back guarantee, so you can try Pro with confidence."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Can I use my WowInvoice license on multiple websites?"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Yes. WowInvoice Pro offers different license options, allowing you to choose a plan based on the number of websites you need to use it on."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Have questions about upgrading? Find the answers about WowInvoice Pro here."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Switch to the Pro version and unlock limitless possibilities."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Create shipping labels directly from your WooCommerce orders to make fulfillment faster and more organized."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "EU & Other VAT Support"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Add all VAT details to your documents to meet tax and invoicing requirements across different regions."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Generate credit notes for refunds, returns, and other adjustments."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Partial Payment"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Display partial payment information on invoices so customers can clearly see what has been paid and what remains."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Create clear picklists that help your fulfillment team quickly identify the products needed for each order."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Order Meta"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Add custom order information to your documents when standard order details aren’t enough."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Export multiple invoices and documents at once, saving time when processing large numbers of orders."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Billing Address Meta"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Include additional billing address information from your WooCommerce orders in your documents."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Attach Additional Files to Email"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Attach additional files to emails so customers receive all the documents they need with their order."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Shipping Address Meta"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Add extra shipping details and important delivery information to your generated documents."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Product Meta"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Display additional product information on invoices and other documents."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Barcode"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Add barcodes to your documents for easier product and order identification, tracking, scanning, and management."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Item's Tax Amount"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Display the specific tax amount applied to each product or order item accurately."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "QR Code"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Add QR codes to invoices and other documents for quick access to relevant information."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:14
+msgid "Terms & Conditions Note"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Add terms, conditions, policies, or other important notes clearly to your documents."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Payment Receipt Watermark"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Add a payment receipt watermark to clearly indicate when an invoice or document has been paid."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Everything You Need for Complete Order Documents"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Go beyond basic invoices with powerful tools for fulfillment, refunds, payments, taxes, and information."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "440+ Trustpilot Reviews"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Real feedback from WPXPO customers"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "14-Day Money-Back Guarantee"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Try WowInvoice Pro with confidence"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Premium Support"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Get help from experts whenever you need it"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Don't Stop at Invoices - Get Every Order Document You Need!"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "With WowInvoice Pro, create professional invoices, shipping labels, credit notes, picklists, and more to streamline your WooCommerce order workflow."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Germanized for WooCommerce"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "EU/UK VAT Validation"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "EU VAT Assistant"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "European VAT Compliance Assistant"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "YITH EU VAT, OSS & IOSS"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "WowInvoice Custom Checkout Field"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "EU VAT Support"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Automatically bring VAT numbers and Tax IDs from supported WooCommerce VAT plugins into your invoices."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Generate shipping labels directly from your orders to simplify fulfillment and get packages ready to ship faster."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Create professional credit notes for refunds, returns, and order adjustments."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Create clear picklists that help your fulfillment team quickly gather and prepare items for each order."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Reasons to Upgrade to WowInvoice Pro"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Unlock powerful tools for fulfillment, tax management, refunds, and bulk document processing - all beyond basic invoices."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Another Fantastic Plugin from the WOW Team"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Another great plugin from the WOW team! The interface is clean, user-friendly, and makes managing invoices and packing slips very easy. Everything works smoothly and the layout looks professional right out of the box. What impresses me the most…"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Excellent WooCommerce Solution"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "WowInvoice has simplified our WooCommerce documentation workflow considerably. Generating invoices, packing slips, and other documents is quick and convenient."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Simple, Reliable, and Highly Customizable"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "I've been using this plugin on one of my WooCommerce stores, and it works great. It's easy to set up, includes all customization options I needed, and generates professional PDF invoices without any hassle. Highly recommended!"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Simple, professional and reliable"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "WowInvoice has made invoice management much easier for my woocommerce store. I can now create clean, professional invoices and order documents automatically without wasting time on manual work. Highly recommended."
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Top Notch Support!"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "The support team is awesome, they responded instantly and stayed with me till the issue was completely resolved. They really go above and beyond. Highly recommended!"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Excellent plugin, reliable and capable Support-team"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "I don't often write reviews, but I am making this exception, because this team has earned my time and attention. I wasn't at all satisfied with the previous invoice plugin I was using, it had many limitations even though I was using the PRO version…"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Great Feedback from Happy Users"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "See what our happy users have to say about their experience with WowInvoice."
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -2584,10 +2912,6 @@ msgid "Enter the order meta key where the VAT/Tax ID is stored."
 msgstr ""
 
 #: assets/js/winv-backend.js:14
-msgid "Partial Payment"
-msgstr ""
-
-#: assets/js/winv-backend.js:14
 msgid "Partial Payment is available in the Pro plugin."
 msgstr ""
 
@@ -2704,10 +3028,6 @@ msgid "Payment Method Label"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
-msgid "Order Meta"
-msgstr ""
-
-#: assets/js/winv-backend.js:14
 msgid "Order Meta is available in the Pro plugin."
 msgstr ""
 
@@ -2744,10 +3064,6 @@ msgid "Label"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
-msgid "Billing Address Meta"
-msgstr ""
-
-#: assets/js/winv-backend.js:14
 msgid "Billing Address Meta is available in the Pro plugin."
 msgstr ""
 
@@ -2765,10 +3081,6 @@ msgstr ""
 
 #: assets/js/winv-backend.js:14
 msgid "Show Shipping Address"
-msgstr ""
-
-#: assets/js/winv-backend.js:14
-msgid "Shipping Address Meta"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
@@ -2876,10 +3188,6 @@ msgid "Tax Label"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
-msgid "Item's Tax Amount"
-msgstr ""
-
-#: assets/js/winv-backend.js:14
 msgid "Item's Tax Amount is available in the Pro plugin."
 msgstr ""
 
@@ -2897,10 +3205,6 @@ msgstr ""
 
 #: assets/js/winv-backend.js:14
 msgid "Product Sorting"
-msgstr ""
-
-#: assets/js/winv-backend.js:14
-msgid "Product Meta"
 msgstr ""
 
 #: assets/js/winv-backend.js:14
@@ -2968,10 +3272,6 @@ msgid "Bar Code is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-backend.js:14
-msgid "QR Code"
-msgstr ""
-
-#: assets/js/winv-backend.js:14
 msgid "QR Code is available in the Pro plugin."
 msgstr ""
 
@@ -2993,10 +3293,6 @@ msgstr ""
 
 #: assets/js/winv-backend.js:14
 msgid "Terms & Conditions is available in the Pro plugin."
-msgstr ""
-
-#: assets/js/winv-backend.js:14
-msgid "Terms & Conditions Note"
 msgstr ""
 
 #: assets/js/winv-backend.js:14

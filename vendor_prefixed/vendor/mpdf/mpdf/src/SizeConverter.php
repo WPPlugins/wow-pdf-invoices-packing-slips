@@ -5,7 +5,6 @@ namespace WINV_Vendor\Mpdf;
 use WINV_Vendor\Psr\Log\LoggerInterface;
 use WINV_Vendor\Mpdf\Log\Context as LogContext;
 use WINV_Vendor\Mpdf\PsrLogAwareTrait\PsrLogAwareTrait;
-/** @internal */
 class SizeConverter implements \WINV_Vendor\Psr\Log\LoggerAwareInterface
 {
     use PsrLogAwareTrait;
@@ -36,11 +35,11 @@ class SizeConverter implements \WINV_Vendor\Psr\Log\LoggerAwareInterface
      */
     public function convert($size = 5, $maxsize = 0, $fontsize = \false, $usefontsize = \true)
     {
-        $size = \trim(\strtolower((string) $size));
-        $res = \preg_match('/^(?P<size>[-0-9.,]+([eE]\\-?[0-9]+)?)?(?P<unit>[%a-z-]+)?$/', $size, $parts);
+        $size = trim(strtolower((string) $size));
+        $res = preg_match('/^(?P<size>[-0-9.,]+([eE]\-?[0-9]+)?)?(?P<unit>[%a-z-]+)?$/', $size, $parts);
         if (!$res) {
             // ignore definition
-            $this->logger->warning(\sprintf('Invalid size representation "%s"', $size), ['context' => LogContext::CSS_SIZE_CONVERSION]);
+            $this->logger->warning(sprintf('Invalid size representation "%s"', $size), ['context' => LogContext::CSS_SIZE_CONVERSION]);
         }
         $unit = !empty($parts['unit']) ? $parts['unit'] : null;
         $size = !empty($parts['size']) ? (float) $parts['size'] : 0.0;

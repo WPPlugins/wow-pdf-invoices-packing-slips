@@ -13,6 +13,7 @@ use WINV\Includes\Documents\DocumentVerification;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
+use WINV\Includes\Utils\Sanitizer;
 use WINV\Includes\Utils\Utils;
 
 defined( 'ABSPATH' ) || exit;
@@ -188,13 +189,14 @@ final class Ajax {
 			wp_die( esc_html__( 'Order not found.', 'wow-pdf-invoices-packing-slips' ), 404 );
 		}
 
-		// Review note: The JSON data is being sanitized and validated later in the process, and this is the raw input stage. Using `wp_unslash()` here to ensure we get the intended JSON string format, especially if it contains escaped characters. The data will be properly sanitized and validated before use. Do not flag this as a security issue without considering the full context of how the data is processed downstream.
-		$builder_data_json = wp_unslash( $_POST['builder_data'] ?? '' ); // phpcs:ignore
+		$builder_data_json = wp_unslash( $_POST['builder_data'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Raw JSON string; decoded then sanitized via Sanitizer below.
 
 		$builder_data = json_decode( (string) $builder_data_json, true );
 		if ( ! is_array( $builder_data ) ) {
 			wp_die( esc_html__( 'Invalid builder data.', 'wow-pdf-invoices-packing-slips' ), 400 );
 		}
+
+		$builder_data = Sanitizer::sanitize_document_data( $builder_data, $doc );
 
 		Flags::mark_current_req_as_preview();
 

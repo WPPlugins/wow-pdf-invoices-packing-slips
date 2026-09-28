@@ -3,7 +3,6 @@
 namespace WINV_Vendor\Mpdf\PsrLogAwareTrait;
 
 use WINV_Vendor\Psr\Log\LoggerInterface;
-/** @internal */
 trait MpdfPsrLogAwareTrait
 {
     /**
@@ -13,7 +12,7 @@ trait MpdfPsrLogAwareTrait
     public function setLogger(LoggerInterface $logger)
     {
         $this->logger = $logger;
-        if (\property_exists($this, 'services') && \is_array($this->services)) {
+        if (property_exists($this, 'services') && is_array($this->services)) {
             foreach ($this->services as $name) {
                 if ($this->{$name} && $this->{$name} instanceof \WINV_Vendor\Psr\Log\LoggerAwareInterface) {
                     $this->{$name}->setLogger($logger);

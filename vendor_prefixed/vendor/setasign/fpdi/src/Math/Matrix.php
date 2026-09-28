@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\Math;
 
 /**
  * A simple 2D-Matrix class
- * @internal
  */
 class Matrix
 {

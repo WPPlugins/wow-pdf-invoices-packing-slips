@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Filter;
 
 /**
  * Interface for filters
- * @internal
  */
 interface FilterInterface
 {

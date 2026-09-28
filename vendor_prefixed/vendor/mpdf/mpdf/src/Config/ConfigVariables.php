@@ -6,7 +6,6 @@ use WINV_Vendor\Mpdf\Css\DefaultCss;
 use WINV_Vendor\Mpdf\Language\LanguageToFont;
 use WINV_Vendor\Mpdf\Language\ScriptToLanguage;
 use WINV_Vendor\Mpdf\Ucdn;
-/** @internal */
 class ConfigVariables
 {
     private $defaults;

@@ -49,34 +49,162 @@ final class TempDirs {
 	}
 
 	/**
-	 * Get the base temp directory.
+	 * Get the base working directory.
+	 *
+	 * Prefers WordPress' private temp directory (get_temp_dir(), typically
+	 * the system temp path) — never the public uploads folder — so transient
+	 * files needed for PDF generation (mpdf temp files, email attachments,
+	 * bulk-export bundles) are not web-accessible. Nothing here is a cache:
+	 * documents are regenerated on demand and files are transient.
+	 *
+	 * Some restricted hosts (open_basedir, read-only system temp) make
+	 * get_temp_dir() unusable. In that case this falls back to a directory
+	 * under wp-content/uploads so document generation still works — callers
+	 * that create subdirectories always run harden_directory() on that
+	 * fallback path so no personal data is left exposed there.
+	 *
+	 * A per-site suffix keeps installs from colliding in a shared temp dir.
 	 *
 	 * @return string Absolute path.
 	 */
 	public static function base_dir() {
-		$upload_dir = wp_upload_dir( null, false );
-		$base_dir   = isset( $upload_dir['basedir'] ) ? (string) $upload_dir['basedir'] : '';
-		$base_dir   = untrailingslashit( $base_dir );
+		$slug = 'wow-pdf-invoices-packing-slips-' . substr( md5( ABSPATH ), 0, 8 );
+		$temp = untrailingslashit( get_temp_dir() ) . '/' . $slug;
 
-		return $base_dir . '/wow-pdf-invoices-packing-slips';
+		if ( self::is_usable_dir( $temp ) ) {
+			return $temp;
+		}
+
+		$upload_dir = wp_upload_dir( null, false );
+		$basedir    = isset( $upload_dir['basedir'] ) ? untrailingslashit( (string) $upload_dir['basedir'] ) : '';
+
+		return $basedir . '/wow-pdf-invoices-packing-slips';
 	}
 
 	/**
-	 * Ensure and return a subdirectory under the base temp directory.
+	 * Check whether a directory exists (or can be created) and is writable.
+	 *
+	 * @param string $dir Absolute directory path.
+	 * @return bool
+	 */
+	private static function is_usable_dir( $dir ) {
+		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
+			return false;
+		}
+
+		return wp_is_writable( $dir );
+	}
+
+	/**
+	 * Delete the legacy public working directory left by older versions.
+	 *
+	 * Earlier versions stored generated PDFs (with personal data) under
+	 * wp-content/uploads. Those files are no longer created; this removes any
+	 * that remain so no personal data is left in the public folder. Runs once,
+	 * guarded by an option flag.
+	 *
+	 * @return void
+	 */
+	public static function purge_legacy_public_dir(): void {
+		if ( get_option( 'winv_legacy_public_purged' ) ) {
+			return;
+		}
+
+		$upload_dir = wp_upload_dir( null, false );
+		$basedir    = isset( $upload_dir['basedir'] ) ? untrailingslashit( (string) $upload_dir['basedir'] ) : '';
+
+		if ( '' !== $basedir ) {
+			$legacy = $basedir . '/wow-pdf-invoices-packing-slips';
+
+			if ( is_dir( $legacy ) ) {
+				self::delete_directory( $legacy );
+			}
+		}
+
+		update_option( 'winv_legacy_public_purged', 1, false );
+	}
+
+	/**
+	 * Ensure and return a subdirectory under the base working directory.
 	 *
 	 * @param string $name Directory name.
 	 * @return string Absolute path.
 	 */
 	public static function ensure_subdir( $name ) {
 		$name = sanitize_key( $name );
-		$dir  = untrailingslashit( self::base_dir() ) . '/' . $name;
+		$base = self::base_dir();
+		$dir  = untrailingslashit( $base ) . '/' . $name;
 
 		if ( ! wp_mkdir_p( $dir ) ) {
 			// Return the intended path; callers can handle writability checks.
 			return $dir;
 		}
 
+		// If base_dir() had to fall back to the public uploads folder, harden
+		// this subdirectory against direct access/listing (personal data may
+		// be written here). No-op when running from the private temp dir.
+		if ( self::is_under_uploads( $base ) ) {
+			self::harden_directory( $dir );
+		}
+
 		return $dir;
+	}
+
+	/**
+	 * Whether a path sits under the site's uploads basedir (i.e. base_dir()
+	 * fell back to a public location instead of the private temp dir).
+	 *
+	 * @param string $path Absolute path to check.
+	 * @return bool
+	 */
+	private static function is_under_uploads( $path ) {
+		$upload_dir = wp_upload_dir( null, false );
+		$basedir    = isset( $upload_dir['basedir'] ) ? untrailingslashit( (string) $upload_dir['basedir'] ) : '';
+
+		return '' !== $basedir && 0 === strpos( untrailingslashit( $path ), $basedir );
+	}
+
+	/**
+	 * Protect a fallback directory (used only when the private temp dir is
+	 * unavailable) from direct web access and directory listing.
+	 *
+	 * @param string $dir Absolute directory path.
+	 * @return void
+	 */
+	private static function harden_directory( $dir ) {
+		$filesystem = self::filesystem();
+
+		if ( ! $filesystem ) {
+			return;
+		}
+
+		$index = untrailingslashit( $dir ) . '/index.php';
+		if ( ! file_exists( $index ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
+			$filesystem->put_contents(
+				$index,
+				"<?php\n// Silence is golden.\n",
+				defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644
+			);
+		}
+
+		$htaccess = untrailingslashit( $dir ) . '/.htaccess';
+		if ( ! file_exists( $htaccess ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
+			$rules = "# Deny direct access to files containing personal data.\n"
+				. "Options -Indexes\n"
+				. "<IfModule mod_authz_core.c>\n"
+				. "\tRequire all denied\n"
+				. "</IfModule>\n"
+				. "<IfModule !mod_authz_core.c>\n"
+				. "\tOrder allow,deny\n"
+				. "\tDeny from all\n"
+				. "</IfModule>\n";
+
+			$filesystem->put_contents(
+				$htaccess,
+				$rules,
+				defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644
+			);
+		}
 	}
 
 	/**

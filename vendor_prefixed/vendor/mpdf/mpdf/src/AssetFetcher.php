@@ -9,7 +9,6 @@ use WINV_Vendor\Mpdf\Log\Context as LogContext;
 use WINV_Vendor\Mpdf\PsrHttpMessageShim\Request;
 use WINV_Vendor\Mpdf\PsrLogAwareTrait\PsrLogAwareTrait;
 use WINV_Vendor\Psr\Log\LoggerInterface;
-/** @internal */
 class AssetFetcher implements \WINV_Vendor\Psr\Log\LoggerAwareInterface, \WINV_Vendor\Mpdf\AssetFetcherInterface
 {
     use PsrLogAwareTrait;
@@ -32,10 +31,10 @@ class AssetFetcher implements \WINV_Vendor\Psr\Log\LoggerAwareInterface, \WINV_V
          */
         $wrapperChecker = new StreamWrapperChecker($this->mpdf);
         if ($wrapperChecker->hasBlacklistedStreamWrapper($path)) {
-            throw new \WINV_Vendor\Mpdf\Exception\AssetFetchingException('File contains an invalid stream. Only ' . \implode(', ', $wrapperChecker->getWhitelistedStreamWrappers()) . ' streams are allowed.');
+            throw new \WINV_Vendor\Mpdf\Exception\AssetFetchingException('File contains an invalid stream. Only ' . implode(', ', $wrapperChecker->getWhitelistedStreamWrappers()) . ' streams are allowed.');
         }
         if ($originalSrc && $wrapperChecker->hasBlacklistedStreamWrapper($originalSrc)) {
-            throw new \WINV_Vendor\Mpdf\Exception\AssetFetchingException('File contains an invalid stream. Only ' . \implode(', ', $wrapperChecker->getWhitelistedStreamWrappers()) . ' streams are allowed.');
+            throw new \WINV_Vendor\Mpdf\Exception\AssetFetchingException('File contains an invalid stream. Only ' . implode(', ', $wrapperChecker->getWhitelistedStreamWrappers()) . ' streams are allowed.');
         }
         $this->mpdf->GetFullPath($path);
         return $this->isPathLocal($path) || $originalSrc !== null && $this->isPathLocal($originalSrc) ? $this->fetchLocalContent($path, $originalSrc) : $this->fetchRemoteContent($path);
@@ -43,15 +42,15 @@ class AssetFetcher implements \WINV_Vendor\Psr\Log\LoggerAwareInterface, \WINV_V
     public function fetchLocalContent($path, $originalSrc)
     {
         $data = '';
-        if ($originalSrc && $this->mpdf->basepathIsLocal && ($check = @\fopen($originalSrc, 'rb'))) {
-            \fclose($check);
+        if ($originalSrc && $this->mpdf->basepathIsLocal && $check = @fopen($originalSrc, 'rb')) {
+            fclose($check);
             $path = $originalSrc;
-            $this->logger->debug(\sprintf('Fetching content of file "%s" with local basepath', $path), ['context' => LogContext::REMOTE_CONTENT]);
+            $this->logger->debug(sprintf('Fetching content of file "%s" with local basepath', $path), ['context' => LogContext::REMOTE_CONTENT]);
             return $this->contentLoader->load($path);
         }
-        if ($path && ($check = @\fopen($path, 'rb'))) {
-            \fclose($check);
-            $this->logger->debug(\sprintf('Fetching content of file "%s" with non-local basepath', $path), ['context' => LogContext::REMOTE_CONTENT]);
+        if ($path && $check = @fopen($path, 'rb')) {
+            fclose($check);
+            $this->logger->debug(sprintf('Fetching content of file "%s" with non-local basepath', $path), ['context' => LogContext::REMOTE_CONTENT]);
             return $this->contentLoader->load($path);
         }
         return $data;
@@ -60,11 +59,11 @@ class AssetFetcher implements \WINV_Vendor\Psr\Log\LoggerAwareInterface, \WINV_V
     {
         $data = '';
         try {
-            $this->logger->debug(\sprintf('Fetching remote content of file "%s"', $path), ['context' => LogContext::REMOTE_CONTENT]);
+            $this->logger->debug(sprintf('Fetching remote content of file "%s"', $path), ['context' => LogContext::REMOTE_CONTENT]);
             /** @var \Mpdf\PsrHttpMessageShim\Response $response */
             $response = $this->http->sendRequest(new Request('GET', $path));
-            if (!\str_starts_with((string) $response->getStatusCode(), '2')) {
-                $message = \sprintf('Non-OK HTTP response "%s" on fetching remote content "%s" because of an error', $response->getStatusCode(), $path);
+            if (!str_starts_with((string) $response->getStatusCode(), '2')) {
+                $message = sprintf('Non-OK HTTP response "%s" on fetching remote content "%s" because of an error', $response->getStatusCode(), $path);
                 if ($this->mpdf->debug) {
                     throw new \WINV_Vendor\Mpdf\MpdfException($message);
                 }
@@ -73,7 +72,7 @@ class AssetFetcher implements \WINV_Vendor\Psr\Log\LoggerAwareInterface, \WINV_V
             }
             $data = $response->getBody()->getContents();
         } catch (\InvalidArgumentException $e) {
-            $message = \sprintf('Unable to fetch remote content "%s" because of an error "%s"', $path, $e->getMessage());
+            $message = sprintf('Unable to fetch remote content "%s" because of an error "%s"', $path, $e->getMessage());
             if ($this->mpdf->debug) {
                 throw new \WINV_Vendor\Mpdf\MpdfException($message, 0, \E_ERROR, null, null, $e);
             }
@@ -83,7 +82,7 @@ class AssetFetcher implements \WINV_Vendor\Psr\Log\LoggerAwareInterface, \WINV_V
     }
     public function isPathLocal($path)
     {
-        return \str_starts_with($path, 'file://') || \strpos($path, '://') === \false;
+        return str_starts_with($path, 'file://') || strpos($path, '://') === \false;
         // @todo More robust implementation
     }
 }

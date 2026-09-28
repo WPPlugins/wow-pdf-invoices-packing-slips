@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Type;
 
 /**
  * Class representing a numeric PDF object
- * @internal
  */
 class PdfNumeric extends PdfType
 {

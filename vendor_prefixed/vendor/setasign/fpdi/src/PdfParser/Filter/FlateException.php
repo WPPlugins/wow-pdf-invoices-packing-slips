@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Filter;
 
 /**
  * Exception for flate filter class
- * @internal
  */
 class FlateException extends FilterException
 {

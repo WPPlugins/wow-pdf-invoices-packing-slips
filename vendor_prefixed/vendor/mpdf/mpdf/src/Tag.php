@@ -6,7 +6,6 @@ use WINV_Vendor\Mpdf\Strict;
 use WINV_Vendor\Mpdf\Color\ColorConverter;
 use WINV_Vendor\Mpdf\Image\ImageProcessor;
 use WINV_Vendor\Mpdf\Language\LanguageToFontInterface;
-/** @internal */
 class Tag
 {
     use Strict;
@@ -82,7 +81,7 @@ class Tag
     private function getTagInstance($tag)
     {
         $className = self::getTagClassName($tag);
-        if (\class_exists($className)) {
+        if (class_exists($className)) {
             return new $className($this->mpdf, $this->cache, $this->cssManager, $this->form, $this->otl, $this->tableOfContents, $this->sizeConverter, $this->colorConverter, $this->imageProcessor, $this->languageToFont);
         }
     }
@@ -95,8 +94,8 @@ class Tag
     public static function getTagClassName($tag)
     {
         static $map = ['BARCODE' => 'BarCode', 'BLOCKQUOTE' => 'BlockQuote', 'COLUMN_BREAK' => 'ColumnBreak', 'COLUMNBREAK' => 'ColumnBreak', 'DOTTAB' => 'DotTab', 'FIELDSET' => 'FieldSet', 'FIGCAPTION' => 'FigCaption', 'FORMFEED' => 'FormFeed', 'HGROUP' => 'HGroup', 'INDEXENTRY' => 'IndexEntry', 'INDEXINSERT' => 'IndexInsert', 'NEWCOLUMN' => 'NewColumn', 'NEWPAGE' => 'NewPage', 'PAGEFOOTER' => 'PageFooter', 'PAGEHEADER' => 'PageHeader', 'PAGE_BREAK' => 'PageBreak', 'PAGEBREAK' => 'PageBreak', 'SETHTMLPAGEFOOTER' => 'SetHtmlPageFooter', 'SETHTMLPAGEHEADER' => 'SetHtmlPageHeader', 'SETPAGEFOOTER' => 'SetPageFooter', 'SETPAGEHEADER' => 'SetPageHeader', 'TBODY' => 'TBody', 'TFOOT' => 'TFoot', 'THEAD' => 'THead', 'TEXTAREA' => 'TextArea', 'TEXTCIRCLE' => 'TextCircle', 'TOCENTRY' => 'TocEntry', 'TOCPAGEBREAK' => 'TocPageBreak', 'VAR' => 'VarTag', 'WATERMARKIMAGE' => 'WatermarkImage', 'WATERMARKTEXT' => 'WatermarkText'];
-        $className = 'Mpdf\\Tag\\';
-        $className .= isset($map[$tag]) ? $map[$tag] : \ucfirst(\strtolower($tag));
+        $className = 'WINV_Vendor\\Mpdf\\Tag\\';
+        $className .= isset($map[$tag]) ? $map[$tag] : ucfirst(strtolower($tag));
         return $className;
     }
     public function OpenTag($tag, $attr, &$ahtml, &$ihtml)

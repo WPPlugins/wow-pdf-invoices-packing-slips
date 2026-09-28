@@ -34,7 +34,6 @@ use WINV_Vendor\Mpdf\Writer\OptionalContentWriter;
 use WINV_Vendor\Mpdf\Writer\PageWriter;
 use WINV_Vendor\Mpdf\Writer\ResourceWriter;
 use WINV_Vendor\Psr\Log\LoggerInterface;
-/** @internal */
 class ServiceFactory
 {
     /**

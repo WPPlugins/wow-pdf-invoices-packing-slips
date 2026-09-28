@@ -6,7 +6,6 @@ use WINV_Vendor\Mpdf\Css\Border;
 use WINV_Vendor\Mpdf\Css\TextVars;
 use WINV_Vendor\Mpdf\Utils\Arrays;
 use WINV_Vendor\Mpdf\Utils\UtfString;
-/** @internal */
 class Td extends Tag
 {
     public function open($attr, &$ahtml, &$ihtml)
@@ -177,18 +176,18 @@ class Td extends Tag
             $c['va'] = $this->getAlign($attr['VALIGN']);
         }
         if (!empty($properties['TEXT-ALIGN'])) {
-            if (0 === \strpos($properties['TEXT-ALIGN'], 'D')) {
+            if (0 === strpos($properties['TEXT-ALIGN'], 'D')) {
                 $c['a'] = $properties['TEXT-ALIGN'];
             } else {
                 $c['a'] = $this->getAlign($properties['TEXT-ALIGN']);
             }
         }
         if (!empty($attr['ALIGN'])) {
-            if (\strtolower($attr['ALIGN']) === 'char') {
+            if (strtolower($attr['ALIGN']) === 'char') {
                 if (!empty($attr['CHAR'])) {
-                    $char = \html_entity_decode($attr['CHAR']);
+                    $char = html_entity_decode($attr['CHAR']);
                     $char = UtfString::strcode2utf($char);
-                    $d = \array_search($char, $this->mpdf->decimal_align);
+                    $d = array_search($char, $this->mpdf->decimal_align);
                     if ($d !== \false) {
                         $c['a'] = $d . 'R';
                     }
@@ -202,10 +201,10 @@ class Td extends Tag
         // mPDF 6
         $c['direction'] = $table['direction'];
         if (isset($attr['DIR']) && $attr['DIR'] != '') {
-            $c['direction'] = \strtolower($attr['DIR']);
+            $c['direction'] = strtolower($attr['DIR']);
         }
         if (isset($properties['DIRECTION'])) {
-            $c['direction'] = \strtolower($properties['DIRECTION']);
+            $c['direction'] = strtolower($properties['DIRECTION']);
         }
         if (!$c['a']) {
             if (isset($c['direction']) && $c['direction'] === 'rtl') {
@@ -220,11 +219,11 @@ class Td extends Tag
         }
         $c['cellLineStackingStrategy'] = $table['cellLineStackingStrategy'];
         if (isset($properties['LINE-STACKING-STRATEGY'])) {
-            $c['cellLineStackingStrategy'] = \strtolower($properties['LINE-STACKING-STRATEGY']);
+            $c['cellLineStackingStrategy'] = strtolower($properties['LINE-STACKING-STRATEGY']);
         }
         $c['cellLineStackingShift'] = $table['cellLineStackingShift'];
         if (isset($properties['LINE-STACKING-SHIFT'])) {
-            $c['cellLineStackingShift'] = \strtolower($properties['LINE-STACKING-SHIFT']);
+            $c['cellLineStackingShift'] = strtolower($properties['LINE-STACKING-SHIFT']);
         }
         if (isset($properties['TEXT-ROTATE']) && ($properties['TEXT-ROTATE'] || $properties['TEXT-ROTATE'] === '0')) {
             $c['R'] = $properties['TEXT-ROTATE'];
@@ -325,19 +324,19 @@ class Td extends Tag
             $w = $attr['WIDTH'];
         }
         if ($w) {
-            if (\strpos($w, '%') && !$this->mpdf->ignore_table_percents) {
+            if (strpos($w, '%') && !$this->mpdf->ignore_table_percents) {
                 $c['wpercent'] = (float) $w;
-            } elseif (!\strpos($w, '%') && !$this->mpdf->ignore_table_widths) {
+            } elseif (!strpos($w, '%') && !$this->mpdf->ignore_table_widths) {
                 $c['w'] = $this->sizeConverter->convert($w, $this->mpdf->blk[$this->mpdf->blklvl]['inner_width'], $this->mpdf->FontSize, \false);
             }
         }
-        if (isset($properties['HEIGHT']) && !\strpos($properties['HEIGHT'], '%')) {
+        if (isset($properties['HEIGHT']) && !strpos($properties['HEIGHT'], '%')) {
             $c['h'] = $this->sizeConverter->convert($properties['HEIGHT'], $this->mpdf->blk[$this->mpdf->blklvl]['inner_width'], $this->mpdf->FontSize, \false);
-        } elseif (isset($attr['HEIGHT']) && !\strpos($attr['HEIGHT'], '%')) {
+        } elseif (isset($attr['HEIGHT']) && !strpos($attr['HEIGHT'], '%')) {
             $c['h'] = $this->sizeConverter->convert($attr['HEIGHT'], $this->mpdf->blk[$this->mpdf->blklvl]['inner_width'], $this->mpdf->FontSize, \false);
         }
         if (isset($properties['WHITE-SPACE'])) {
-            if (\strtoupper($properties['WHITE-SPACE']) === 'NOWRAP') {
+            if (strtoupper($properties['WHITE-SPACE']) === 'NOWRAP') {
                 $c['nowrap'] = 1;
             }
         }
@@ -351,7 +350,7 @@ class Td extends Tag
         unset($c);
         $this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['s'] = 0;
         $cs = $rs = 1;
-        if (isset($attr['COLSPAN']) && \preg_match('/^\\d+$/', $attr['COLSPAN']) && $attr['COLSPAN'] > 1) {
+        if (isset($attr['COLSPAN']) && preg_match('/^\d+$/', $attr['COLSPAN']) && $attr['COLSPAN'] > 1) {
             $cs = $this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['colspan'] = $attr['COLSPAN'];
         }
         if ($this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['nc'] < $this->mpdf->col + $cs) {
@@ -363,7 +362,7 @@ class Td extends Tag
                 $this->mpdf->cell[$this->mpdf->row][$l] = 0;
             }
         }
-        if (isset($attr['ROWSPAN']) && \preg_match('/^\\d+$/', $attr['ROWSPAN']) && $attr['ROWSPAN'] > 1) {
+        if (isset($attr['ROWSPAN']) && preg_match('/^\d+$/', $attr['ROWSPAN']) && $attr['ROWSPAN'] > 1) {
             $rs = $this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['rowspan'] = $attr['ROWSPAN'];
         }
         for ($k = $this->mpdf->row; $k < $this->mpdf->row + $rs; $k++) {
@@ -387,7 +386,7 @@ class Td extends Tag
             $this->mpdf->tdbegin = \false;
             // Added for correct calculation of cell column width - otherwise misses the last line if not end </p> etc.
             if (!isset($this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['maxs'])) {
-                if (!\is_array($this->mpdf->cell[$this->mpdf->row][$this->mpdf->col])) {
+                if (!is_array($this->mpdf->cell[$this->mpdf->row][$this->mpdf->col])) {
                     throw new \WINV_Vendor\Mpdf\MpdfException('You may have an error in your HTML code e.g. &lt;/td&gt;&lt;/td&gt;');
                 }
                 $this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['maxs'] = $this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['s'];
@@ -397,7 +396,7 @@ class Td extends Tag
             // Remove last <br> if at end of cell
             $ntb = 0;
             if (isset($this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['textbuffer'])) {
-                $ntb = \count($this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['textbuffer']);
+                $ntb = count($this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['textbuffer']);
             }
             if ($ntb > 1 && $this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['textbuffer'][$ntb - 1][0] === "\n") {
                 unset($this->mpdf->cell[$this->mpdf->row][$this->mpdf->col]['textbuffer'][$ntb - 1]);
@@ -405,13 +404,13 @@ class Td extends Tag
             if ($this->mpdf->tablethead) {
                 $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['is_thead'][$this->mpdf->row] = \true;
                 if ($this->mpdf->tableLevel == 1) {
-                    $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['headernrows'] = \max($this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['headernrows'], $this->mpdf->row + 1);
+                    $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['headernrows'] = max($this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['headernrows'], $this->mpdf->row + 1);
                 }
             }
             if ($this->mpdf->tabletfoot) {
                 $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['is_tfoot'][$this->mpdf->row] = \true;
                 if ($this->mpdf->tableLevel == 1) {
-                    $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['footernrows'] = \max($this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['footernrows'], $this->mpdf->row + 1 - $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['headernrows']);
+                    $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['footernrows'] = max($this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['footernrows'], $this->mpdf->row + 1 - $this->mpdf->table[$this->mpdf->tableLevel][$this->mpdf->tbctr[$this->mpdf->tableLevel]]['headernrows']);
                 }
             }
             $this->mpdf->Reset();

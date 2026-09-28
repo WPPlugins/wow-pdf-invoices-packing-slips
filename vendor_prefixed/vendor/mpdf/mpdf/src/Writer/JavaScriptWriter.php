@@ -4,7 +4,6 @@ namespace WINV_Vendor\Mpdf\Writer;
 
 use WINV_Vendor\Mpdf\Strict;
 use WINV_Vendor\Mpdf\Mpdf;
-/** @internal */
 final class JavaScriptWriter
 {
     use Strict;

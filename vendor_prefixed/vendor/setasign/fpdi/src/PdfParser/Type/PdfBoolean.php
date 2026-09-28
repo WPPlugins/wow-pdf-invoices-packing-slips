@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Type;
 
 /**
  * Class representing a boolean PDF object
- * @internal
  */
 class PdfBoolean extends PdfType
 {

@@ -20,6 +20,7 @@ use WINV\Includes\Integrations\EmailDownloadButton;
 use WINV\Includes\Integrations\EmailPlaceholders;
 use WINV\Includes\Rest\Rest;
 use WINV\Includes\Filesystem\CacheCleanup;
+use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\PluginActions;
 use WINV\Includes\Utils\Utils;
@@ -54,6 +55,7 @@ class Init {
 			function () {
 				DB::get_instance()->update_install_timestamp();
 				wp_clear_scheduled_hook( 'winv_font_download_event' );
+				TempDirs::purge_legacy_public_dir();
 				CacheCleanup::register_hooks();
 				CacheCleanup::maybe_schedule_cleanup();
 				add_image_size( 'winv_pdf_product_thumb', 60, 60, true );

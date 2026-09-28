@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Container;
 
-/** @internal */
 class SimpleContainer implements \WINV_Vendor\Mpdf\Container\ContainerInterface
 {
     private $services;
@@ -13,7 +12,7 @@ class SimpleContainer implements \WINV_Vendor\Mpdf\Container\ContainerInterface
     public function get($id)
     {
         if (!$this->has($id)) {
-            throw new \WINV_Vendor\Mpdf\Container\NotFoundException(\sprintf('Unable to find service of key "%s"', $id));
+            throw new \WINV_Vendor\Mpdf\Container\NotFoundException(sprintf('Unable to find service of key "%s"', $id));
         }
         return $this->services[$id];
     }

@@ -12,6 +12,7 @@ use WP_Error;
 use WP_REST_Response;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
+use WINV\Includes\Utils\Sanitizer;
 use WP_REST_Request;
 
 defined( 'ABSPATH' ) || exit;
@@ -68,6 +69,7 @@ class BuilderRest extends BaseRest {
 						'validate_callback' => function ( $param ) {
 							return is_array( $param );
 						},
+						'sanitize_callback' => array( Sanitizer::class, 'rest_sanitize_document_data' ),
 					),
 				),
 			),
@@ -86,6 +88,7 @@ class BuilderRest extends BaseRest {
 							);
 							return in_array( $param, $allowed_types, true );
 						},
+						'sanitize_callback' => 'sanitize_key',
 					),
 					'search'   => array(
 						'required'          => false,

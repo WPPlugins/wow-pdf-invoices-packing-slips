@@ -17,7 +17,6 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfNull;
  * Class Fpdi
  *
  * This class let you import pages of existing PDF documents into a reusable structure for FPDF.
- * @internal
  */
 class Fpdi extends FpdfTpl
 {
@@ -28,5 +27,5 @@ class Fpdi extends FpdfTpl
      *
      * @string
      */
-    const VERSION = '2.6.6';
+    const VERSION = '2.6.8';
 }

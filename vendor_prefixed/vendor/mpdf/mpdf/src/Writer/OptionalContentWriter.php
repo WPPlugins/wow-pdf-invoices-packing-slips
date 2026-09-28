@@ -4,7 +4,6 @@ namespace WINV_Vendor\Mpdf\Writer;
 
 use WINV_Vendor\Mpdf\Strict;
 use WINV_Vendor\Mpdf\Mpdf;
-/** @internal */
 final class OptionalContentWriter
 {
     use Strict;
@@ -40,8 +39,8 @@ final class OptionalContentWriter
             $this->writer->write('/Usage <</Print <</PrintState /OFF>> /View <</ViewState /OFF>>>>>>');
             $this->writer->write('endobj');
         }
-        if (\count($this->mpdf->layers)) {
-            \ksort($this->mpdf->layers);
+        if (count($this->mpdf->layers)) {
+            ksort($this->mpdf->layers);
             foreach ($this->mpdf->layers as $id => $layer) {
                 $this->writer->object();
                 $this->mpdf->layers[$id]['n'] = $this->mpdf->n;

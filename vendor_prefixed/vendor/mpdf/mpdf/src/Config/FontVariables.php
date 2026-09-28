@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Config;
 
-/** @internal */
 class FontVariables
 {
     private $defaults;

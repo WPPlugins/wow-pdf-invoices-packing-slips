@@ -3,7 +3,6 @@
 namespace WINV_Vendor\Mpdf\Language;
 
 use WINV_Vendor\Mpdf\Ucdn;
-/** @internal */
 class ScriptToLanguage implements \WINV_Vendor\Mpdf\Language\ScriptToLanguageInterface
 {
     private $scriptDelimiterMap = [

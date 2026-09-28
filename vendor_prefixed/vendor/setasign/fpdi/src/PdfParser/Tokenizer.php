@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser;
 
 /**
  * A tokenizer class.
- * @internal
  */
 class Tokenizer
 {

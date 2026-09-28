@@ -12,6 +12,7 @@ use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WINV\Includes\Utils\Flags;
+use WINV\Includes\Utils\Sanitizer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -61,27 +62,44 @@ class SettingsRest extends BaseRest {
 				'callback' => array( $this, 'api_update_settings' ),
 				'args'     => array(
 					'data' => array(
-						'required'            => true,
-						'type'                => 'mixed',
-						'validation_callback' => function ( $param ) {
-							if ( ! is_array( $param ) ) {
+						'required'          => true,
+						'type'              => 'object',
+						'validate_callback' => function ( $param ) {
+							if ( ! is_array( $param ) || 0 === count( $param ) ) {
 								return false;
 							}
 
-							if ( count( $param ) === 0 ) {
-								return false;
-							}
+							// Validate against the settings the plugin actually
+							// recognizes; reject unknown keys and wrong-typed values.
+							$boolean_keys = array(
+								'extendCurrencySymbolSupport',
+								'fontSubSettings',
+								'isRTL',
+								'debugMode',
+							);
+							$string_keys  = array(
+								'dateFormatting',
+								'timeFormatting',
+							);
+							$allowed      = array_merge( $boolean_keys, $string_keys );
 
-							$fields = array( 'taxDefault' );
+							foreach ( $param as $key => $value ) {
+								if ( ! in_array( $key, $allowed, true ) ) {
+									return false;
+								}
 
-							foreach ( $fields as $field ) {
-								if ( ! isset( $param[ $field ] ) ) {
+								if ( in_array( $key, $boolean_keys, true ) && ! is_bool( $value ) ) {
+									return false;
+								}
+
+								if ( in_array( $key, $string_keys, true ) && ! is_string( $value ) ) {
 									return false;
 								}
 							}
 
 							return true;
 						},
+						'sanitize_callback' => array( Sanitizer::class, 'rest_sanitize_settings' ),
 					),
 				),
 			),

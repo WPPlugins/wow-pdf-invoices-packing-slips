@@ -14,7 +14,6 @@ use WINV_Vendor\setasign\Fpdi\FpdfTplTrait;
  * Class FpdfTpl
  *
  * We need to change some access levels and implement the setPageFormat() method to bring back compatibility to tFPDF.
- * @internal
  */
 class FpdfTpl extends \WINV_Vendor\tFPDF
 {

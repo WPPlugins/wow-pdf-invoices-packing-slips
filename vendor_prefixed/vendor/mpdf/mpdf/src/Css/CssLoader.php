@@ -8,7 +8,6 @@ use WINV_Vendor\Mpdf\Exception\AssetFetchingException;
 use WINV_Vendor\Mpdf\Mpdf;
 use WINV_Vendor\Mpdf\MpdfException;
 use WINV_Vendor\Mpdf\Utils\Path;
-/** @internal */
 class CssLoader
 {
     /**
@@ -38,7 +37,7 @@ class CssLoader
      */
     public function loadStylesheet($path)
     {
-        $path = \preg_replace('/\\.css\\?.*$/', '.css', $path);
+        $path = preg_replace('/\.css\?.*$/', '.css', $path);
         try {
             $data = $this->assetFetcher->fetchDataFromPath($path);
             if (!$data) {
@@ -70,20 +69,20 @@ class CssLoader
     {
         $cssUrls = [];
         // <link rel="stylesheet" href="...">
-        if (\preg_match_all('/<link[^>]*rel=["\']stylesheet["\'][^>]*href=["\']([^>"\']*)["\'].*?>/si', $html, $cxt)) {
+        if (preg_match_all('/<link[^>]*rel=["\']stylesheet["\'][^>]*href=["\']([^>"\']*)["\'].*?>/si', $html, $cxt)) {
             $cssUrls = $cxt[1];
         }
         // <link href="..." rel="stylesheet">
-        if (\preg_match_all('/<link[^>]*href=["\']([^>"\']*)["\'][^>]*?rel=["\']stylesheet["\'].*?>/si', $html, $cxt)) {
-            $cssUrls = \array_merge($cssUrls, $cxt[1]);
+        if (preg_match_all('/<link[^>]*href=["\']([^>"\']*)["\'][^>]*?rel=["\']stylesheet["\'].*?>/si', $html, $cxt)) {
+            $cssUrls = array_merge($cssUrls, $cxt[1]);
         }
         // @import url(...)
-        if (\preg_match_all('/@import url\\([\'\\"]{0,1}(\\S*?\\.css(\\?[^\\s\'\\"]+)?)[\'\\"]{0,1}\\)\\;?/si', $html, $cxt)) {
-            $cssUrls = \array_merge($cssUrls, $cxt[1]);
+        if (preg_match_all('/@import url\([\'\"]{0,1}(\S*?\.css(\?[^\s\'\"]+)?)[\'\"]{0,1}\)\;?/si', $html, $cxt)) {
+            $cssUrls = array_merge($cssUrls, $cxt[1]);
         }
         // @import "..."
-        if (\preg_match_all('/@import (?!url)[\'\\"]{0,1}(\\S*?\\.css(\\?[^\\s\'\\"]+)?)[\'\\"]{0,1}\\;?/si', $html, $cxt)) {
-            $cssUrls = \array_merge($cssUrls, $cxt[1]);
+        if (preg_match_all('/@import (?!url)[\'\"]{0,1}(\S*?\.css(\?[^\s\'\"]+)?)[\'\"]{0,1}\;?/si', $html, $cxt)) {
+            $cssUrls = array_merge($cssUrls, $cxt[1]);
         }
         return $cssUrls;
     }
@@ -100,8 +99,8 @@ class CssLoader
     public function processExternalCssImports($stylesheetCss, $path, &$externalCss, &$externalCssCount)
     {
         $css = '';
-        $cssBasePath = \preg_replace('/\\/[^\\/]*$/', '', $path) . '/';
-        if (\preg_match_all('/@import url\\([\'\\"]{0,1}(.*?\\.css(\\?\\S+)?)[\'\\"]{0,1}\\)/si', $stylesheetCss, $cxtem)) {
+        $cssBasePath = preg_replace('/\/[^\/]*$/', '', $path) . '/';
+        if (preg_match_all('/@import url\([\'\"]{0,1}(.*?\.css(\?\S+)?)[\'\"]{0,1}\)/si', $stylesheetCss, $cxtem)) {
             foreach ($cxtem[1] as $cxtembedded) {
                 // path is relative to original stylesheet!!
                 $externalCss[] = Path::relativeToAbsolutePath($cxtembedded, $cssBasePath);
@@ -123,15 +122,15 @@ class CssLoader
      */
     public function resolveBackgroundUrls($cssStr, $basePath = null)
     {
-        if (!\preg_match_all('/(background[^;]*url\\s*\\(\\s*[\'"]{0,1})([^)\'"]*)([\'"]{0,1}\\s*\\))/si', $cssStr, $cxtem)) {
+        if (!preg_match_all('/(background[^;]*url\s*\(\s*[\'"]{0,1})([^)\'"]*)([\'"]{0,1}\s*\))/si', $cssStr, $cxtem)) {
             return $cssStr;
         }
         $basePath = $basePath ?: $this->mpdf->basepath;
         foreach ($cxtem[0] as $i => $value) {
             $embedded = $cxtem[2][$i];
-            if (!\preg_match('/^data:image/i', $embedded)) {
+            if (!preg_match('/^data:image/i', $embedded)) {
                 $newPath = Path::relativeToAbsolutePath($embedded, $basePath);
-                $cssStr = \str_replace($cxtem[0][$i], $cxtem[1][$i] . $newPath . $cxtem[3][$i], $cssStr);
+                $cssStr = str_replace($cxtem[0][$i], $cxtem[1][$i] . $newPath . $cxtem[3][$i], $cssStr);
             }
         }
         return $cssStr;
@@ -148,13 +147,13 @@ class CssLoader
      */
     public function processDataUriImages($cssStr)
     {
-        \preg_match_all("/(url\\(data:image\\/(jpeg|gif|png);base64,(.*?)\\))/si", $cssStr, $idata);
-        if (\count($idata[0]) === 0) {
+        preg_match_all("/(url\\(data:image\\/(jpeg|gif|png);base64,(.*?)\\))/si", $cssStr, $idata);
+        if (count($idata[0]) === 0) {
             return $cssStr;
         }
         foreach ($idata[0] as $i => $value) {
-            $file = $this->cache->write('_tempCSSidata' . \random_int(1, 10000) . '_' . $i . '.' . $idata[2][$i], \base64_decode($idata[3][$i]));
-            $cssStr = \str_replace($idata[0][$i], 'url("' . $file . '")', $cssStr);
+            $file = $this->cache->write('_tempCSSidata' . random_int(1, 10000) . '_' . $i . '.' . $idata[2][$i], base64_decode($idata[3][$i]));
+            $cssStr = str_replace($idata[0][$i], 'url("' . $file . '")', $cssStr);
         }
         return $cssStr;
     }

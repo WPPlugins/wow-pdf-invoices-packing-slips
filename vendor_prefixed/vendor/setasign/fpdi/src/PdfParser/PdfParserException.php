@@ -12,7 +12,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser;
 use WINV_Vendor\setasign\Fpdi\FpdiException;
 /**
  * Exception for the pdf parser class
- * @internal
  */
 class PdfParserException extends FpdiException
 {

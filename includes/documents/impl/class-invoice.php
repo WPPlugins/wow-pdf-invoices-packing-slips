@@ -136,22 +136,19 @@ class Invoice extends BaseNumberedDocument implements HistoricalSettingsDocument
 			}
 		}
 
-		$enabled = $this->get_settings( 'enableGenerateForOldOrder' ) ?? false;
+		$order_timestamp = $this->order->get_date_created();
 
-		if ( $enabled ) {
-			$install_timestamp = $this->db->get_install_timestamp();
-			$order_timestamp   = $this->order->get_date_created();
-
-			if ( ! $order_timestamp ) {
-				return true;
-			}
-
-			$order_timestamp = $order_timestamp->getTimestamp();
-
-			return $order_timestamp > $install_timestamp;
+		if ( ! $order_timestamp ) {
+			return true;
 		}
 
-		return true;
+		$install_timestamp = $this->db->get_install_timestamp();
+
+		if ( $order_timestamp->getTimestamp() > $install_timestamp ) {
+			return true;
+		}
+
+		return (bool) ( $this->get_settings( 'enableGenerateForOldOrder' ) ?? false );
 	}
 
 	/** Get the primary invoice PDF email attachment.

@@ -11,7 +11,6 @@ namespace WINV_Vendor\setasign\Fpdi\PdfParser\Filter;
 
 /**
  * Exception for Ascii85 filter class
- * @internal
  */
 class Ascii85Exception extends FilterException
 {

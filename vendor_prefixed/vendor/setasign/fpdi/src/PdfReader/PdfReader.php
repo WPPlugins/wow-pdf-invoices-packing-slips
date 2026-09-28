@@ -21,7 +21,6 @@ use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfType;
 use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfTypeException;
 /**
  * A PDF reader class
- * @internal
  */
 class PdfReader
 {
@@ -117,7 +116,7 @@ class PdfReader
         $page = $this->pages[$pageNumber - 1];
         if ($page instanceof PdfIndirectObjectReference) {
             $alreadyReadKids = [];
-            $readPages = function ($kids) use(&$readPages, &$alreadyReadKids) {
+            $readPages = function ($kids) use (&$readPages, &$alreadyReadKids) {
                 $kids = PdfArray::ensure($kids);
                 /** @noinspection LoopWhichDoesNotLoopInspection */
                 foreach ($kids->value as $reference) {
@@ -174,7 +173,7 @@ class PdfReader
         }
         $expectedPageCount = $this->getPageCount();
         $alreadyReadKids = [];
-        $readPages = function ($kids, $count) use(&$readPages, &$alreadyReadKids, $readAll, $expectedPageCount) {
+        $readPages = function ($kids, $count) use (&$readPages, &$alreadyReadKids, $readAll, $expectedPageCount) {
             $kids = PdfArray::ensure($kids);
             $isLeaf = $count->value === \count($kids->value);
             foreach ($kids->value as $reference) {
@@ -195,7 +194,7 @@ class PdfReader
                     $this->pages[] = $object;
                 }
                 // stop if all pages are read - faulty documents exists with additional entries with invalid data.
-                if (\count($this->pages) === $expectedPageCount) {
+                if (count($this->pages) === $expectedPageCount) {
                     break;
                 }
             }

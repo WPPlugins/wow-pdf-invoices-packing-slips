@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\Mpdf\Output;
 
-/** @internal */
 class Destination
 {
     const FILE = 'F';

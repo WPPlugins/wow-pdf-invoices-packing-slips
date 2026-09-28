@@ -4,7 +4,6 @@ namespace WINV_Vendor\DeepCopy\Matcher;
 
 /**
  * @final
- * @internal
  */
 class PropertyMatcher implements Matcher
 {

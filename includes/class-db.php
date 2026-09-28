@@ -4,6 +4,7 @@ namespace WINV\Includes;
 
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Documents\SequentialIdGenerator;
+use WINV\Includes\Utils\Sanitizer;
 use WINV\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
@@ -139,6 +140,9 @@ class DB {
 	 * @return bool
 	 */
 	public function update_data( $_data ) {
+		// Defense in depth: sanitize regardless of caller (REST callback already
+		// sanitizes, but the persistence layer must never trust its input).
+		$_data         = Sanitizer::sanitize_document_data( $_data );
 		$existing_data = $this->get_data();
 
 		$doc_data   = $_data['data'] ?? array();
@@ -224,7 +228,8 @@ class DB {
 	 * @return void
 	 */
 	public function update_settings( $new_settings ) {
-		$args = wp_parse_args( $new_settings, self::get_settings() );
+		$new_settings = Sanitizer::sanitize_settings( $new_settings );
+		$args         = wp_parse_args( $new_settings, self::get_settings() );
 
 		update_option( self::SETTINGS_KEY, $args, true );
 	}

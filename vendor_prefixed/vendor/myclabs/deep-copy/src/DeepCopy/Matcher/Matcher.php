@@ -2,7 +2,6 @@
 
 namespace WINV_Vendor\DeepCopy\Matcher;
 
-/** @internal */
 interface Matcher
 {
     /**
