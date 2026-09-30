@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.3\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-28T11:59:54+00:00\n"
+"POT-Creation-Date: 2026-09-30T02:38:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -2204,14 +2204,6 @@ msgstr ""
 
 #: assets/js/winv-backend.js:1
 msgid "Go beyond basic invoices with powerful tools for fulfillment, refunds, payments, taxes, and information."
-msgstr ""
-
-#: assets/js/winv-backend.js:1
-msgid "440+ Trustpilot Reviews"
-msgstr ""
-
-#: assets/js/winv-backend.js:1
-msgid "Real feedback from WPXPO customers"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
