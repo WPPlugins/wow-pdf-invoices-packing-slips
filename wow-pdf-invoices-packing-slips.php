@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WowInvoice - PDF Invoices & Packing Slips for WooCommerce
  * Description: Auto-generate WooCommerce PDF invoices, packing slips, and delivery notes, and send invoices by email.
- * Version:     1.1.4
+ * Version:     1.1.5
  * Author:      WPXPO
  * Author URI:  https://www.wpxpo.com/about
  * Requires Plugins: woocommerce
@@ -19,7 +19,7 @@ use WINV\Includes\Init;
 defined( 'ABSPATH' ) || exit;
 
 // Define Vars.
-define( 'WINV_VER', '1.1.4' );
+define( 'WINV_VER', '1.1.5' );
 define( 'WINV_URL', plugin_dir_url( __FILE__ ) );
 define( 'WINV_BASE', plugin_basename( __FILE__ ) );
 define( 'WINV_PATH', plugin_dir_path( __FILE__ ) );

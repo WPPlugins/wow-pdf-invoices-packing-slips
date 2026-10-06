@@ -22,6 +22,9 @@ class Options {
 		add_action( 'admin_menu', array( $this, 'register_wc_submenu' ), 60 );
 		// Reorder Woo submenu to appear right after Settings.
 		add_action( 'admin_menu', array( $this, 'reorder_wc_submenu' ), 100 );
+		// Strip unrelated admin notices on the WowInvoice dashboard. Runs just before
+		// admin_notices renders, so every registered notice callback is already present.
+		add_action( 'in_admin_header', array( __CLASS__, 'remove_all_notices' ) );
 	}
 
 	/**
@@ -91,5 +94,20 @@ class Options {
 	 */
 	public static function tab_page_content() {
 		echo wp_kses( '<div id="winv-dashboard-wrap"></div>', apply_filters( 'winv_get_allowed_html_tags', array() ) );
+	}
+
+
+	/**
+	 * Remove All Notification From Menu Page
+	 *
+	 * @return void
+	 */
+	public static function remove_all_notices() {
+		$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash($_GET['page']) ) : ''; // phpcs:ignore
+		if ( 'winv-dashboard' === $page ) {
+			remove_all_actions( 'admin_notices' );
+			remove_all_actions( 'all_admin_notices' );
+			remove_all_actions( 'in_admin_header' );
+		}
 	}
 }

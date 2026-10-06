@@ -13,7 +13,7 @@ use WINV\Includes\Documents\DocumentVerification;
 use WINV\Includes\Frontend\FrontendDownload;
 use WINV\Includes\Integrations\DocumentNotificationManager;
 use WINV\Includes\Utils\Options;
-use WINV\Includes\Utils\Notice;
+use WINV\Includes\Admin\Notice\Notice;
 use WINV\Includes\Utils\Hooks;
 use WINV\Includes\Integrations\EmailAttachments;
 use WINV\Includes\Integrations\EmailDownloadButton;
@@ -74,6 +74,7 @@ class Init {
 		if ( is_admin() ) {
 			new PluginActions();
 			new Options();
+			new Notice();
 			new OrderEditWidget();
 			new OrderList();
 			add_action( 'admin_init', array( $this, 'maybe_redirect_to_onboarding' ) );
@@ -234,6 +235,7 @@ class Init {
 					'nextNumbers'                 => DocumentService::get_preview_next_number(),
 					'productPlaceholderImageLink' => wc_placeholder_img_src(),
 					'vatPlugins'                  => apply_filters( 'winv_vat_plugins', array() ),
+					'helloBar'                    => Xpo::get_transient_without_cache( 'winv_helloBar_flash_sale_2026_oct' ),
 				)
 			)
 		);

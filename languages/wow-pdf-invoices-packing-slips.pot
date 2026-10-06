@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.4\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-30T02:38:30+00:00\n"
+"POT-Creation-Date: 2026-10-06T11:12:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -39,9 +39,9 @@ msgid "An error occurred while regenerating the document. Please try again."
 msgstr ""
 
 #: includes/admin/class-order-edit-widget.php:82
-#: includes/utils/class-options.php:38
-#: includes/utils/class-options.php:39
-#: assets/js/winv-backend.js:1
+#: includes/utils/class-options.php:41
+#: includes/utils/class-options.php:42
+#: assets/js/winv-backend.js:2
 msgid "WowInvoice"
 msgstr ""
 
@@ -108,6 +108,52 @@ msgstr ""
 #. translators: %s document type, e.g. Invoice, Packing Slip.
 #: includes/admin/class-order-list.php:403
 msgid "Download %s PDF"
+msgstr ""
+
+#: includes/admin/notice/class-campaigns.php:59
+msgid "Summer Sale - Up to 50% OFF"
+msgstr ""
+
+#: includes/admin/notice/class-campaigns.php:65
+msgid "Up to 60% Off"
+msgstr ""
+
+#: includes/admin/notice/class-campaigns.php:82
+msgid "New Year Offer!"
+msgstr ""
+
+#: includes/admin/notice/class-campaigns.php:123
+#: assets/js/winv-backend.js:1
+msgid "Flash Sale:"
+msgstr ""
+
+#. translators: %s: discount percentage
+#: includes/admin/notice/class-campaigns.php:125
+msgid "Enjoy up to %s on WowInvoice Pro."
+msgstr ""
+
+#: includes/admin/notice/class-campaigns.php:129
+#: assets/js/winv-backend.js:1
+msgid "Upgrade Now"
+msgstr ""
+
+#: includes/admin/notice/class-notice.php:162
+msgid "Hello Bar Action performed"
+msgstr ""
+
+#: includes/admin/notice/class-promo-links.php:50
+#: includes/admin/notice/class-promo-links.php:186
+#: includes/utils/class-plugin-actions.php:36
+#: assets/js/winv-backend.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/admin/notice/types/class-content-notice.php:38
+msgid "Upgrade Now!"
+msgstr ""
+
+#: includes/admin/notice/views/banner.php:32
+msgid "Close Banner"
 msgstr ""
 
 #: includes/class-ajax.php:57
@@ -219,7 +265,7 @@ msgstr ""
 
 #: includes/class-ajax.php:307
 #: includes/class-ajax.php:394
-#: includes/class-init.php:148
+#: includes/class-init.php:149
 msgid "No invoices available for selected orders."
 msgstr ""
 
@@ -244,122 +290,122 @@ msgstr ""
 msgid "Combined print document not found."
 msgstr ""
 
-#: includes/class-init.php:131
+#: includes/class-init.php:132
 msgid "Bulk Print Invoices"
 msgstr ""
 
-#: includes/class-init.php:132
+#: includes/class-init.php:133
 msgid "Preparing print jobs..."
 msgstr ""
 
 #. translators: 1: current print job number, 2: total number of print jobs
-#: includes/class-init.php:134
+#: includes/class-init.php:135
 msgid "Printing %1$d of %2$d..."
 msgstr ""
 
-#: includes/class-init.php:135
+#: includes/class-init.php:136
 msgid "Print jobs sent. You can close this dialog."
 msgstr ""
 
-#: includes/class-init.php:136
+#: includes/class-init.php:137
 msgid "Printing cancelled."
 msgstr ""
 
-#: includes/class-init.php:137
+#: includes/class-init.php:138
 msgid "Bulk print failed:"
 msgstr ""
 
-#: includes/class-init.php:138
+#: includes/class-init.php:139
 msgid "Close"
 msgstr ""
 
-#: includes/class-init.php:139
+#: includes/class-init.php:140
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-init.php:140
+#: includes/class-init.php:141
 msgid "Print Current PDF"
 msgstr ""
 
-#: includes/class-init.php:141
+#: includes/class-init.php:142
 msgid "Next PDF"
 msgstr ""
 
-#: includes/class-init.php:142
+#: includes/class-init.php:143
 msgid "Finish"
 msgstr ""
 
-#: includes/class-init.php:143
+#: includes/class-init.php:144
 msgid "Starting..."
 msgstr ""
 
 #. translators: 1: current PDF number, 2: total number of PDFs
-#: includes/class-init.php:145
+#: includes/class-init.php:146
 msgid "PDF %1$d of %2$d is ready. Print it, then continue to the next PDF."
 msgstr ""
 
-#: includes/class-init.php:146
+#: includes/class-init.php:147
 msgid "Could not prepare print jobs."
 msgstr ""
 
-#: includes/class-init.php:147
+#: includes/class-init.php:148
 msgid "Please select at least one order to print."
 msgstr ""
 
-#: includes/class-init.php:149
+#: includes/class-init.php:150
 msgid "Iframe load timeout."
 msgstr ""
 
-#: includes/class-init.php:150
+#: includes/class-init.php:151
 msgid "Iframe load failed."
 msgstr ""
 
-#: includes/class-init.php:151
+#: includes/class-init.php:152
 msgid "PDF request failed."
 msgstr ""
 
-#: includes/class-init.php:152
+#: includes/class-init.php:153
 msgid "PDF request returned an empty file."
 msgstr ""
 
 #. translators: 1: number of selected orders
-#: includes/class-init.php:154
+#: includes/class-init.php:155
 msgid "%1$d selected"
 msgstr ""
 
 #. translators: 1: number of print jobs ready
-#: includes/class-init.php:156
+#: includes/class-init.php:157
 msgid "%1$d print jobs ready"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs, 3: number of selected orders
-#: includes/class-init.php:158
+#: includes/class-init.php:159
 msgid "%1$d/%2$d completed - %3$d selected"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs
-#: includes/class-init.php:160
+#: includes/class-init.php:161
 msgid "%1$d/%2$d completed"
 msgstr ""
 
-#: includes/class-init.php:161
+#: includes/class-init.php:162
 msgid "Choose print layout options."
 msgstr ""
 
-#: includes/class-init.php:162
-#: assets/js/winv-backend.js:30
+#: includes/class-init.php:163
+#: assets/js/winv-backend.js:31
 msgid "Multiple documents in one page"
 msgstr ""
 
-#: includes/class-init.php:163
-#: assets/js/winv-backend.js:30
+#: includes/class-init.php:164
+#: assets/js/winv-backend.js:31
 msgid "Documents per row"
 msgstr ""
 
-#: includes/class-init.php:164
-#: assets/js/winv-backend.js:1
+#: includes/class-init.php:165
+#: assets/js/winv-backend.js:2
 msgid "Continue"
 msgstr ""
 
@@ -369,21 +415,21 @@ msgstr ""
 
 #: includes/documents/class-document-registry.php:37
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
 #: assets/js/winv-backend.js:15
+#: assets/js/winv-backend.js:16
 msgid "Invoice"
 msgstr ""
 
 #: includes/documents/class-document-registry.php:45
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
 msgid "Packing Slip"
 msgstr ""
 
 #: includes/documents/class-document-registry.php:54
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Delivery Note"
 msgstr ""
 
@@ -693,12 +739,12 @@ msgid "Multisite"
 msgstr ""
 
 #: includes/rest/class-status-rest.php:208
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Yes"
 msgstr ""
 
 #: includes/rest/class-status-rest.php:208
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "No"
 msgstr ""
 
@@ -895,44 +941,44 @@ msgid "Balance Due"
 msgstr ""
 
 #: includes/templates/class-template-data-preparer.php:236
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "VAT / Tax ID"
 msgstr ""
 
 #: includes/templates/class-template-data-preparer.php:237
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:15
 msgid "VAT Number"
 msgstr ""
 
 #: includes/templates/class-template-data-preparer.php:365
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Tax"
 msgstr ""
 
 #: includes/templates/class-template-data-preparer.php:390
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
 msgid "Address"
 msgstr ""
 
 #: includes/templates/class-template-data-preparer.php:414
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
 msgid "Phone"
 msgstr ""
 
 #: includes/templates/class-template-data-preparer.php:420
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
 msgid "Email"
 msgstr ""
 
@@ -950,29 +996,29 @@ msgstr ""
 
 #: includes/templates/raw/class-dn1.php:149
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:12
+#: assets/js/winv-backend.js:13
 msgid "From"
 msgstr ""
 
 #: includes/templates/raw/class-inv1.php:37
 #: includes/templates/raw/class-ps1.php:35
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
+#: assets/js/winv-backend.js:30
 msgid "Payment Method"
 msgstr ""
 
 #: includes/templates/raw/class-inv1.php:41
 #: includes/templates/raw/class-ps1.php:39
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Terms & Conditions"
 msgstr ""
 
 #: includes/utils/class-order-helper.php:208
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Customer"
 msgstr ""
 
@@ -996,11 +1042,6 @@ msgstr ""
 
 #: includes/utils/class-order-helper.php:804
 msgid "Unknown customer"
-msgstr ""
-
-#: includes/utils/class-plugin-actions.php:36
-#: assets/js/winv-backend.js:1
-msgid "Upgrade to Pro"
 msgstr ""
 
 #: includes/utils/class-plugin-actions.php:55
@@ -1034,21 +1075,21 @@ msgid "Order Date"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
 msgid "Shipping Address"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
 msgid "Billing Address"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Description"
 msgstr ""
 
@@ -1077,7 +1118,7 @@ msgid "Tax/VAT"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Shipping"
 msgstr ""
 
@@ -1090,7 +1131,8 @@ msgid "Issue Date"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:11
 msgid "Credit Note"
 msgstr ""
 
@@ -1099,7 +1141,7 @@ msgid "Credit Qty"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Tax Credit"
 msgstr ""
 
@@ -1124,7 +1166,8 @@ msgid "Tax credit"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Picklist"
 msgstr ""
 
@@ -1133,7 +1176,7 @@ msgid "Total Items"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer Information"
 msgstr ""
 
@@ -1142,7 +1185,7 @@ msgid "Price"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Weight"
 msgstr ""
 
@@ -1155,7 +1198,7 @@ msgid "To"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Packaging Details"
 msgstr ""
 
@@ -1164,7 +1207,7 @@ msgid "Total Weight"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order Amount"
 msgstr ""
 
@@ -1185,6 +1228,7 @@ msgid "Include essential order and product details for easy and accurate packing
 msgstr ""
 
 #: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Delivery Notes"
 msgstr ""
 
@@ -1197,7 +1241,8 @@ msgid "Provide customers with essential order details included with their delive
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Shipping Label"
 msgstr ""
 
@@ -1414,7 +1459,7 @@ msgid "Download Document"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Fixed URL"
 msgstr ""
 
@@ -1439,7 +1484,7 @@ msgid "Pending payment"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Processing"
 msgstr ""
 
@@ -1448,17 +1493,17 @@ msgid "On hold"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Completed"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Cancelled"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Failed"
 msgstr ""
 
@@ -1487,7 +1532,7 @@ msgid "WowInvoice (Custom Checkout Field)"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Other"
 msgstr ""
 
@@ -1532,7 +1577,8 @@ msgid "Overview"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:31
 msgid "Bulk Export"
 msgstr ""
 
@@ -1569,22 +1615,27 @@ msgid "Request a Feature"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Access to All Templates"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Full Customization Freedom"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Bulk Invoice Import"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Attach Additional Files"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Priority Support and Feature Request"
 msgstr ""
 
@@ -1701,7 +1752,6 @@ msgid "Add New"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
 msgid "Save"
 msgstr ""
 
@@ -1786,11 +1836,36 @@ msgid "Close video popup"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "Help & Docs"
+msgid "Enjoy up to 60% OFF on WowInvoice Pro."
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "Tutorial"
+msgid "Close notification"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:31
+msgid "Get Support"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Getting Started Guide"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Join Community"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Youtube Tutorials"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "What's New"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Help"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
@@ -1858,10 +1933,6 @@ msgid "Choose a upgrade plan"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "Upgrade Now"
-msgstr ""
-
-#: assets/js/winv-backend.js:1
 msgid "Failed to fetch license data"
 msgstr ""
 
@@ -1874,2280 +1945,2313 @@ msgid "Manage License"
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "Hello Demo Admin,"
+msgid "Admin"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#. translators: %s: admin display name
+#: assets/js/winv-backend.js:2
+msgid "Hello %s,"
+msgstr ""
+
+#: assets/js/winv-backend.js:2
 msgid "Welcome to"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Create and manage essential WooCommerce order documents."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Let's set up your first Document in a few simple steps."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "1 of 2"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "This feature is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Get Started"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "It only takes a few minutes."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "You can update your document settings anytime from the configuration panel."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Which document do you want to set up first?"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Choose a document to set up first. You can configure other document types later."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "2 of 2"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Recommended"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Please Wait…"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Select a document type above to continue. Prefer to set it up yourself?"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Skip Onboarding"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Your <strong>WowInvoice</strong> license has expired. Renew your license to receive updates and support."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "WowCommerce Community"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Share your thoughts & feedbacks with the community and stay up to date on our latest updates."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Join the Community"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "WowInvoice Pro"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Get access to all premium features now:"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Invoices"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Packing Slips"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Shipping Labels"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Credit Notes"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Picklists"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Unable to load document download insights right now."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Total Downloads/Prints"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Configured"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Not Configured"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Get Pro Plugin"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Configure"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Quick Tips"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Automate Branded Documents Generation to Simplify Your Order Flow"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "More Documents Available in the Pro Plugin"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Ready to Get More From WowInvoice?"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Give your WooCommerce store a more complete, professional order-document workflow with WowInvoice Pro."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Upgrade WowInvoice Pro"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "14-Day Money-Back Guarantee · Cancel Anytime"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Do I need to rebuild my existing invoice setup after upgrading?"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "No. Your existing invoice settings will remain available after upgrading, so you can continue using your current setup while accessing the additional Pro capabilities."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "What kind of support do I get with WowInvoice Pro?"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Pro users get premium support from the WowInvoice team to help with setup, configuration, and troubleshooting whenever you need assistance."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Can I get a refund if WowInvoice Pro isn't right for my store?"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Yes. WowInvoice Pro comes with a 14-day money-back guarantee, so you can try Pro with confidence."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Can I use my WowInvoice license on multiple websites?"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Yes. WowInvoice Pro offers different license options, allowing you to choose a plan based on the number of websites you need to use it on."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Have questions about upgrading? Find the answers about WowInvoice Pro here."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Switch to the Pro version and unlock limitless possibilities."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Create shipping labels directly from your WooCommerce orders to make fulfillment faster and more organized."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "EU & Other VAT Support"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Add all VAT details to your documents to meet tax and invoicing requirements across different regions."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Generate credit notes for refunds, returns, and other adjustments."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Partial Payment"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Display partial payment information on invoices so customers can clearly see what has been paid and what remains."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Create clear picklists that help your fulfillment team quickly identify the products needed for each order."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Order Meta"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Add custom order information to your documents when standard order details aren’t enough."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Export multiple invoices and documents at once, saving time when processing large numbers of orders."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Billing Address Meta"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Include additional billing address information from your WooCommerce orders in your documents."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Attach Additional Files to Email"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Attach additional files to emails so customers receive all the documents they need with their order."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Shipping Address Meta"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Add extra shipping details and important delivery information to your generated documents."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Product Meta"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Display additional product information on invoices and other documents."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Barcode"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Add barcodes to your documents for easier product and order identification, tracking, scanning, and management."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Item's Tax Amount"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Display the specific tax amount applied to each product or order item accurately."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "QR Code"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Add QR codes to invoices and other documents for quick access to relevant information."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Terms & Conditions Note"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Add terms, conditions, policies, or other important notes clearly to your documents."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Payment Receipt Watermark"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Add a payment receipt watermark to clearly indicate when an invoice or document has been paid."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Everything You Need for Complete Order Documents"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Go beyond basic invoices with powerful tools for fulfillment, refunds, payments, taxes, and information."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
+msgid "5 Star Reviews"
+msgstr ""
+
+#: assets/js/winv-backend.js:2
+msgid "Loved by WooCommerce store owners."
+msgstr ""
+
+#: assets/js/winv-backend.js:2
 msgid "14-Day Money-Back Guarantee"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Try WowInvoice Pro with confidence"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Premium Support"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Get help from experts whenever you need it"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Don't Stop at Invoices - Get Every Order Document You Need!"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "With WowInvoice Pro, create professional invoices, shipping labels, credit notes, picklists, and more to streamline your WooCommerce order workflow."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Germanized for WooCommerce"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "EU/UK VAT Validation"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "EU VAT Assistant"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "European VAT Compliance Assistant"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "YITH EU VAT, OSS & IOSS"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "WowInvoice Custom Checkout Field"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "EU VAT Support"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Automatically bring VAT numbers and Tax IDs from supported WooCommerce VAT plugins into your invoices."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Generate shipping labels directly from your orders to simplify fulfillment and get packages ready to ship faster."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Create professional credit notes for refunds, returns, and order adjustments."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Create clear picklists that help your fulfillment team quickly gather and prepare items for each order."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Reasons to Upgrade to WowInvoice Pro"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Unlock powerful tools for fulfillment, tax management, refunds, and bulk document processing - all beyond basic invoices."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Another Fantastic Plugin from the WOW Team"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Another great plugin from the WOW team! The interface is clean, user-friendly, and makes managing invoices and packing slips very easy. Everything works smoothly and the layout looks professional right out of the box. What impresses me the most…"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Excellent WooCommerce Solution"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "WowInvoice has simplified our WooCommerce documentation workflow considerably. Generating invoices, packing slips, and other documents is quick and convenient."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Simple, Reliable, and Highly Customizable"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "I've been using this plugin on one of my WooCommerce stores, and it works great. It's easy to set up, includes all customization options I needed, and generates professional PDF invoices without any hassle. Highly recommended!"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Simple, professional and reliable"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "WowInvoice has made invoice management much easier for my woocommerce store. I can now create clean, professional invoices and order documents automatically without wasting time on manual work. Highly recommended."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Top Notch Support!"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "The support team is awesome, they responded instantly and stayed with me till the issue was completely resolved. They really go above and beyond. Highly recommended!"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Excellent plugin, reliable and capable Support-team"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "I don't often write reviews, but I am making this exception, because this team has earned my time and attention. I wasn't at all satisfied with the previous invoice plugin I was using, it had many limitations even though I was using the PRO version…"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Great Feedback from Happy Users"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "See what our happy users have to say about their experience with WowInvoice."
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Pass"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Warn"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Error"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Info"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:15
 msgid "Title"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Status"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Details"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Loading live diagnostics…"
 msgstr ""
 
-#: assets/js/winv-backend.js:1
+#: assets/js/winv-backend.js:2
 msgid "Live Diagnostics Snapshot"
 msgstr ""
 
 #. translators: %s: ISO timestamp.
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Generated at %s."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Capture a fresh snapshot before sending it to support."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Refresh Status"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Copy Report"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Shareable Report"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Copy and send this report to support when diagnosing PDF or environment issues."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Date Format"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Example:"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Time Format"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Extended currency symbol support"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Enable this if your currency symbol is not displaying correctly."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Enable Font Subsetting"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Enabling font subsetting reduces PDF size by embedding only the characters that are actually used."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "RTL Support"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Enable support for right-to-left (RTL) languages such as Arabic and Hebrew."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Enable Debug Mode"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Preview documents before printing"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Updating Settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Update Settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Settings updated successfully"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Failed to update settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Could not load the current diagnostics snapshot."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Status report copied to clipboard"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "General Settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "useBuilderOptions must be used within a BuilderOptionProvider"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Error fetching builder options"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Error fetching metadata values."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Numbering Strategy"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Order Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "You can use shortcodes to include dynamic data in the prefix or suffix. For example, use [order_Y] to include the current year of Order date."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Prefix"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Suffix"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Minimum Length"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "View Available Shortcodes"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Available Shortcodes"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Shortcode"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Example"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Action"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Copied"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Copy shortcode"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "Dynamic value."
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "order date"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "document date"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "day-month-full year"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "day/month/short year"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "day of the month"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "short weekday name"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "month number"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "short month name"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "short year"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "full year"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "full month name"
 msgstr ""
 
-#: assets/js/winv-backend.js:2
+#: assets/js/winv-backend.js:3
 msgid "day of the month with suffix"
 msgstr ""
 
 #. translators: 1: date source, 2: date format description.
-#: assets/js/winv-backend.js:5
+#: assets/js/winv-backend.js:6
 msgid "Adds the %1$s as %2$s."
 msgstr ""
 
-#: assets/js/winv-backend.js:5
+#: assets/js/winv-backend.js:6
 msgid "the selected date format"
 msgstr ""
 
-#: assets/js/winv-backend.js:5
+#: assets/js/winv-backend.js:6
 msgid "Next Number Preview"
 msgstr ""
 
 #. translators: %d Minimum number
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Starting number must be bigger than %d."
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Next Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Use this file"
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Email Attachments"
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Email Attachments is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Additional email attachments"
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Add another file"
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Select a file"
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Clear all"
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "No additional files selected."
 msgstr ""
 
-#: assets/js/winv-backend.js:8
+#: assets/js/winv-backend.js:9
 msgid "Remove"
 msgstr ""
 
 #. translators: %d Number of remaining files that can be attached.
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "Attach up to 3 files from the media library to credit note emails. %d slot(s) remaining."
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "Select files to attach to credit note emails"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "Show Logo"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "Logo Size"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "Default (WooCommerce order)"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "Name Ascending"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "Name Descending"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "SKU Ascending"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
+#: assets/js/winv-backend.js:11
 msgid "SKU Descending"
 msgstr ""
 
-#: assets/js/winv-backend.js:10
-#: assets/js/winv-backend.js:12
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:13
+#: assets/js/winv-backend.js:15
 msgid "Loading metadata…"
 msgstr ""
 
 #. translators: %s: document label.
-#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:12
 msgid "Send %s notification email"
 msgstr ""
 
-#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:12
 msgid "Notification order statuses"
 msgstr ""
 
-#: assets/js/winv-backend.js:11
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:12
+#: assets/js/winv-backend.js:15
 msgid "Select order statuses"
 msgstr ""
 
-#: assets/js/winv-backend.js:11
+#: assets/js/winv-backend.js:12
 msgid "Notification email recipients"
 msgstr ""
 
 #. translators: %s: document label.
-#: assets/js/winv-backend.js:12
+#: assets/js/winv-backend.js:13
 msgid "Edit %s notification email template."
 msgstr ""
 
 #. translators: %d Number of remaining files that can be attached.
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Attach up to 3 files from the media library to invoice emails. %d slot(s) remaining."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select files to attach to invoice emails"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "UBL 2.1"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "PEPPOL BIS 3.0"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "CIUS-AT"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "CIUS-IT"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "CIUS-NL"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "CIUS-ES"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "CIUS-RO"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Layout Settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Layout Size"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Font Size Multiplier"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Automation"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Automate invoice creation"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:15
+#: assets/js/winv-backend.js:31
 msgid "Select order status"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Email Settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Attach PDF Invoices to Emails"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select email types"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show print button in order emails"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Adds a print button below the order table in WooCommerce customer emails. Works for guest and logged-in customers."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Print button label in emails"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Download/Print"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Allow customers to download invoice"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Download button label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer download order statuses"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice Number Format"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Use order numbers or configure custom invoice number generation."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice Prefix"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice Suffix"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Available Shortcodes for Order/Invoice Date"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice Number Length"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Set a minimum invoice number length. Zeros will be added to fill the remaining characters for a professional format."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Set a starting number for the next invoice."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Auto Reset Invoice Numbers Annually"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select a month; the invoice number will reset on the first day of that month each year."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer VAT/Tax Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer VAT/Tax Number is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Customer VAT/Tax Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Customer VAT/Tax Number on the invoice."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer VAT/Tax Number Placement on Invoice"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer VAT/Tax Number Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Source of Customer VAT/Tax Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Checkout Field label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Make checkout field required"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order Meta Key"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enter the order meta key where the VAT/Tax ID is stored."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Partial Payment is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enable partial payment"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Deposit payment label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Final payment label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Balance due label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Advanced"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Generate invoices for old orders"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enable this option to generate invoices for orders placed before WowInvoice was installed."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Generate invoices for orders with no cost"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enable this option to generate invoices for zero-dollar (free) orders."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Always use most current settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "When enabled, the document will always use the latest settings (such as footer text, document name, etc.) instead of historical settings."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Caution: If you change your company name or address in the future, previously generated documents will also be affected."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Header & Logo"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Header Text"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Brand Color"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Date, Numbering & Identification"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Date"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Order Date"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order Date Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Invoice Date"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice Date Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "ID"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Order Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order Number Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Invoice Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Invoice Number Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Other Information"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Payment Method Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order Meta is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select order meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Billing & Shipping Address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Billing address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Billing Address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "VAT/Tax ID"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "VAT/Tax ID is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Billing Address Meta is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Billing address meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select billing address meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Shipping address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Shipping Address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Shipping Address Meta is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Shipping address meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select shipping address meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Labels"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Address Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Email Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Phone Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "VAT/Tax ID Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Product Table"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Columns"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Description Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Quantity Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Total Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Product Image"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Product SKU"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "SKU Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show discount"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Discount Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show item price exclude tax"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Amount Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show item price after discount"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "After Discount Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Item's Total Tax"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Item's Total Tax is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show item's total tax"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Tax Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Item's Tax Amount is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show item's tax amount"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Tax Amount Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Others"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Product Sorting"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Product Meta is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Product metadata"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select product metadata"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show free line items"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enabling this will show items with a zero price (free items)"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Totals & Financial Breakdown"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Totals"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order subtotal"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Subtotal Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order discount"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order TAX/VAT"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Tax/VAT Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Total Amount"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Other Settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Bar Code"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Bar Code is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "QR Code is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order QR code"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "QR Code Type"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order note"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order Note Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Terms & Conditions is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Terms & Conditions Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Terms & Conditions Note Text"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Payment Received Watermark"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enable Watermark"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark Text"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark Size"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Top"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Left"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark Opacity"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark Angle"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark Border Radius"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Watermark Color"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "UBL"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enable UBL / XML output"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enabling this option will generate a UBL invoice."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "UBL Format"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Attach UBL XML With Email"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Embed PDF invoice inside the XML"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enabling this will embed the PDF invoice inside the XML file, so both formats are included together."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Supplier Identifiers"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Supplier Endpoint ID"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Endpoint Scheme"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Legal Entity ID"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Legal Entity Scheme"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Automate credit note creation"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Creates credit notes for selected order statuses, if the order has any refunds"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Attach credit note PDF With Email"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Download Settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Allow customers to download credit note"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Customer VAT/Tax Number on the Credit Note."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer VAT/Tax Number Placement on Credit Note"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Note Number Format"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Use order numbers or configure custom credit note number generation"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Note Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Note Prefix"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Note Suffix"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Available Shortcodes for Order/Credit Note Date"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Note Number Length"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Set a starting number for the next credit note."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Credit Note Date"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Note Date Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Note Number Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Credit Qty Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Total Credit Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Tax Credit is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Tax Credit"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Tax Credit Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Product Credits Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Fee Credit Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Net Credit Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Automate packing slip creation"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Attach packing slip PDF With Email"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Allow customers to download packing slip"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Date & Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "From Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Product Total"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Total Items"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Total Items Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Customer Information"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "VAT/Tax ID Label is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer Meta"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer Meta is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customer meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select customer meta fields"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Product Price"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Price Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Product Weight"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Weight Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show Product Dimensions"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Dimensions Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Custom Width"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Inches"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Custom Height"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Email Notifications"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Total Weight Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Order Amount Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "From & To Address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "To Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Handling Icon"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Handling Icon Type"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Handling Icon Title"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Handling Icon Subtitle"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Show financial information"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Signature Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "No template selected or available."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Loading preview order…"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "No refund found"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "This order doesn't have any refund, so a credit note can't be previewed for it."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:15
+#: assets/js/winv-backend.js:21
 msgid "Back"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Published"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Publishing this document type is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
-msgid "Saved"
+#: assets/js/winv-backend.js:15
+msgid "Saved as draft"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
+msgid "Save as draft"
+msgstr ""
+
+#: assets/js/winv-backend.js:15
+msgid "Updated"
+msgstr ""
+
+#: assets/js/winv-backend.js:15
+msgid "Update"
+msgstr ""
+
+#: assets/js/winv-backend.js:15
+msgid "Publish"
+msgstr ""
+
+#: assets/js/winv-backend.js:15
+msgid "More options"
+msgstr ""
+
+#: assets/js/winv-backend.js:15
+msgid "Move to draft"
+msgstr ""
+
+#: assets/js/winv-backend.js:15
 msgid "Last order"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Demo Order"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Search for an order"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Search by order ID, name, or email"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Searching orders…"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Search results"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "No matching orders found."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select an order to live preview"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Live Preview"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Got it"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Uploaded logo"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Change Logo"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Upload Logo"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Recommended Size 150*150"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Clear"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Select logo"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Use this image"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Store Identity"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Shop Name"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Enter Name"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Company Tax Label"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Company Tax ID"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Phone Number"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Email Address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Logo"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Store Address"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Shop Address Line"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Shop Address Line 2"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Country"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "State"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "City"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Postcode / ZIP"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Additional Information"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Footer"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Footer is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Add Footer"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Global Setting"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Store Information"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Customization"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Change Template"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Coming Soon"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Available in pro plugin"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Selected"
 msgstr ""
 
-#: assets/js/winv-backend.js:14
+#: assets/js/winv-backend.js:15
 msgid "Adjust the layout, choose when notification emails are sent, and set who should receive them."
 msgstr ""
 
 #. translators: %s: document type, e.g. "invoices"
-#: assets/js/winv-backend.js:15
+#: assets/js/winv-backend.js:16
 msgid "Set how %s are generated, emailed, downloaded, and displayed, then customize the layout and design to match your store."
 msgstr ""
 
-#: assets/js/winv-backend.js:15
+#: assets/js/winv-backend.js:16
 msgid "Add your store information"
 msgstr ""
 
 #. translators: %s: document type, e.g. "invoice"
-#: assets/js/winv-backend.js:16
+#: assets/js/winv-backend.js:17
 msgid "Add your store name, contact details, address, tax information, and logo to personalize your %s."
 msgstr ""
 
 #. translators: %s: document type, e.g. "Invoice"
-#: assets/js/winv-backend.js:17
+#: assets/js/winv-backend.js:18
 msgid "Configure & Customize Your %s"
 msgstr ""
 
 #. translators: %s: document type, e.g. "invoice"
-#: assets/js/winv-backend.js:18
+#: assets/js/winv-backend.js:19
 msgid "Review your %s"
 msgstr ""
 
 #. translators: %s: document type, e.g. "invoice"
-#: assets/js/winv-backend.js:19
+#: assets/js/winv-backend.js:20
 msgid "Check how your %s looks with the current settings before you save or publish it."
 msgstr ""
 
 #. translators: %s: document type, e.g. "invoice"
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Save your %s settings"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Choose Draft to keep the invoice unpublished or Publish to make it live. Then click Save to apply your changes."
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Step {{current}} of {{total}}"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Next"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Done"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Queued"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Cancelling"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Downloaded"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
+#: assets/js/winv-backend.js:21
 msgid "Preparing"
 msgstr ""
 
-#: assets/js/winv-backend.js:20
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:21
+#: assets/js/winv-backend.js:31
 msgid "All payment methods"
 msgstr ""
 
 #. translators: 1: processed order count, 2: total order count.
-#: assets/js/winv-backend.js:23
+#: assets/js/winv-backend.js:24
 msgid "Processing %1$d of %2$d orders."
 msgstr ""
 
 #. translators: 1: processed order count, 2: failed order count.
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "%1$d processed · %2$d failed"
 msgstr ""
 
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "Bulk Export Job"
 msgstr ""
 
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "Export Progress"
 msgstr ""
 
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "Preparing the order list for export."
 msgstr ""
 
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "Cancel Export"
 msgstr ""
 
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "Download ZIP"
 msgstr ""
 
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "New Export"
 msgstr ""
 
-#: assets/js/winv-backend.js:26
+#: assets/js/winv-backend.js:27
 msgid "Export Summary"
 msgstr ""
 
 #. translators: %d: number of export errors.
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "View %d export errors"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Order ID"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Error Message"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
 #: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Document Type"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Generated PDFs"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Matched Orders"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Date Range"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Any date"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Statuses"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Any status"
 msgstr ""
 
-#: assets/js/winv-backend.js:29
+#: assets/js/winv-backend.js:30
 msgid "Customer Filter"
 msgstr ""
 
 #. translators: %d: number of selected customers.
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "%d customers selected"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "All customers"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Skip Free Orders"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Bulk export completed. Your download should be starting now."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Could not load the current bulk export state."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Could not load payment methods."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Could not load customers."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Bulk export cancelled."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Could not refresh the bulk export status."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Bulk export started."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Could not start the bulk export job."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Select a document type first."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Bulk export cancellation requested."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Could not cancel the bulk export job."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Bulk export cleared. You can start a new export now."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Could not reset the bulk export job."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "is available in the Pro plugin."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Loading bulk export tools…"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "(Pro)"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "(Not Configured)"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Select document type"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Date From"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Date To"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Select customers"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Order Status"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Order Payment Method"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Multiple documents on one page"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Export"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Confirm Action"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "This can’t be undone. Are you sure you want to continue?"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Confirm"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
-msgid "Get Support"
-msgstr ""
-
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Open Support Chat"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Thank You!"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Your message has been received. We will contact you soon on your email with a response. Stay connected and check mail!"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Message"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Submitting sends your name, email, message, optional attachment, and browser IP to WPXPO for support."
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Privacy"
 msgstr ""
 
-#: assets/js/winv-backend.js:30
+#: assets/js/winv-backend.js:31
 msgid "Terms"
 msgstr ""
