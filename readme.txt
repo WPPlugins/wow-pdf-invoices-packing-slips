@@ -4,7 +4,7 @@ Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, delivery n
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -220,6 +220,9 @@ Submitting the optional support form sends your entered name, email, message, fi
 Clicking a tutorial play button loads an embedded video from YouTube (Google). YouTube receives your IP, requested video ID, and browser metadata, and may use cookies under its policies. Viewing is optional and requires no account in this plugin. [Terms](https://www.youtube.com/t/terms) and [Privacy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.1.6 - 6 Oct 2026 =
+- Fix: Performance improvements.
 
 = 1.1.5 - 6 Oct 2026 =
 - Fix: Performance improvements.

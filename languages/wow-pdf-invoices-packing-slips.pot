@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.5\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.1.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-06T11:12:48+00:00\n"
+"POT-Creation-Date: 2026-10-06T11:39:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -265,7 +265,7 @@ msgstr ""
 
 #: includes/class-ajax.php:307
 #: includes/class-ajax.php:394
-#: includes/class-init.php:149
+#: includes/class-init.php:153
 msgid "No invoices available for selected orders."
 msgstr ""
 
@@ -290,121 +290,121 @@ msgstr ""
 msgid "Combined print document not found."
 msgstr ""
 
-#: includes/class-init.php:132
+#: includes/class-init.php:136
 msgid "Bulk Print Invoices"
 msgstr ""
 
-#: includes/class-init.php:133
+#: includes/class-init.php:137
 msgid "Preparing print jobs..."
 msgstr ""
 
 #. translators: 1: current print job number, 2: total number of print jobs
-#: includes/class-init.php:135
+#: includes/class-init.php:139
 msgid "Printing %1$d of %2$d..."
 msgstr ""
 
-#: includes/class-init.php:136
+#: includes/class-init.php:140
 msgid "Print jobs sent. You can close this dialog."
 msgstr ""
 
-#: includes/class-init.php:137
+#: includes/class-init.php:141
 msgid "Printing cancelled."
 msgstr ""
 
-#: includes/class-init.php:138
+#: includes/class-init.php:142
 msgid "Bulk print failed:"
 msgstr ""
 
-#: includes/class-init.php:139
+#: includes/class-init.php:143
 msgid "Close"
 msgstr ""
 
-#: includes/class-init.php:140
+#: includes/class-init.php:144
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-backend.js:31
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-init.php:141
+#: includes/class-init.php:145
 msgid "Print Current PDF"
 msgstr ""
 
-#: includes/class-init.php:142
+#: includes/class-init.php:146
 msgid "Next PDF"
 msgstr ""
 
-#: includes/class-init.php:143
+#: includes/class-init.php:147
 msgid "Finish"
 msgstr ""
 
-#: includes/class-init.php:144
+#: includes/class-init.php:148
 msgid "Starting..."
 msgstr ""
 
 #. translators: 1: current PDF number, 2: total number of PDFs
-#: includes/class-init.php:146
+#: includes/class-init.php:150
 msgid "PDF %1$d of %2$d is ready. Print it, then continue to the next PDF."
 msgstr ""
 
-#: includes/class-init.php:147
+#: includes/class-init.php:151
 msgid "Could not prepare print jobs."
 msgstr ""
 
-#: includes/class-init.php:148
+#: includes/class-init.php:152
 msgid "Please select at least one order to print."
 msgstr ""
 
-#: includes/class-init.php:150
+#: includes/class-init.php:154
 msgid "Iframe load timeout."
 msgstr ""
 
-#: includes/class-init.php:151
+#: includes/class-init.php:155
 msgid "Iframe load failed."
 msgstr ""
 
-#: includes/class-init.php:152
+#: includes/class-init.php:156
 msgid "PDF request failed."
 msgstr ""
 
-#: includes/class-init.php:153
+#: includes/class-init.php:157
 msgid "PDF request returned an empty file."
 msgstr ""
 
 #. translators: 1: number of selected orders
-#: includes/class-init.php:155
+#: includes/class-init.php:159
 msgid "%1$d selected"
 msgstr ""
 
 #. translators: 1: number of print jobs ready
-#: includes/class-init.php:157
+#: includes/class-init.php:161
 msgid "%1$d print jobs ready"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs, 3: number of selected orders
-#: includes/class-init.php:159
+#: includes/class-init.php:163
 msgid "%1$d/%2$d completed - %3$d selected"
 msgstr ""
 
 #. translators: 1: number of completed print jobs, 2: total number of print jobs
-#: includes/class-init.php:161
+#: includes/class-init.php:165
 msgid "%1$d/%2$d completed"
 msgstr ""
 
-#: includes/class-init.php:162
+#: includes/class-init.php:166
 msgid "Choose print layout options."
 msgstr ""
 
-#: includes/class-init.php:163
+#: includes/class-init.php:167
 #: assets/js/winv-backend.js:31
 msgid "Multiple documents in one page"
 msgstr ""
 
-#: includes/class-init.php:164
+#: includes/class-init.php:168
 #: assets/js/winv-backend.js:31
 msgid "Documents per row"
 msgstr ""
 
-#: includes/class-init.php:165
+#: includes/class-init.php:169
 #: assets/js/winv-backend.js:2
 msgid "Continue"
 msgstr ""

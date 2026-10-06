@@ -71,10 +71,14 @@ class Init {
 		new Hooks();
 		DocumentVerification::init();
 
+		// Notice registers REST routes (e.g. the hello bar dismissal endpoint) on rest_api_init.
+		// REST requests do not satisfy is_admin(), so it must be instantiated outside that gate or
+		// the route 404s; its admin-only hooks simply never fire on non-admin requests.
+		new Notice();
+
 		if ( is_admin() ) {
 			new PluginActions();
 			new Options();
-			new Notice();
 			new OrderEditWidget();
 			new OrderList();
 			add_action( 'admin_init', array( $this, 'maybe_redirect_to_onboarding' ) );
