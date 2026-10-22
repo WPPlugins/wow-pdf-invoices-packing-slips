@@ -9,6 +9,7 @@ namespace WINV\Includes\Rest;
 
 use WINV\Includes\DB;
 use WINV\Includes\Filesystem\TempDirs;
+use WINV\Includes\Filesystem\PrivateStorageException;
 use WINV\Includes\Utils\Flags;
 
 defined( 'ABSPATH' ) || exit;
@@ -91,16 +92,22 @@ class StatusRest extends BaseRest {
 	 * @return array<string, mixed>
 	 */
 	private function build_status_payload() {
-		$plugin_data          = $this->get_plugin_data();
-		$settings             = DB::get_instance()->get_settings();
-		$font_progress        = array(
+		$plugin_data     = $this->get_plugin_data();
+		$settings        = DB::get_instance()->get_settings();
+		$font_progress   = array(
 			'state'    => is_readable( WINV_PATH . 'vendor_prefixed/vendor/mpdf/mpdf/ttfonts/DejaVuSans.ttf' ) ? 'completed' : 'failed',
 			'progress' => 100,
 			'message'  => __( 'PDF fonts are bundled locally.', 'wow-pdf-invoices-packing-slips' ),
 		);
-		$upload_dir           = wp_upload_dir( null, false );
-		$temp_dirs            = TempDirs::ensure_all();
-		$plugin_temp_dir      = isset( $temp_dirs['base'] ) ? (string) $temp_dirs['base'] : '';
+		$upload_dir      = wp_upload_dir( null, false );
+		$storage_error   = '';
+		$plugin_temp_dir = '';
+		try {
+			$temp_dirs       = TempDirs::ensure_all();
+			$plugin_temp_dir = $temp_dirs['base'];
+		} catch ( PrivateStorageException $error ) {
+			$storage_error = $error->getMessage();
+		}
 		$wp_version           = get_bloginfo( 'version' );
 		$php_version          = phpversion() ? phpversion() : 'unknown';
 		$wc_version           = defined( 'WC_VERSION' ) ? (string) constant( 'WC_VERSION' ) : '';
@@ -148,8 +155,8 @@ class StatusRest extends BaseRest {
 				$plugin_temp_dir,
 				( '' !== $plugin_temp_dir && wp_is_writable( $plugin_temp_dir ) ) ? 'pass' : 'error',
 				( '' !== $plugin_temp_dir && wp_is_writable( $plugin_temp_dir ) )
-					? __( 'Temporary storage is writable.', 'wow-pdf-invoices-packing-slips' )
-					: __( 'WowInvoice cannot write to its temp directory.', 'wow-pdf-invoices-packing-slips' )
+					? __( 'Private temporary storage is writable.', 'wow-pdf-invoices-packing-slips' )
+					: $storage_error
 			),
 			$this->build_item(
 				'font_assets',

@@ -8,6 +8,7 @@
 namespace WINV\Includes\Makers;
 
 use WINV\Includes\Filesystem\TempDirs;
+use WINV\Includes\Filesystem\PrivateStorageException;
 use WINV\Includes\Utils\Flags;
 use WINV_Vendor\Mpdf\Config\FontVariables;
 use WINV_Vendor\Mpdf\Mpdf;
@@ -89,21 +90,21 @@ final class MpdfMaker implements PdfMakerInterface {
 	 * @param string $html HTML body.
 	 * @param array  $context Extra context/options.
 	 * @return string
+	 * @throws PrivateStorageException When private storage is unavailable.
 	 */
 	public function render_pdf_bytes( $html, $context = array() ) {
 		if ( ! class_exists( '\\WINV_Vendor\\Mpdf\\Mpdf' ) ) {
 			return '';
 		}
 
-		$options = $this->get_mpdf_options( $context );
-
 		try {
+			$options = $this->get_mpdf_options( $context );
 			/**
 			 * Mpdf instance.
 			 *
 			 * @var \Mpdf\Mpdf
 			 */
-			$mpdf = new Mpdf( $options );
+			$mpdf = $this->create_mpdf( $options );
 
 			$this->configure_mpdf_instance( $mpdf, $context );
 
@@ -114,9 +115,46 @@ final class MpdfMaker implements PdfMakerInterface {
 			$mpdf->WriteHTML( $html );
 
 			return $mpdf->Output( '', 'S' );
+		} catch ( PrivateStorageException $error ) {
+			throw $error;
 		} catch ( \Throwable $e ) {
 			return '';
 		}
+	}
+
+	/**
+	 * Construct mPDF with a shared policy for images, CSS URLs and rich HTML assets.
+	 *
+	 * @param array $options mPDF configuration.
+	 * @return Mpdf
+	 */
+	private function create_mpdf( $options ) {
+		$container = new class() implements \WINV_Vendor\Mpdf\Container\ContainerInterface {
+			/**
+			 * Whether this container provides a service.
+			 *
+			 * @param string $id Service identifier.
+			 * @return bool
+			 */
+			public function has( $id ) {
+				return 'assetFetcher' === $id;
+			}
+
+			/**
+			 * Retrieve the asset policy service.
+			 *
+			 * @param string $id Service identifier.
+			 * @return SafeAssetFetcher
+			 * @throws \InvalidArgumentException For an unknown service.
+			 */
+			public function get( $id ) {
+				if ( 'assetFetcher' !== $id ) {
+					throw new \InvalidArgumentException( 'Unknown PDF service.' );
+				}
+				return new SafeAssetFetcher();
+			}
+		};
+		return new Mpdf( $options, $container );
 	}
 
 	/**
@@ -125,6 +163,7 @@ final class MpdfMaker implements PdfMakerInterface {
 	 * @param array<int,array{filename:string,bytes:string}> $documents Documents.
 	 * @param array                                          $context Extra context/options.
 	 * @return string
+	 * @throws PrivateStorageException When private storage is unavailable.
 	 */
 	public function combine_pdf_bytes( array $documents, $context = array() ) {
 		$this->last_combine_errors     = array();
@@ -140,9 +179,7 @@ final class MpdfMaker implements PdfMakerInterface {
 		$bulk_dir          = TempDirs::ensure_subdir( 'bulk-export' );
 		$temp_dir          = untrailingslashit( $bulk_dir ) . '/' . sanitize_key( 'combine-' . $job_id . '-' . wp_generate_password( 6, false, false ) );
 
-		if ( ! wp_mkdir_p( $temp_dir ) || ! wp_is_writable( $temp_dir ) ) {
-			return '';
-		}
+		$temp_dir = TempDirs::prepare_private_directory( $temp_dir );
 
 		try {
 			foreach ( $documents as $index => $document ) {
@@ -157,10 +194,8 @@ final class MpdfMaker implements PdfMakerInterface {
 				}
 
 				$path = untrailingslashit( $temp_dir ) . '/' . ( $index + 1 ) . '-' . $filename;
-				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-				if ( false !== file_put_contents( $path, $bytes ) ) {
-					$source_paths[] = $path;
-				}
+				TempDirs::write_cache( $path, $bytes );
+				$source_paths[] = $path;
 			}
 
 			$context['doc_data'] = array_replace(
@@ -180,7 +215,7 @@ final class MpdfMaker implements PdfMakerInterface {
 				)
 			);
 
-			$mpdf = new Mpdf( $options );
+			$mpdf = $this->create_mpdf( $options );
 			$this->configure_mpdf_instance( $mpdf, $context );
 
 			$page_width     = (float) $mpdf->w; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
@@ -261,6 +296,8 @@ final class MpdfMaker implements PdfMakerInterface {
 			}
 
 			return $mpdf->Output( '', 'S' );
+		} catch ( PrivateStorageException $error ) {
+			throw $error;
 		} catch ( \Throwable $e ) {
 			return '';
 		} finally {
@@ -373,7 +410,12 @@ final class MpdfMaker implements PdfMakerInterface {
 		 * @param array $options
 		 * @param array $context
 		 */
-		return apply_filters( 'winv_mpdf_options', $options, $context );
+		$options            = apply_filters( 'winv_mpdf_options', $options, $context );
+		$options['tempDir'] = TempDirs::prepare_private_directory( $options['tempDir'] ?? '' );
+		// mPDF appends these paths internally; validate existing symlinks as well.
+		$cache_dir = TempDirs::prepare_private_directory( $options['tempDir'] . '/mpdf' );
+		TempDirs::prepare_private_directory( $cache_dir . '/ttfontdata' );
+		return $options;
 	}
 
 	/**

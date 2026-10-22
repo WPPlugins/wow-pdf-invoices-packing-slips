@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore Squiz.Commenting.FileComment.Missing -- Raw template follows project documentation conventions.
 
 namespace WINV\Includes\Templates\Raw;
 
@@ -21,10 +21,8 @@ class Dn1 extends BaseTemplate {
 		$prepared         = is_array( $this->prepared_data ) ? $this->prepared_data : array();
 		$css              = CssHelper::from_prepared_data( $prepared );
 		$address_columns  = is_array( $prepared['address_columns'] ?? null ) ? $prepared['address_columns'] : array();
-		$barcode_code     = (string) ( $prepared['barcode_code'] ?? '' );
 		$customer_note    = (string) ( $prepared['customer_note'] ?? '' );
 		$flags            = is_array( $prepared['flags'] ?? null ) ? $prepared['flags'] : array();
-		$footer_html      = (string) ( $prepared['footer_html'] ?? '' );
 		$items            = is_array( $prepared['items'] ?? null ) ? $prepared['items'] : array();
 		$free_line_items  = is_array( $prepared['freeLineItems'] ?? null ) ? $prepared['freeLineItems'] : array();
 		$labels           = is_array( $prepared['labels'] ?? null ) ? $prepared['labels'] : array();
@@ -67,17 +65,10 @@ class Dn1 extends BaseTemplate {
 			<?php do_action( 'winv_invoice_body_open', $this ); ?>
 			<sethtmlpagefooter name="myFooter1" page="ALL" value="off" />
 
-			<?php $footer_alignment_class = 'winv-left'; ?>
-			<?php if ( stripos( $footer_html, 'text-align: center' ) !== false ) : ?>
-				<?php $footer_alignment_class = 'winv-center'; ?>
-			<?php elseif ( stripos( $footer_html, 'text-align: right' ) !== false ) : ?>
-				<?php $footer_alignment_class = 'winv-right'; ?>
-			<?php endif; ?>
-
 			<htmlpagefooter name="myFooter1">
 				<table style="width: 100%; border-collapse: collapse;">
 					<tr>
-						<td style="width: 65%; vertical-align: top; padding-right: 2.5mm; color: #555555;" class="<?php echo esc_attr( $footer_alignment_class ); ?> fs-body-small">
+						<td style="width: 65%; vertical-align: top; padding-right: 2.5mm; color: #555555;" class="winv-left fs-body-small">
 						</td>
 						<td style="width: 35%; vertical-align: bottom;">
 							<table style="width: 100%; border-collapse: collapse;">
@@ -272,19 +263,6 @@ class Dn1 extends BaseTemplate {
 														<?php echo esc_html( (string) ( $item['name'] ?? '' ) ); ?>
 													</td>
 												</tr>
-												<?php if ( ! empty( $item['product_meta'] ) ) : ?>
-													<?php foreach ( (array) $item['product_meta'] as $meta_row ) : ?>
-														<tr>
-															<td style="padding-top: 2px; color: #6f6f6f; line-height: 1.4;" class="fs-body-tiny">
-																<?php if ( '' !== trim( (string) ( $meta_row['label'] ?? '' ) ) ) : ?>
-																	<span style="color: #4a4a4a;"><?php echo esc_html( (string) $meta_row['label'] ); ?>:</span>
-																	<?php echo ' '; ?>
-																<?php endif; ?>
-																<?php echo esc_html( (string) ( $meta_row['value'] ?? '' ) ); ?>
-															</td>
-														</tr>
-													<?php endforeach; ?>
-												<?php endif; ?>
 												<?php if ( '' !== trim( (string) ( $item['variation'] ?? '' ) ) ) : ?>
 													<tr>
 														<td style="padding-top: 5px; color: #757575; line-height: 1.2;" class="fs-body-small">
@@ -352,6 +330,7 @@ class Dn1 extends BaseTemplate {
 			<?php endif; ?>
 
 			<sethtmlpagefooter name="myFooter1" page="ALL" value="on" />
+			<?php do_action( 'winv_invoice_body_close', $this ); ?>
 		</body>
 		<?php
 	}

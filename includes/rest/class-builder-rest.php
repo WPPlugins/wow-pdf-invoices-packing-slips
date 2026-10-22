@@ -8,6 +8,7 @@
 namespace WINV\Includes\Rest;
 
 use WINV\Includes\DB;
+use WINV\Includes\Utils\BuilderValidator;
 use WP_Error;
 use WP_REST_Response;
 use WINV\Includes\Utils\Flags;
@@ -66,9 +67,7 @@ class BuilderRest extends BaseRest {
 				'args'     => array(
 					'data' => array(
 						'required'          => true,
-						'validate_callback' => function ( $param ) {
-							return is_array( $param );
-						},
+						'validate_callback' => array( BuilderValidator::class, 'validate' ),
 						'sanitize_callback' => array( Sanitizer::class, 'rest_sanitize_document_data' ),
 					),
 				),
@@ -184,7 +183,11 @@ class BuilderRest extends BaseRest {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function api_update_data( $request ) {
-		$data    = $request->get_param( 'data' );
+		$data  = $request->get_param( 'data' );
+		$valid = BuilderValidator::validate( $data );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
 		$success = $this->db->update_data( $data );
 		return rest_ensure_response(
 			array(

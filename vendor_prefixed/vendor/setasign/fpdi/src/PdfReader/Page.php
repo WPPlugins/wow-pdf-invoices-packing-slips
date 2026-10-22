@@ -110,8 +110,7 @@ class Page
                     return !isset($dict->value[$key]);
                 });
                 if (\count($inheritedKeys) > 0) {
-                    $ensuredObjectList = [];
-                    $parentDict = PdfType::resolve(PdfDictionary::get($dict, 'Parent'), $this->parser, \false, $ensuredObjectList);
+                    $parentDict = PdfType::resolve(PdfDictionary::get($dict, 'Parent'), $this->parser);
                     while ($parentDict instanceof PdfDictionary) {
                         foreach ($inheritedKeys as $index => $key) {
                             if (isset($parentDict->value[$key])) {
@@ -121,7 +120,7 @@ class Page
                         }
                         /** @noinspection NotOptimalIfConditionsInspection */
                         if (isset($parentDict->value['Parent']) && \count($inheritedKeys) > 0) {
-                            $parentDict = PdfType::resolve(PdfDictionary::get($parentDict, 'Parent'), $this->parser, \false, $ensuredObjectList);
+                            $parentDict = PdfType::resolve(PdfDictionary::get($parentDict, 'Parent'), $this->parser);
                         } else {
                             break;
                         }
@@ -227,21 +226,12 @@ class Page
                 if (!$content instanceof PdfStream) {
                     continue;
                 }
-                try {
-                    $result[] = $content->getUnfilteredStream();
-                } catch (FilterException $e) {
-                    // ignore streams that cannot be unfiltered
-                }
+                $result[] = $content->getUnfilteredStream();
             }
             return \implode("\n", $result);
         }
         if ($contents instanceof PdfStream) {
-            try {
-                return $contents->getUnfilteredStream();
-            } catch (FilterException $e) {
-                // ignore streams that cannot be unfiltered
-                return '';
-            }
+            return $contents->getUnfilteredStream();
         }
         throw new PdfReaderException('Array or stream expected.', PdfReaderException::UNEXPECTED_DATA_TYPE);
     }

@@ -119,7 +119,7 @@ class Notice {
 	/**
 	 * Hello bar ids the dashboard may dismiss, from Campaigns::hellobar_keys().
 	 *
-	 * class-campaigns.php is edited for every sale, so it is loaded inside a try: a mistake in it
+	 * Since class-campaigns.php is edited for every sale, it is loaded inside a try: a mistake in it
 	 * empties this list (hello bars can't be closed until it's fixed) instead of breaking wp-admin.
 	 *
 	 * @return string[]
@@ -280,7 +280,7 @@ class Notice {
 	 * @return bool
 	 */
 	public function is_available_for_notice() {
-		$active_notices = apply_filters( 'xpo_active_notice_lists', array() );
+		$active_notices = apply_filters( 'xpo_active_notice_lists', array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- shared "Xpo" notice framework hook used across WPXPO plugins.
 		if ( empty( $active_notices ) ) {
 			return true;
 		}

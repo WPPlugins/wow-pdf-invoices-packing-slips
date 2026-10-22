@@ -11,9 +11,12 @@ use WINV\Includes\Documents\BulkExportPdfCombiner;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentVerification;
 use WINV\Includes\Filesystem\TempDirs;
+use WINV\Includes\Filesystem\PrivateStorageException;
+use WINV\Includes\Frontend\CustomerDocumentAccess;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
 use WINV\Includes\Utils\Sanitizer;
+use WINV\Includes\Utils\BuilderValidator;
 use WINV\Includes\Utils\Utils;
 
 defined( 'ABSPATH' ) || exit;
@@ -119,6 +122,13 @@ final class Ajax {
 			wp_die( esc_html__( 'You do not have permission to access this order.', 'wow-pdf-invoices-packing-slips' ), 403 );
 		}
 
+		if ( ! Flags::is_user_admin() && (
+			! CustomerDocumentAccess::is_customer_download_allowed( $doc, $order ) ||
+			DocumentService::should_skip_document( $order, $doc )
+		) ) {
+			wp_die( esc_html__( 'This document is not available for download.', 'wow-pdf-invoices-packing-slips' ), '', array( 'response' => 403 ) );
+		}
+
 		if ( 'cn' === $doc && DocumentService::should_skip_order_for_document( $order, $doc ) ) {
 			wp_die( esc_html__( 'This order has no refund, so a credit note is not available.', 'wow-pdf-invoices-packing-slips' ), 400 );
 		}
@@ -148,6 +158,10 @@ final class Ajax {
 
 		if ( ! $order ) {
 			wp_die( esc_html__( 'Order not found.', 'wow-pdf-invoices-packing-slips' ), 404 );
+		}
+
+		if ( DocumentService::should_skip_document( $order, $doc ) ) {
+			wp_die( esc_html__( 'This document is not available for download.', 'wow-pdf-invoices-packing-slips' ), '', array( 'response' => 403 ) );
 		}
 
 		$this->render_and_stream_document( $order_id, $doc );
@@ -196,6 +210,11 @@ final class Ajax {
 			wp_die( esc_html__( 'Invalid builder data.', 'wow-pdf-invoices-packing-slips' ), 400 );
 		}
 
+		$valid = BuilderValidator::validate_preview( $builder_data, $doc );
+		if ( is_wp_error( $valid ) ) {
+			wp_die( esc_html( $valid->get_error_message() ), 400 );
+		}
+
 		$builder_data = Sanitizer::sanitize_document_data( $builder_data, $doc );
 
 		Flags::mark_current_req_as_preview();
@@ -218,9 +237,13 @@ final class Ajax {
 			? esc_html__( 'Failed to generate document preview.', 'wow-pdf-invoices-packing-slips' )
 			: esc_html__( 'Document engine not available.', 'wow-pdf-invoices-packing-slips' );
 
-		$result = $is_preview
-			? DocumentService::render_preview_document_for_order( $order_id, $doc, $preview_data )
-			: DocumentService::render_document_for_order( $order_id, $doc );
+		try {
+			$result = $is_preview
+				? DocumentService::render_preview_document_for_order( $order_id, $doc, $preview_data )
+				: DocumentService::render_document_for_order( $order_id, $doc );
+		} catch ( PrivateStorageException $error ) {
+			wp_die( esc_html( $error->getMessage() ), '', array( 'response' => 503 ) );
+		}
 
 		if ( ! $result || '' === $result['bytes'] ) {
 			wp_die( esc_html( $message ), 500 );
@@ -387,7 +410,7 @@ final class Ajax {
 				$urls = $this->collect_bulk_document_urls( $order_ids, $doc );
 			}
 		} catch ( \Throwable $exception ) {
-			wp_send_json_error( array( 'message' => $exception->getMessage() ), 500 );
+			wp_send_json_error( array( 'message' => $exception->getMessage() ), $exception instanceof PrivateStorageException ? 503 : 500 );
 		}
 
 		if ( empty( $urls ) ) {
@@ -428,9 +451,15 @@ final class Ajax {
 
 		$path     = isset( $payload['path'] ) ? (string) $payload['path'] : '';
 		$filename = isset( $payload['filename'] ) ? (string) $payload['filename'] : 'combined-invoices.pdf';
-		$base_dir = untrailingslashit( TempDirs::ensure_subdir( 'bulk-export' ) ) . '/';
+		try {
+			$base_dir = untrailingslashit( TempDirs::ensure_subdir( 'bulk-export' ) ) . '/';
+		} catch ( PrivateStorageException $error ) {
+			wp_die( esc_html( $error->getMessage() ), '', array( 'response' => 503 ) );
+		}
+		$resolved_path = realpath( $path );
+		$path          = false === $resolved_path ? '' : wp_normalize_path( $resolved_path );
 
-		if ( '' === $path || 0 !== strpos( $path, $base_dir ) || ! file_exists( $path ) || ! is_readable( $path ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
+		if ( '' === $path || 0 !== strpos( $path, $base_dir ) || ! TempDirs::cache_exists( $path ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
 			delete_transient( $this->combined_print_transient_key( $token ) );
 			wp_die( esc_html__( 'Combined print document not found.', 'wow-pdf-invoices-packing-slips' ), 404 );
 		}
@@ -560,10 +589,7 @@ final class Ajax {
 		$dir  = TempDirs::ensure_subdir( 'bulk-export' );
 		$path = untrailingslashit( $dir ) . '/' . sanitize_file_name( $token . '-' . $filename );
 
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		if ( ! wp_is_writable( $dir ) || false === file_put_contents( $path, $bytes ) ) {
-			return array();
-		}
+		TempDirs::write_cache( $path, $bytes );
 
 		set_transient(
 			$this->combined_print_transient_key( $token ),

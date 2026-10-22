@@ -51,7 +51,7 @@ class Sanitizer {
 	 *                         per-type rules; sanitization is shape-based today.
 	 * @return array
 	 */
-	public static function sanitize_document_data( $data, $doc_type = '' ) {
+	public static function sanitize_document_data( $data, $doc_type = '' ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Preserve the public document-type context argument; current sanitization is shape-based.
 		if ( ! is_array( $data ) ) {
 			return array();
 		}
@@ -83,7 +83,7 @@ class Sanitizer {
 	 * @param string          $param   Parameter name (unused).
 	 * @return array
 	 */
-	public static function rest_sanitize_document_data( $value, $request = null, $param = '' ) {
+	public static function rest_sanitize_document_data( $value, $request = null, $param = '' ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- WordPress REST sanitize callbacks receive value, request, and parameter name.
 		$doc_type = '';
 
 		if ( is_array( $value ) ) {
@@ -102,7 +102,7 @@ class Sanitizer {
 	 * @param string          $param   Parameter name (unused).
 	 * @return array
 	 */
-	public static function rest_sanitize_settings( $value, $request = null, $param = '' ) {
+	public static function rest_sanitize_settings( $value, $request = null, $param = '' ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- WordPress REST sanitize callbacks receive value, request, and parameter name.
 		return self::sanitize_settings( $value );
 	}
 

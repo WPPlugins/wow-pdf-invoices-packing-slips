@@ -208,7 +208,7 @@ class Init {
 		wp_set_script_translations( 'winv-editor-script', 'wow-pdf-invoices-packing-slips', WINV_PATH . 'languages/' );
 
 		wp_localize_script(
-			'winv-editor-script',
+			'winv-ui',
 			'winvAdmin',
 			apply_filters(
 				'winv_admin_data',
@@ -229,7 +229,6 @@ class Init {
 					'dimensionUnit'               => get_option( 'woocommerce_dimension_unit' ),
 					'userInfo'                    => array(
 						'name'  => $user_info->first_name ? $user_info->first_name . ( $user_info->last_name ? ' ' . $user_info->last_name : '' ) : $user_info->user_login,
-						'email' => $user_info->user_email,
 					),
 					'settings'                    => DB::get_instance()->get_settings(),
 					'onboarding'                  => DB::get_instance()->get_onboarding_data(),
@@ -238,8 +237,7 @@ class Init {
 					'isWooMarketplace'            => defined( 'WINV_WOO_MARKETPLACE' ) && WINV_WOO_MARKETPLACE === true ? 'true' : 'false',
 					'nextNumbers'                 => DocumentService::get_preview_next_number(),
 					'productPlaceholderImageLink' => wc_placeholder_img_src(),
-					'vatPlugins'                  => apply_filters( 'winv_vat_plugins', array() ),
-					'helloBar'                    => Xpo::get_transient_without_cache( 'winv_helloBar_flash_sale_2026_oct' ),
+					'helloBar'                    => in_array( 'hide', Notice::get_hellobar_config(), true ) ? 'hide' : false,
 				)
 			)
 		);

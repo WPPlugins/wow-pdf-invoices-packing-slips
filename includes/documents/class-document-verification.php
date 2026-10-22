@@ -11,6 +11,7 @@ namespace WINV\Includes\Documents;
 use WC_Order;
 use WC_Order_Refund;
 use WINV\Includes\DB;
+use WINV\Includes\Filesystem\PrivateStorageException;
 use WINV\Includes\Documents\Abstracts\Document;
 use WINV\Includes\Utils\OrderHelper;
 use WINV\Includes\Utils\Utils;
@@ -103,8 +104,30 @@ final class DocumentVerification {
 			);
 		}
 
+		$order = OrderHelper::get_order( $order_id );
+
+		if ( ! $order ) {
+			wp_die(
+				esc_html__( 'Order not found.', 'wow-pdf-invoices-packing-slips' ),
+				esc_html__( 'Verification Failed', 'wow-pdf-invoices-packing-slips' ),
+				array( 'response' => 404 )
+			);
+		}
+
+		if ( DocumentService::should_skip_document( $order, $doc_type ) ) {
+			wp_die(
+				esc_html__( 'This document is not available.', 'wow-pdf-invoices-packing-slips' ),
+				esc_html__( 'Verification Failed', 'wow-pdf-invoices-packing-slips' ),
+				array( 'response' => 403 )
+			);
+		}
+
 		if ( in_array( $action, array( 'd', 'p' ), true ) ) {
-			$result = DocumentService::render_document_for_order( $order_id, $doc_type );
+			try {
+				$result = DocumentService::render_document_for_order( $order_id, $doc_type );
+			} catch ( PrivateStorageException $error ) {
+				wp_die( esc_html( $error->getMessage() ), '', array( 'response' => 503 ) );
+			}
 
 			if ( ! $result || '' === $result['bytes'] ) {
 				wp_die(
@@ -123,16 +146,6 @@ final class DocumentVerification {
 				'p' === $action
 			);
 		} elseif ( 'v' === $action ) {
-			$order = OrderHelper::get_order( $order_id );
-
-			if ( ! $order ) {
-				wp_die(
-					esc_html__( 'Order not found.', 'wow-pdf-invoices-packing-slips' ),
-					esc_html__( 'Verification Failed', 'wow-pdf-invoices-packing-slips' ),
-					array( 'response' => 404 )
-				);
-			}
-
 			$document = DocumentService::instantiate_document( $order, $doc_type );
 
 			if ( ! $document ) {

@@ -8,8 +8,6 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-
-$url = $notice->get_url();
 ?>
 <div class="winv-content-notice-wrapper notice data_collection_notice"
 style="border-left: 3px solid <?php echo esc_attr( $notice->get( 'border_color' ) ); ?>;"
@@ -33,11 +31,11 @@ style="border-left: 3px solid <?php echo esc_attr( $notice->get( 'border_color' 
 		</div>
 		<div class="winv-content-notice-buttons">
 	<?php if ( $notice->get( 'is_discount_logo' ) ) : ?>
-				<a class="winv-content-discount_btn" href="<?php echo esc_url( $url ); ?>" target="_blank">
+				<a class="winv-content-discount_btn" href="<?php echo esc_url( $notice->get_url() ); ?>" target="_blank">
 					<?php echo esc_html( $notice->get( 'button_text' ) ); ?>
 				</a>
 			<?php else : ?>
-				<a class="winv-content-notice-btn button button-primary" href="<?php echo esc_url( $url ); ?>" target="_blank" style="background-color: <?php echo ! empty( $notice->get( 'background_color' ) ) ? esc_attr( $notice->get( 'background_color' ) ) : '#86a62c'; ?>;">
+				<a class="winv-content-notice-btn button button-primary" href="<?php echo esc_url( $notice->get_url() ); ?>" target="_blank" style="background-color: <?php echo ! empty( $notice->get( 'background_color' ) ) ? esc_attr( $notice->get( 'background_color' ) ) : '#86a62c'; ?>;">
 				<?php echo esc_html( $notice->get( 'button_text' ) ); ?>
 
 				</a>

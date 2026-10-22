@@ -83,23 +83,23 @@ final class EmailPlaceholders {
 	/**
 	 * Replace {invoice_id} with the issued invoice number for the email order.
 	 *
-	 * @param string    $string Formatted email string.
-	 * @param \WC_Email $email  WooCommerce email instance.
+	 * @param string    $formatted_string Formatted email string.
+	 * @param \WC_Email $email            WooCommerce email instance.
 	 * @return string
 	 */
-	public function replace_invoice_id_placeholder( $string, $email ) {
-		if ( ! is_string( $string ) || ! is_object( $email ) ) {
-			return $string;
+	public function replace_invoice_id_placeholder( $formatted_string, $email ) {
+		if ( ! is_string( $formatted_string ) || ! is_object( $email ) ) {
+			return $formatted_string;
 		}
 
-		if ( false === strpos( $string, self::INVOICE_ID_PLACEHOLDER ) ) {
-			return $string;
+		if ( false === strpos( $formatted_string, self::INVOICE_ID_PLACEHOLDER ) ) {
+			return $formatted_string;
 		}
 
 		$order = $this->resolve_order_from_email( $email );
 		$value = $order ? $this->get_invoice_id_for_order( $order ) : '';
 
-		return str_replace( self::INVOICE_ID_PLACEHOLDER, $value, $string );
+		return str_replace( self::INVOICE_ID_PLACEHOLDER, $value, $formatted_string );
 	}
 
 	/**

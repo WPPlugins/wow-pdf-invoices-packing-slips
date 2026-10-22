@@ -5,6 +5,7 @@ namespace WINV\Includes;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Documents\SequentialIdGenerator;
 use WINV\Includes\Utils\Sanitizer;
+use WINV\Includes\Utils\BuilderValidator;
 use WINV\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
@@ -140,6 +141,10 @@ class DB {
 	 * @return bool
 	 */
 	public function update_data( $_data ) {
+		if ( is_wp_error( BuilderValidator::validate( $_data ) ) ) {
+			return false;
+		}
+
 		// Defense in depth: sanitize regardless of caller (REST callback already
 		// sanitizes, but the persistence layer must never trust its input).
 		$_data         = Sanitizer::sanitize_document_data( $_data );
@@ -157,6 +162,10 @@ class DB {
 
 			$previous_settings = $existing_data[ $type ] ?? array();
 			$doc_data          = apply_filters( 'winv_document_settings_before_save', $doc_data, $type );
+			if ( is_wp_error( BuilderValidator::validate( array( 'data' => $doc_data ) ) ) ) {
+				return false;
+			}
+			$doc_data = Sanitizer::sanitize_document_data( $doc_data, $type );
 
 			if ( 'inv' === $type ) {
 				$curr_start = isset( $existing_data['inv']['numberStart'] ) ? absint( $existing_data['inv']['numberStart'] ) : 0;

@@ -1,4 +1,4 @@
-<?php // phpcs:ignoreFile WordPress.Files.FileName.InvalidClassFileName,Squiz.Commenting.FileComment.Missing -- Legacy filename and project convention; keep scope limited to these baseline sniffs.
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName,Squiz.Commenting.FileComment.Missing -- Legacy filename and project convention; keep scope limited to these baseline sniffs.
 
 namespace WINV\Includes\Documents;
 

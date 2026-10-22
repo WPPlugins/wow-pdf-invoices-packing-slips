@@ -102,7 +102,7 @@ abstract class Abstract_Campaign_Notice implements Notice_Type {
 	 * @return bool
 	 */
 	public function is_running() {
-		$now = time();
+		$now   = time();
 		$start = is_string( $this->args['start'] ) ? strtotime( $this->args['start'] ) : false;
 		$end   = is_string( $this->args['end'] ) ? strtotime( $this->args['end'] ) : false;
 		if ( false === $start || false === $end ) {

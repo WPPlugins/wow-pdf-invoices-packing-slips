@@ -34,7 +34,26 @@ class TemplateDataPreparer {
 			return array();
 		}
 
-		return static::prepare_document_data( $data, $order, $type );
+		$prepared = static::prepare_document_data( $data, $order, $type );
+
+		/**
+		 * Filter the complete display data after calculations and row filters.
+		 *
+		 * Templates remain responsible for context-appropriate escaping.
+		 * Changing display values does not recalculate the order or XML.
+		 *
+		 * @param array                    $prepared Complete prepared template data.
+		 * @param WC_Order|WC_Order_Refund $order    Original input, including refund objects.
+		 * @param array                    $data     Original template settings.
+		 * @param string                   $type     Normalized document type.
+		 */
+		$filtered = apply_filters( 'winv_prepared_document_data', $prepared, $order, $data, $type );
+		if ( ! is_array( $filtered ) ) {
+			error_log( 'WowInvoice: winv_prepared_document_data must return an array.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug-only.
+			return $prepared;
+		}
+
+		return $filtered;
 	}
 
 	/**
@@ -82,13 +101,7 @@ class TemplateDataPreparer {
 			$store_name = (string) get_bloginfo( 'name' );
 		}
 
-		$flags['enableOrderQRCode'] = false;
-		$barcode_code               = '';
-		$terms_html                 = '';
-		$footer_html                = '';
-		$product_meta_config        = static::normalize_meta_config( $data['productMeta'] ?? array() );
-
-		$items = static::build_items( $order, $flags, array(), $product_sorting, false );
+		$items = static::build_items( $order, $flags, $product_sorting, false );
 
 		return array(
 			'header_text'     => $data['headerText'] ?? '',
@@ -98,10 +111,8 @@ class TemplateDataPreparer {
 			'layout'          => $layout,
 			'logo_size'       => max( 1, (int) ( $data['logoSize'] ?? 80 ) ),
 			'logo_url'        => static::get_store_value( $store, $data, 'storeLogo' ),
-			'barcode_code'    => $barcode_code,
 			'customer_note'   => $customer_note,
 			'flags'           => $flags,
-			'footer_html'     => $footer_html,
 			'invoice_date'    => $invoice_date,
 			'invoice_number'  => $invoice_number,
 			'labels'          => $labels,
@@ -118,8 +129,7 @@ class TemplateDataPreparer {
 					'order_date'     => $order_date,
 					'total_items'    => $total_items,
 					'payment_method' => $payment_method,
-				),
-				static::normalize_meta_config( $data['orderMeta'] ?? array() )
+				)
 			),
 			'order_date'      => $order_date,
 			'order_id'        => $order_id,
@@ -131,7 +141,6 @@ class TemplateDataPreparer {
 			'freeLineItems'   => static::build_free_line_items(
 				$order,
 				$flags,
-				$product_meta_config,
 				$product_sorting,
 				false
 			),
@@ -145,18 +154,20 @@ class TemplateDataPreparer {
 				$order,
 				$flags,
 				$labels,
-				static::build_vat_config( $data, $type ),
-				static::normalize_meta_config( $data['billingAddressMeta'] ?? array() ),
-				static::normalize_meta_config( $data['shippingAddressMeta'] ?? array() )
+				array(
+					'settings'      => $data,
+					'document_type' => $type,
+				)
 			),
 			'customer_info'   => static::build_customer_info_card(
 				$order,
 				$flags,
 				$labels,
-				static::build_vat_config( $data, $type ),
-				static::normalize_meta_config( $data['customerMeta'] ?? array() )
+				array(
+					'settings'      => $data,
+					'document_type' => $type,
+				)
 			),
-			'terms_html'      => $terms_html,
 			'totals'          => static::build_totals( $order, $flags, $labels, $type, $totals_data ),
 		);
 	}
@@ -233,8 +244,6 @@ class TemplateDataPreparer {
 			'addressLabel'             => static::get_label( $data, 'addressLabel' ),
 			'emailLabel'               => static::get_label( $data, 'emailLabel' ),
 			'phoneLabel'               => static::get_label( $data, 'phoneLabel' ),
-			'taxLabel'                 => static::get_label( $data, 'taxLabel', __( 'VAT / Tax ID', 'wow-pdf-invoices-packing-slips' ) ),
-			'vatLabel'                 => static::get_label( $data, 'vatLabel', __( 'VAT Number', 'wow-pdf-invoices-packing-slips' ) ),
 			'signatureLabel'           => static::get_label( $data, 'signatureLabel' ),
 			'fromLabel'                => static::get_label( $data, 'fromLabel' ),
 		);
@@ -256,60 +265,6 @@ class TemplateDataPreparer {
 		$label = trim( wp_strip_all_tags( (string) $data[ $key ] ) );
 
 		return '' !== $label ? $label : $fallback;
-	}
-
-	/**
-	 * Build normalized VAT settings.
-	 *
-	 * @param array  $data Template settings.
-	 * @param string $type Document type.
-	 * @return array
-	 */
-	protected static function build_vat_config( array $data, $type ) {
-		$placement = isset( $data['vatPlacement'] ) ? sanitize_key( (string) $data['vatPlacement'] ) : 'billing';
-
-		if ( ! in_array( $placement, array( 'billing', 'shipping', 'both' ), true ) ) {
-			$placement = 'billing';
-		}
-
-		$source_data = $data;
-
-		if ( 'cn' === $type ) {
-			$invoice_data = DB::get_instance()->get_data( 'inv' );
-
-			if ( is_array( $invoice_data ) ) {
-				$source_data = $invoice_data;
-			}
-		}
-
-		return array(
-			'enabled'   => false,
-			'placement' => $placement,
-			'source'    => isset( $source_data['vatSource'] ) ? sanitize_key( (string) $source_data['vatSource'] ) : 'wow-pdf-invoices-packing-slips',
-			'key'       => isset( $source_data['vatSourceKey'] ) ? trim( wp_strip_all_tags( (string) $source_data['vatSourceKey'] ) ) : '',
-		);
-	}
-
-	/**
-	 * Whether VAT should be rendered in an address card.
-	 *
-	 * @param array  $vat_config VAT settings.
-	 * @param string $type Address type.
-	 * @return bool
-	 */
-	protected static function should_render_vat_for_address( array $vat_config, $type ) {
-		return false;
-	}
-
-	/**
-	 * Read VAT from the configured source.
-	 *
-	 * @param WC_Order|WC_Order_Refund $order Order instance.
-	 * @param array                    $vat_config VAT settings.
-	 * @return string
-	 */
-	protected static function get_configured_vat_id( $order, array $vat_config ) {
-		return '';
 	}
 
 	/**
@@ -439,12 +394,10 @@ class TemplateDataPreparer {
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
 	 * @param array                    $flags Prepared flags.
 	 * @param array                    $labels Configured labels.
-	 * @param array                    $vat_config VAT settings.
-	 * @param array                    $billing_meta_config Billing address meta config.
-	 * @param array                    $shipping_meta_config Shipping address meta config.
+	 * @param array                    $context Document settings and type for extensions.
 	 * @return array
 	 */
-	protected static function build_address_columns( $order, array $flags, array $labels, array $vat_config, array $billing_meta_config = array(), array $shipping_meta_config = array() ) {
+	protected static function build_address_columns( $order, array $flags, array $labels, array $context ) {
 		$billing_name  = OrderHelper::get_person_name( $order, 'billing' );
 		$shipping_name = OrderHelper::get_person_name( $order, 'shipping' );
 
@@ -530,7 +483,7 @@ class TemplateDataPreparer {
 			$address_columns[] = $shipping_card;
 		}
 
-		return $address_columns;
+		return apply_filters( 'winv_template_address_columns', $address_columns, $order, $context );
 	}
 
 	/**
@@ -541,10 +494,9 @@ class TemplateDataPreparer {
 	 * @param array                    $flags Enabled flags.
 	 * @param array                    $labels Configured labels.
 	 * @param array                    $values Source values.
-	 * @param array                    $order_meta_config Selected order meta config.
 	 * @return array
 	 */
-	protected static function build_meta_rows( $doc_type, $order, array $flags, array $labels, array $values, array $order_meta_config = array() ) {
+	protected static function build_meta_rows( $doc_type, $order, array $flags, array $labels, array $values ) {
 		$meta_rows = array();
 
 		if ( 'cn' === $doc_type ) {
@@ -597,21 +549,10 @@ class TemplateDataPreparer {
 			);
 		}
 
-		// integrators add custom rows
+		// Integrators add custom rows.
 		$meta_rows = apply_filters( 'winv_order_meta_rows', $meta_rows, $order );
 
 		return $meta_rows;
-	}
-
-	/**
-	 * Build configured order meta rows.
-	 *
-	 * @param WC_Order|WC_Order_Refund $order Order instance.
-	 * @param array                    $meta_config Selected order meta config.
-	 * @return array
-	 */
-	protected static function build_configured_order_meta_rows( $order, array $meta_config = array() ) {
-		return array();
 	}
 
 	/**
@@ -623,7 +564,7 @@ class TemplateDataPreparer {
 	 * @param array  $items Prepared line items.
 	 * @return array
 	 */
-	protected static function build_product_columns( $doc_type, array $flags, array $labels, array $items = array() ) {
+	protected static function build_product_columns( $doc_type, array $flags, array $labels, array $items = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Preserve the extension signature; Pro overrides inspect items for deposit columns.
 		$column_weights = array(
 			'image'         => 8,
 			'description'   => 30,
@@ -763,11 +704,10 @@ class TemplateDataPreparer {
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
 	 * @param array                    $flags Enabled flags.
 	 * @param array                    $labels Configured labels.
-	 * @param array                    $vat_config VAT settings.
-	 * @param array                    $customer_meta_config Selected customer meta rows.
+	 * @param array                    $context Document settings and type for extensions.
 	 * @return array
 	 */
-	protected static function build_customer_info_card( $order, array $flags, array $labels, array $vat_config, array $customer_meta_config = array() ) {
+	protected static function build_customer_info_card( $order, array $flags, array $labels, array $context ) {
 		$card = array(
 			'title' => $labels['customerInfoLabel'],
 			'name'  => OrderHelper::get_person_name( $order, 'shipping' ),
@@ -811,27 +751,7 @@ class TemplateDataPreparer {
 			$card['name'] = OrderHelper::get_person_name( $order, 'billing' );
 		}
 
-		return $card;
-	}
-
-	/**
-	 * Read the canonical checkout VAT/tax ID from order meta.
-	 *
-	 * @param WC_Order|WC_Order_Refund $order Order instance.
-	 * @return string
-	 */
-	protected static function get_checkout_tax_id( $order ) {
-		return '';
-	}
-
-	/**
-	 * Normalize configured meta rows.
-	 *
-	 * @param array $items Selected meta config rows.
-	 * @return array
-	 */
-	protected static function normalize_meta_config( $items ) {
-		return array();
+		return apply_filters( 'winv_template_customer_info', $card, $order, $context );
 	}
 
 	/**
@@ -839,12 +759,11 @@ class TemplateDataPreparer {
 	 *
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
 	 * @param array                    $flags Enabled flags.
-	 * @param array                    $product_meta_config Selected product meta config.
 	 * @param string                   $product_sorting Product sorting mode.
 	 * @param bool                     $is_credit_note Whether items are being built for a credit note.
 	 * @return array
 	 */
-	protected static function build_items( $order, array $flags, array $product_meta_config = array(), $product_sorting = '', $is_credit_note = false ) {
+	protected static function build_items( $order, array $flags, $product_sorting = '', $is_credit_note = false ) {
 		$items          = method_exists( $order, 'get_items' ) ? $order->get_items( 'line_item' ) : array();
 		$prepared_items = array();
 
@@ -863,13 +782,13 @@ class TemplateDataPreparer {
 			$product_image_url = $item_data['image_url'];
 
 			$prepared_items[] = array(
+				'order_item_id'    => (int) $item->get_id(),
 				'after_discount'   => $item_data['after_discount'],
 				'amount'           => $item_data['amount'],
 				'discount_percent' => $item_data['discount_percent'],
 				'dimensions'       => static::get_product_dimensions_display( $product ),
 				'image_url'        => $product_image_url,
 				'name'             => $item_data['name'],
-				'product_meta'     => static::build_item_product_meta_rows( $product, $product_meta_config ),
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
 				'tax_percent'      => $is_credit_note ? '' : $item_data['tax_percent'],
@@ -890,12 +809,11 @@ class TemplateDataPreparer {
 	 *
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
 	 * @param array                    $flags Enabled flags.
-	 * @param array                    $product_meta_config Selected product meta config.
 	 * @param string                   $product_sorting Product sorting.
 	 * @param bool                     $is_credit_note Whether items are being built for a credit note.
 	 * @return array
 	 */
-	protected static function build_free_line_items( $order, array $flags, array $product_meta_config = array(), $product_sorting = '', $is_credit_note = false ) {
+	protected static function build_free_line_items( $order, array $flags, $product_sorting = '', $is_credit_note = false ) {
 		$items          = method_exists( $order, 'get_items' ) ? $order->get_items( 'line_item' ) : array();
 		$prepared_items = array();
 
@@ -917,13 +835,13 @@ class TemplateDataPreparer {
 			$product_image_url = $item_data['image_url'];
 
 			$prepared_items[] = array(
+				'order_item_id'    => (int) $item->get_id(),
 				'after_discount'   => $item_data['after_discount'],
 				'amount'           => $item_data['amount'],
 				'discount_percent' => $item_data['discount_percent'],
 				'dimensions'       => static::get_product_dimensions_display( $product ),
 				'image_url'        => $product_image_url,
 				'name'             => $item_data['name'],
-				'product_meta'     => static::build_item_product_meta_rows( $product, $product_meta_config ),
 				'qty_display'      => $item_data['qty_display'],
 				'sku'              => $item_data['sku'],
 				'tax_percent'      => $is_credit_note ? '' : $item_data['tax_percent'],
@@ -1002,17 +920,6 @@ class TemplateDataPreparer {
 				)
 			)
 		);
-	}
-
-	/**
-	 * Build configured product meta rows for a line item.
-	 *
-	 * @param object|null $product Product object.
-	 * @param array       $product_meta_config Selected product meta config.
-	 * @return array
-	 */
-	protected static function build_item_product_meta_rows( $product, array $product_meta_config ) {
-		return array();
 	}
 
 	/**

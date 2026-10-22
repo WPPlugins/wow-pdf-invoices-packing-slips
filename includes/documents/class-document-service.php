@@ -17,9 +17,11 @@ use WINV\Includes\Documents\Abstracts\HistoricalSettingsDocument;
 use WINV\Includes\Documents\Abstracts\NumberedDocument;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Filesystem\TempDirs;
+use WINV\Includes\Filesystem\PrivateStorageException;
 use WINV\Includes\Makers\MpdfMaker;
 use WINV\Includes\Utils\OrderHelper;
 use WINV\Includes\Utils\Sanitizer;
+use WINV\Includes\Utils\BuilderValidator;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -372,6 +374,7 @@ final class DocumentService {
 	 * @param string $doc_type Doc type.
 	 * @param array  $preview_data Unsaved builder settings.
 	 * @return array{bytes:string,filename:string,mime:string}|null
+	 * @throws PrivateStorageException When private storage is unavailable.
 	 */
 	public static function render_preview_document_for_order( $order_id, $doc_type, $preview_data = array() ) {
 		return self::render_preview_pdf_for_order( $order_id, $doc_type, $preview_data );
@@ -384,6 +387,7 @@ final class DocumentService {
 	 * @param string $doc_type Doc type.
 	 * @param array  $args Render options.
 	 * @return array{bytes:string,filename:string,mime:string}|null
+	 * @throws PrivateStorageException When private storage is unavailable.
 	 */
 	public static function render_document_for_order( $order_id, $doc_type, $args = array() ) {
 		$order_id     = absint( $order_id );
@@ -405,6 +409,9 @@ final class DocumentService {
 		$doc_data = DB::get_instance()->get_data()[ $doc_type ] ?? array();
 
 		if ( $is_preview ) {
+			if ( is_wp_error( BuilderValidator::validate_preview( $preview_data, $doc_type ) ) ) {
+				return null;
+			}
 			// Defense in depth: this is a public static entry point, so re-sanitize
 			// the preview payload here even though callers should sanitize at intake.
 			$preview_data = Sanitizer::sanitize_document_data( $preview_data, $doc_type );
@@ -417,6 +424,8 @@ final class DocumentService {
 			return null;
 		}
 
+		// Check storage before document construction can persist invoice metadata.
+		$dirs         = TempDirs::ensure_all();
 		$doc_instance = self::instantiate_document( $order, $doc_type, ! $is_preview, $doc_data, $is_preview );
 
 		if ( is_null( $doc_instance ) ) {
@@ -438,7 +447,7 @@ final class DocumentService {
 				'order_id' => $order_id,
 				'doc_data' => $doc_data,
 				'preview'  => $is_preview,
-				'dirs'     => TempDirs::ensure_all(),
+				'dirs'     => $dirs,
 				'settings' => DB::get_instance()->get_settings(),
 			)
 		);
@@ -468,18 +477,23 @@ final class DocumentService {
 			return null;
 		}
 
-		// No caching: always regenerate. A transient file is written only
-		// because email attachments require a real file path; it lives in the
-		// private temp dir (never the public uploads folder) and is not reused.
-		$result = self::render_document_for_order( $order_id, $doc_type );
-		if ( ! $result || '' === $result['bytes'] ) {
+		try {
+			// No caching: always regenerate. A transient file is written only
+			// because email attachments require a real file path; it lives in the
+			// private temp dir (never the public uploads folder) and is not reused.
+			$result = self::render_document_for_order( $order_id, $doc_type );
+			if ( ! $result || '' === $result['bytes'] ) {
+				return null;
+			}
+
+			$path = self::get_attachment_path( $doc_type, $order );
+			TempDirs::write_cache( $path, $result['bytes'] );
+
+			return TempDirs::cache_exists( $path ) ? $path : null;
+		} catch ( PrivateStorageException $error ) {
+			// Email delivery can continue without an unsafe document attachment.
 			return null;
 		}
-
-		$path = self::get_attachment_path( $doc_type, $order );
-		TempDirs::write_cache( $path, $result['bytes'] );
-
-		return TempDirs::cache_exists( $path ) ? $path : null;
 	}
 
 	/**

@@ -11,7 +11,6 @@ use WINV\Includes\DB;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentVerification;
-use WINV\Includes\Utils\Flags;
 use WC_Order;
 use WC_Order_Refund;
 

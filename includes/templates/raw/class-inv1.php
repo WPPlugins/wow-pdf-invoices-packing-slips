@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore Squiz.Commenting.FileComment.Missing -- Raw template follows project documentation conventions.
 
 namespace WINV\Includes\Templates\Raw;
 
@@ -20,27 +20,22 @@ class Inv1 extends BaseTemplate {
 	 * @inheritDoc
 	 */
 	public function echo_html() {
-		$css                    = CssHelper::from_prepared_data( is_array( $this->prepared_data ) ? $this->prepared_data : array() );
-		$prepared               = is_array( $this->prepared_data ) ? $this->prepared_data : array();
-		$address_columns        = $prepared['address_columns'] ?? array();
-		$barcode_code           = (string) ( $prepared['barcode_code'] ?? '' );
-		$customer_note          = (string) ( $prepared['customer_note'] ?? '' );
-		$flags                  = $prepared['flags'] ?? array();
-		$footer_html            = (string) ( $prepared['footer_html'] ?? '' );
-		$items                  = $prepared['items'] ?? array();
-		$free_line_items        = $prepared['freeLineItems'] ?? array();
-		$logo_size              = (int) ( $prepared['logo_size'] ?? 10 );
-		$logo_url               = (string) ( $prepared['logo_url'] ?? '' );
-		$labels                 = is_array( $prepared['labels'] ?? null ) ? $prepared['labels'] : array();
-		$meta_rows              = $prepared['meta_rows'] ?? array();
-		$order_note_label       = (string) ( $labels['orderNoteLabel'] ?? esc_html__( 'Order Note', 'wow-pdf-invoices-packing-slips' ) );
-		$payment_method_label   = (string) ( $labels['paymentMethodLabel'] ?? esc_html__( 'Payment Method', 'wow-pdf-invoices-packing-slips' ) );
-		$product_columns        = $prepared['product_columns'] ?? array();
-		$qr_code_html           = '';
-		$store_profile          = $prepared['store_profile'] ?? array();
-		$terms_conditions_label = (string) ( $labels['termsConditionsLabel'] ?? esc_html__( 'Terms & Conditions', 'wow-pdf-invoices-packing-slips' ) );
-		$terms_html             = (string) ( $prepared['terms_html'] ?? '' );
-		$totals                 = $prepared['totals'] ?? array();
+		$css                  = CssHelper::from_prepared_data( is_array( $this->prepared_data ) ? $this->prepared_data : array() );
+		$prepared             = is_array( $this->prepared_data ) ? $this->prepared_data : array();
+		$address_columns      = $prepared['address_columns'] ?? array();
+		$customer_note        = (string) ( $prepared['customer_note'] ?? '' );
+		$flags                = $prepared['flags'] ?? array();
+		$items                = $prepared['items'] ?? array();
+		$free_line_items      = $prepared['freeLineItems'] ?? array();
+		$logo_size            = (int) ( $prepared['logo_size'] ?? 10 );
+		$logo_url             = (string) ( $prepared['logo_url'] ?? '' );
+		$labels               = is_array( $prepared['labels'] ?? null ) ? $prepared['labels'] : array();
+		$meta_rows            = $prepared['meta_rows'] ?? array();
+		$order_note_label     = (string) ( $labels['orderNoteLabel'] ?? esc_html__( 'Order Note', 'wow-pdf-invoices-packing-slips' ) );
+		$payment_method_label = (string) ( $labels['paymentMethodLabel'] ?? esc_html__( 'Payment Method', 'wow-pdf-invoices-packing-slips' ) );
+		$product_columns      = $prepared['product_columns'] ?? array();
+		$store_profile        = $prepared['store_profile'] ?? array();
+		$totals               = $prepared['totals'] ?? array();
 
 		$font_sizes = array(
 			'h1'         => 23.25,
@@ -287,19 +282,6 @@ class Inv1 extends BaseTemplate {
 														<?php echo esc_html( $item['name'] ); ?>
 													</td>
 												</tr>
-												<?php if ( ! empty( $item['product_meta'] ) ) : ?>
-													<?php foreach ( $item['product_meta'] as $meta_row ) : ?>
-														<tr>
-															<td style="padding: 0 0 4px 0; color: #6f6f6f; line-height: 1.2;" class="fs-body-tiny">
-																<?php if ( '' !== trim( $meta_row['label'] ) ) : ?>
-																	<?php echo esc_html( $meta_row['label'] ); ?>
-																	<?php echo ': '; ?>
-																<?php endif; ?>
-																<?php echo esc_html( $meta_row['value'] ); ?>
-															</td>
-														</tr>
-													<?php endforeach; ?>
-												<?php endif; ?>
 												<?php if ( '' !== $item['variation'] ) : ?>
 													<tr>
 														<td style="padding: 0; color: #6f6f6f; line-height: 1.2;" class="fs-body-small">
@@ -423,6 +405,7 @@ class Inv1 extends BaseTemplate {
 				</tr>
 			</table>
 
+			<?php do_action( 'winv_invoice_body_close', $this ); ?>
 		</body>
 		<?php
 	}

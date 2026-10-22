@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore Squiz.Commenting.FileComment.Missing -- Raw template follows project documentation conventions.
 
 namespace WINV\Includes\Templates\Raw;
 
@@ -19,26 +19,21 @@ class Ps1 extends BaseTemplate {
 	 * @inheritDoc
 	 */
 	public function echo_html() {
-		$prepared               = is_array( $this->prepared_data ) ? $this->prepared_data : array();
-		$css                    = CssHelper::from_prepared_data( $prepared );
-		$address_columns        = is_array( $prepared['address_columns'] ?? null ) ? $prepared['address_columns'] : array();
-		$barcode_code           = (string) ( $prepared['barcode_code'] ?? '' );
-		$brand_color            = (string) ( $prepared['brand_color'] ?? '#202020' );
-		$customer_note          = (string) ( $prepared['customer_note'] ?? '' );
-		$flags                  = is_array( $prepared['flags'] ?? null ) ? $prepared['flags'] : array();
-		$footer_html            = (string) ( $prepared['footer_html'] ?? '' );
-		$items                  = is_array( $prepared['items'] ?? null ) ? $prepared['items'] : array();
-		$free_line_items        = is_array( $prepared['freeLineItems'] ?? null ) ? $prepared['freeLineItems'] : array();
-		$labels                 = is_array( $prepared['labels'] ?? null ) ? $prepared['labels'] : array();
-		$meta_rows              = is_array( $prepared['meta_rows'] ?? null ) ? $prepared['meta_rows'] : array();
-		$order_note_label       = (string) ( $labels['orderNoteLabel'] ?? esc_html__( 'Order Note', 'wow-pdf-invoices-packing-slips' ) );
-		$payment_method_label   = (string) ( $labels['paymentMethodLabel'] ?? esc_html__( 'Payment Method', 'wow-pdf-invoices-packing-slips' ) );
-		$product_columns        = is_array( $prepared['product_columns'] ?? null ) ? $prepared['product_columns'] : array();
-		$qr_code_html           = '';
-		$store_profile          = is_array( $prepared['store_profile'] ?? null ) ? $prepared['store_profile'] : array();
-		$terms_conditions_label = (string) ( $labels['termsConditionsLabel'] ?? esc_html__( 'Terms & Conditions', 'wow-pdf-invoices-packing-slips' ) );
-		$terms_html             = (string) ( $prepared['terms_html'] ?? '' );
-		$totals                 = is_array( $prepared['totals'] ?? null ) ? $prepared['totals'] : array();
+		$prepared             = is_array( $this->prepared_data ) ? $this->prepared_data : array();
+		$css                  = CssHelper::from_prepared_data( $prepared );
+		$address_columns      = is_array( $prepared['address_columns'] ?? null ) ? $prepared['address_columns'] : array();
+		$brand_color          = (string) ( $prepared['brand_color'] ?? '#202020' );
+		$customer_note        = (string) ( $prepared['customer_note'] ?? '' );
+		$flags                = is_array( $prepared['flags'] ?? null ) ? $prepared['flags'] : array();
+		$items                = is_array( $prepared['items'] ?? null ) ? $prepared['items'] : array();
+		$free_line_items      = is_array( $prepared['freeLineItems'] ?? null ) ? $prepared['freeLineItems'] : array();
+		$labels               = is_array( $prepared['labels'] ?? null ) ? $prepared['labels'] : array();
+		$meta_rows            = is_array( $prepared['meta_rows'] ?? null ) ? $prepared['meta_rows'] : array();
+		$order_note_label     = (string) ( $labels['orderNoteLabel'] ?? esc_html__( 'Order Note', 'wow-pdf-invoices-packing-slips' ) );
+		$payment_method_label = (string) ( $labels['paymentMethodLabel'] ?? esc_html__( 'Payment Method', 'wow-pdf-invoices-packing-slips' ) );
+		$product_columns      = is_array( $prepared['product_columns'] ?? null ) ? $prepared['product_columns'] : array();
+		$store_profile        = is_array( $prepared['store_profile'] ?? null ) ? $prepared['store_profile'] : array();
+		$totals               = is_array( $prepared['totals'] ?? null ) ? $prepared['totals'] : array();
 
 		$font_sizes = array(
 			'h1'         => 23.25,
@@ -262,19 +257,6 @@ class Ps1 extends BaseTemplate {
 														<?php echo esc_html( (string) ( $item['name'] ?? '' ) ); ?>
 													</td>
 												</tr>
-												<?php if ( ! empty( $item['product_meta'] ) ) : ?>
-													<?php foreach ( (array) $item['product_meta'] as $meta_row ) : ?>
-														<tr>
-															<td style="padding-top: 2px; color: #6f6f6f; line-height: 1.4;" class="fs-body-tiny">
-																<?php if ( '' !== trim( (string) ( $meta_row['label'] ?? '' ) ) ) : ?>
-																	<span style="color: #4a4a4a;"><?php echo esc_html( (string) $meta_row['label'] ); ?>:</span>
-																	<?php echo ' '; ?>
-																<?php endif; ?>
-																<?php echo esc_html( (string) ( $meta_row['value'] ?? '' ) ); ?>
-															</td>
-														</tr>
-													<?php endforeach; ?>
-												<?php endif; ?>
 												<?php if ( '' !== trim( (string) ( $item['variation'] ?? '' ) ) ) : ?>
 													<tr>
 														<td style="padding-top: 5px; color: #757575; line-height: 1.2;" class="fs-body-small">
@@ -357,6 +339,7 @@ class Ps1 extends BaseTemplate {
 					</td>
 				</tr>
 			</table>
+			<?php do_action( 'winv_invoice_body_close', $this ); ?>
 		</body>
 		<?php
 	}

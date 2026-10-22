@@ -103,7 +103,7 @@ final class Campaigns {
 			// 'countdown_duration' => 259200, // Seconds; 3 days.
 			// 'countdown_color'    => '#3CF357',
 			// )
-			// ),
+			// ), // End of campaign entry.
 		);
 	}
 
@@ -147,7 +147,7 @@ final class Campaigns {
 			// 'banner_src' => WINV_URL . 'assets/img/dashboard_banner/spring_disount.png',
 			// 'utm_key'    => 'sub_menu_offer',
 			// )
-			// ),
+			// ), // End of campaign entry.
 		);
 	}
 }

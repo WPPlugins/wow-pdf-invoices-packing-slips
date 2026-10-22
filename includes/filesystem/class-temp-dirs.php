@@ -49,162 +49,190 @@ final class TempDirs {
 	}
 
 	/**
-	 * Get the base working directory.
+	 * Select an off-web working directory. No public fallback is permitted.
 	 *
-	 * Prefers WordPress' private temp directory (get_temp_dir(), typically
-	 * the system temp path) — never the public uploads folder — so transient
-	 * files needed for PDF generation (mpdf temp files, email attachments,
-	 * bulk-export bundles) are not web-accessible. Nothing here is a cache:
-	 * documents are regenerated on demand and files are transient.
-	 *
-	 * Some restricted hosts (open_basedir, read-only system temp) make
-	 * get_temp_dir() unusable. In that case this falls back to a directory
-	 * under wp-content/uploads so document generation still works — callers
-	 * that create subdirectories always run harden_directory() on that
-	 * fallback path so no personal data is left exposed there.
-	 *
-	 * A per-site suffix keeps installs from colliding in a shared temp dir.
-	 *
-	 * @return string Absolute path.
+	 * @return string Absolute private path.
+	 * @throws PrivateStorageException When no private location is available.
 	 */
 	public static function base_dir() {
 		$slug = 'wow-pdf-invoices-packing-slips-' . substr( md5( ABSPATH ), 0, 8 );
-		$temp = untrailingslashit( get_temp_dir() ) . '/' . $slug;
-
-		if ( self::is_usable_dir( $temp ) ) {
-			return $temp;
+		if ( defined( 'WINV_PRIVATE_TEMP_DIR' ) ) {
+			$configured = constant( 'WINV_PRIVATE_TEMP_DIR' );
+			if ( ! is_string( $configured ) || '' === $configured ) {
+				throw new PrivateStorageException();
+			}
+			return self::prepare_private_directory( untrailingslashit( $configured ) . '/' . $slug );
 		}
 
-		$upload_dir = wp_upload_dir( null, false );
-		$basedir    = isset( $upload_dir['basedir'] ) ? untrailingslashit( (string) $upload_dir['basedir'] ) : '';
-
-		return $basedir . '/wow-pdf-invoices-packing-slips';
-	}
-
-	/**
-	 * Check whether a directory exists (or can be created) and is writable.
-	 *
-	 * @param string $dir Absolute directory path.
-	 * @return bool
-	 */
-	private static function is_usable_dir( $dir ) {
-		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
-			return false;
+		$candidates = array( untrailingslashit( get_temp_dir() ) . '/' . $slug, untrailingslashit( sys_get_temp_dir() ) . '/' . $slug );
+		$upload_tmp = ini_get( 'upload_tmp_dir' );
+		if ( is_string( $upload_tmp ) && '' !== $upload_tmp ) {
+			$candidates[] = untrailingslashit( $upload_tmp ) . '/' . $slug;
 		}
-
-		return wp_is_writable( $dir );
-	}
-
-	/**
-	 * Delete the legacy public working directory left by older versions.
-	 *
-	 * Earlier versions stored generated PDFs (with personal data) under
-	 * wp-content/uploads. Those files are no longer created; this removes any
-	 * that remain so no personal data is left in the public folder. Runs once,
-	 * guarded by an option flag.
-	 *
-	 * @return void
-	 */
-	public static function purge_legacy_public_dir(): void {
-		if ( get_option( 'winv_legacy_public_purged' ) ) {
-			return;
-		}
-
-		$upload_dir = wp_upload_dir( null, false );
-		$basedir    = isset( $upload_dir['basedir'] ) ? untrailingslashit( (string) $upload_dir['basedir'] ) : '';
-
-		if ( '' !== $basedir ) {
-			$legacy = $basedir . '/wow-pdf-invoices-packing-slips';
-
-			if ( is_dir( $legacy ) ) {
-				self::delete_directory( $legacy );
+		/** Filters complete candidate base paths; every candidate is checked. */
+		$candidates = apply_filters( 'winv_private_temp_candidates', $candidates );
+		foreach ( is_array( $candidates ) ? array_unique( $candidates ) : array() as $candidate ) {
+			try {
+				return self::prepare_private_directory( $candidate );
+			} catch ( PrivateStorageException $error ) {
+				// Try the next off-web location, never the uploads directory.
+				continue;
 			}
 		}
-
-		update_option( 'winv_legacy_public_purged', 1, false );
+		throw new PrivateStorageException();
 	}
 
 	/**
-	 * Ensure and return a subdirectory under the base working directory.
+	 * Resolve symlinks in existing ancestors before creating or accessing a path.
+	 *
+	 * @param string $path Absolute local path.
+	 * @return string Canonical path, including any not-yet-existing suffix.
+	 * @throws PrivateStorageException On an invalid path.
+	 */
+	private static function canonical_path( $path ) {
+		if ( ! is_string( $path ) || '' === $path || false !== strpos( $path, "\0" ) ) {
+			throw new PrivateStorageException();
+		}
+		$path = wp_normalize_path( $path );
+		if ( ! preg_match( '#^(?:/|[A-Za-z]:/)#', $path ) || preg_match( '#(?:^|/)\.\.?(?:/|$)#', $path ) || false !== strpos( $path, '://' ) ) {
+			throw new PrivateStorageException();
+		}
+		$path   = rtrim( $path, '/' );
+		$cursor = '' === $path ? '/' : $path;
+		$suffix = array();
+		while ( ! file_exists( $cursor ) && ! is_link( $cursor ) ) {
+			$suffix[] = basename( $cursor );
+			$parent   = dirname( $cursor );
+			if ( $parent === $cursor ) {
+				throw new PrivateStorageException();
+			}
+			$cursor = $parent;
+		}
+		$resolved = realpath( $cursor );
+		if ( false === $resolved || ( ! empty( $suffix ) && ! is_dir( $resolved ) ) ) {
+			throw new PrivateStorageException();
+		}
+		return untrailingslashit( wp_normalize_path( $resolved ) ) . ( $suffix ? '/' . implode( '/', array_reverse( $suffix ) ) : '' );
+	}
+
+	/**
+	 * Compare paths using complete directory boundaries.
+	 *
+	 * @param string $path Candidate path.
+	 * @param string $root Parent path.
+	 * @return bool
+	 */
+	private static function within( $path, $root ) {
+		if ( '\\' === DIRECTORY_SEPARATOR ) {
+			$path = strtolower( $path );
+			$root = strtolower( $root );
+		}
+		return $path === $root || 0 === strpos( $path, $root . '/' );
+	}
+
+	/**
+	 * Create a private directory, including renderer-supplied temp directories.
+	 *
+	 * Hosts must register additional served aliases through winv_public_storage_roots.
+	 *
+	 * @param string $path Absolute directory path.
+	 * @return string Canonical private directory.
+	 * @throws PrivateStorageException On a public, invalid, or unwritable path.
+	 */
+	public static function prepare_private_directory( $path ) {
+		$path    = self::canonical_path( $path );
+		$uploads = wp_upload_dir( null, false );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Server filesystem configuration; canonical_path validates it.
+		$document_root = $_SERVER['DOCUMENT_ROOT'] ?? '';
+		$roots         = array( ABSPATH, defined( 'WP_CONTENT_DIR' ) ? WP_CONTENT_DIR : ABSPATH . 'wp-content', $uploads['basedir'] ?? '', $document_root );
+		/** Filters absolute web-served roots, including host-specific aliases. */
+		$filtered_roots = apply_filters( 'winv_public_storage_roots', $roots );
+		if ( ! is_array( $filtered_roots ) ) {
+			throw new PrivateStorageException();
+		}
+		$roots = array_merge( $roots, $filtered_roots );
+		foreach ( $roots as $root ) {
+			if ( '' === $root ) {
+				continue;
+			}
+			$root = self::canonical_path( $root );
+			// Also reject shared ancestors: never chmod /tmp, /, or a web-root parent.
+			if ( self::within( $path, $root ) || self::within( $root, $path ) ) {
+				throw new PrivateStorageException();
+			}
+		}
+		if ( '' === $path || dirname( $path ) === $path || ! wp_mkdir_p( $path ) || ! is_dir( $path ) || self::canonical_path( $path ) !== $path ) {
+			throw new PrivateStorageException();
+		}
+		$filesystem = self::filesystem();
+		if ( ! $filesystem || ! $filesystem->chmod( $path, 0700 ) || ! wp_is_writable( $path ) ) {
+			throw new PrivateStorageException();
+		}
+		clearstatcache( true, $path );
+		if ( '\\' !== DIRECTORY_SEPARATOR && 0700 !== ( fileperms( $path ) & 0777 ) ) {
+			throw new PrivateStorageException();
+		}
+		return $path;
+	}
+
+	/**
+	 * Retry removal of legacy public files, including incorrectly marked purges.
+	 *
+	 * @return bool Whether removal was verified.
+	 */
+	public static function purge_legacy_public_dir(): bool {
+		$uploads = wp_upload_dir( null, false );
+		$basedir = $uploads['basedir'] ?? '';
+		if ( ! is_string( $basedir ) || '' === $basedir ) {
+			delete_option( 'winv_legacy_public_purged' );
+			return false;
+		}
+		$legacy = untrailingslashit( $basedir ) . '/wow-pdf-invoices-packing-slips';
+		if ( ( file_exists( $legacy ) || is_link( $legacy ) ) && ! self::delete_directory( $legacy ) ) {
+			delete_option( 'winv_legacy_public_purged' );
+			return false;
+		}
+		clearstatcache( true, $legacy );
+		if ( file_exists( $legacy ) || is_link( $legacy ) ) {
+			delete_option( 'winv_legacy_public_purged' );
+			return false;
+		}
+		update_option( 'winv_legacy_public_purged', 1, false );
+		return true;
+	}
+
+	/**
+	 * Ensure a subdirectory under the private base.
 	 *
 	 * @param string $name Directory name.
 	 * @return string Absolute path.
+	 * @throws PrivateStorageException When private storage is unavailable.
 	 */
 	public static function ensure_subdir( $name ) {
-		$name = sanitize_key( $name );
 		$base = self::base_dir();
-		$dir  = untrailingslashit( $base ) . '/' . $name;
-
-		if ( ! wp_mkdir_p( $dir ) ) {
-			// Return the intended path; callers can handle writability checks.
-			return $dir;
+		$name = sanitize_key( $name );
+		$path = '' === $name ? $base : $base . '/' . $name;
+		$path = self::canonical_path( $path );
+		if ( ! self::within( $path, $base ) ) {
+			throw new PrivateStorageException();
 		}
-
-		// If base_dir() had to fall back to the public uploads folder, harden
-		// this subdirectory against direct access/listing (personal data may
-		// be written here). No-op when running from the private temp dir.
-		if ( self::is_under_uploads( $base ) ) {
-			self::harden_directory( $dir );
-		}
-
-		return $dir;
+		return self::prepare_private_directory( $path );
 	}
 
 	/**
-	 * Whether a path sits under the site's uploads basedir (i.e. base_dir()
-	 * fell back to a public location instead of the private temp dir).
+	 * Require a file path inside the private plugin base.
 	 *
-	 * @param string $path Absolute path to check.
-	 * @return bool
+	 * @param string $path File path.
+	 * @return string Canonical path.
+	 * @throws PrivateStorageException On a boundary violation.
 	 */
-	private static function is_under_uploads( $path ) {
-		$upload_dir = wp_upload_dir( null, false );
-		$basedir    = isset( $upload_dir['basedir'] ) ? untrailingslashit( (string) $upload_dir['basedir'] ) : '';
-
-		return '' !== $basedir && 0 === strpos( untrailingslashit( $path ), $basedir );
-	}
-
-	/**
-	 * Protect a fallback directory (used only when the private temp dir is
-	 * unavailable) from direct web access and directory listing.
-	 *
-	 * @param string $dir Absolute directory path.
-	 * @return void
-	 */
-	private static function harden_directory( $dir ) {
-		$filesystem = self::filesystem();
-
-		if ( ! $filesystem ) {
-			return;
+	private static function private_file_path( $path ) {
+		$base = self::base_dir();
+		$path = self::canonical_path( $path );
+		if ( $path === $base || ! self::within( $path, $base ) || is_dir( $path ) ) {
+			throw new PrivateStorageException();
 		}
-
-		$index = untrailingslashit( $dir ) . '/index.php';
-		if ( ! file_exists( $index ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
-			$filesystem->put_contents(
-				$index,
-				"<?php\n// Silence is golden.\n",
-				defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644
-			);
-		}
-
-		$htaccess = untrailingslashit( $dir ) . '/.htaccess';
-		if ( ! file_exists( $htaccess ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
-			$rules = "# Deny direct access to files containing personal data.\n"
-				. "Options -Indexes\n"
-				. "<IfModule mod_authz_core.c>\n"
-				. "\tRequire all denied\n"
-				. "</IfModule>\n"
-				. "<IfModule !mod_authz_core.c>\n"
-				. "\tOrder allow,deny\n"
-				. "\tDeny from all\n"
-				. "</IfModule>\n";
-
-			$filesystem->put_contents(
-				$htaccess,
-				$rules,
-				defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644
-			);
-		}
+		return $path;
 	}
 
 	/**
@@ -229,7 +257,12 @@ final class TempDirs {
 	 * @return bool
 	 */
 	public static function cache_exists( string $path ): bool {
-		return file_exists( $path ) && is_readable( $path ) && is_file( $path ) && filesize( $path ) > 0; // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
+		try {
+			$path = self::private_file_path( $path );
+		} catch ( PrivateStorageException $error ) {
+			return false;
+		}
+		return is_readable( $path ) && is_file( $path ) && filesize( $path ) > 0;
 	}
 
 	/**
@@ -259,23 +292,44 @@ final class TempDirs {
 	 * @param string $path Cache path.
 	 * @param string $bytes Cache bytes.
 	 * @return void
+	 * @throws PrivateStorageException If a private write cannot be verified.
 	 */
 	public static function write_cache( string $path, string $bytes ): void {
 		if ( '' === $bytes ) {
 			return;
 		}
 
-		$dir = dirname( $path );
-		if ( ! is_dir( $dir ) ) {
-			wp_mkdir_p( $dir );
-		}
-
+		$path = self::private_file_path( $path );
+		self::prepare_private_directory( dirname( $path ) );
 		$filesystem = self::filesystem();
-		if ( ! $filesystem ) {
-			return;
+		if ( ! $filesystem || ! $filesystem->put_contents( $path, $bytes, 0600 ) ) {
+			throw new PrivateStorageException();
 		}
+		clearstatcache( true, $path );
+		self::restrict_cache_file( $path );
+		if ( ! self::cache_exists( $path ) || filesize( $path ) !== strlen( $bytes ) ) {
+			self::delete_cache( $path );
+			throw new PrivateStorageException();
+		}
+	}
 
-		$filesystem->put_contents( $path, $bytes, defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : 0644 );
+	/**
+	 * Protect a file produced by an external writer, such as ZipArchive.
+	 *
+	 * @param string $path Private file path.
+	 * @return void
+	 * @throws PrivateStorageException If permissions cannot be verified.
+	 */
+	public static function restrict_cache_file( string $path ): void {
+		$path       = self::private_file_path( $path );
+		$filesystem = self::filesystem();
+		if ( ! is_file( $path ) || ! $filesystem || ! $filesystem->chmod( $path, 0600 ) ) {
+			throw new PrivateStorageException();
+		}
+		clearstatcache( true, $path );
+		if ( '\\' !== DIRECTORY_SEPARATOR && 0600 !== ( fileperms( $path ) & 0777 ) ) {
+			throw new PrivateStorageException();
+		}
 	}
 
 	/**
@@ -285,6 +339,11 @@ final class TempDirs {
 	 * @return bool
 	 */
 	public static function delete_cache( string $path ): bool {
+		try {
+			$path = self::private_file_path( $path );
+		} catch ( PrivateStorageException $error ) {
+			return false;
+		}
 		if ( ! file_exists( $path ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_exists
 			return true;
 		}
@@ -305,7 +364,11 @@ final class TempDirs {
 	 * @return int Number of deleted files and empty directories.
 	 */
 	public static function cleanup_attachments( int $max_age_seconds = 3 * DAY_IN_SECONDS ): int {
-		$attachments = self::ensure_subdir( 'attachments' );
+		try {
+			$attachments = self::ensure_subdir( 'attachments' );
+		} catch ( PrivateStorageException $error ) {
+			return 0;
+		}
 
 		if ( ! is_dir( $attachments ) || ! is_readable( $attachments ) ) {
 			return 0;
@@ -315,7 +378,7 @@ final class TempDirs {
 		$cutoff  = time() - max( 0, $max_age_seconds );
 
 		foreach ( new \DirectoryIterator( $attachments ) as $entry ) {
-			if ( $entry->isDot() ) {
+			if ( $entry->isDot() || $entry->isLink() ) {
 				continue;
 			}
 
@@ -351,7 +414,11 @@ final class TempDirs {
 	 * @return int Number of deleted files and directories.
 	 */
 	public static function cleanup_bulk_export( int $max_age_seconds = 3 * DAY_IN_SECONDS ): int {
-		$bulk_export = self::ensure_subdir( 'bulk-export' );
+		try {
+			$bulk_export = self::ensure_subdir( 'bulk-export' );
+		} catch ( PrivateStorageException $error ) {
+			return 0;
+		}
 
 		if ( ! is_dir( $bulk_export ) || ! is_readable( $bulk_export ) ) {
 			return 0;
@@ -361,7 +428,7 @@ final class TempDirs {
 		$cutoff  = time() - max( 0, $max_age_seconds );
 
 		foreach ( new \DirectoryIterator( $bulk_export ) as $entry ) {
-			if ( $entry->isDot() ) {
+			if ( $entry->isDot() || $entry->isLink() ) {
 				continue;
 			}
 
@@ -393,17 +460,24 @@ final class TempDirs {
 	 * @return bool
 	 */
 	private static function delete_directory( string $path ): bool {
-		if ( ! is_dir( $path ) ) {
-			return false;
-		}
-
 		$filesystem = self::filesystem();
-
 		if ( ! $filesystem ) {
 			return false;
 		}
-
-		return $filesystem->delete( $path, true );
+		if ( is_link( $path ) || is_file( $path ) ) {
+			$filesystem->delete( $path, false, 'f' );
+		} elseif ( is_dir( $path ) && is_readable( $path ) ) {
+			foreach ( new \DirectoryIterator( $path ) as $entry ) {
+				if ( ! $entry->isDot() && ! self::delete_directory( $entry->getPathname() ) ) {
+					return false;
+				}
+			}
+			$filesystem->delete( $path, false, 'd' );
+		} else {
+			return false;
+		}
+		clearstatcache( true, $path );
+		return ! file_exists( $path ) && ! is_link( $path );
 	}
 
 	/**

@@ -48,10 +48,21 @@ class Utils {
 	 * @return void
 	 */
 	public static function enqueue_script( $handle, $script_name, $args = true ) {
+		if ( 'winv-editor-script' === $handle ) {
+			$core = self::get_script_asset( 'assets/js/winv-ui.js' );
+			wp_register_script( 'winv-ui', WINV_URL . 'assets/js/winv-ui.js', $core['dependencies'], $core['version'], true );
+			wp_set_script_translations( 'winv-ui', 'wow-pdf-invoices-packing-slips', WINV_PATH . 'languages/' );
+			self::enqueue_style( 'winv-ui-css', 'style-winv-ui', array( 'wp-components' ) );
+		}
 		$relative_script_path = 'assets/js/' . $script_name . '.js';
 		$script_path          = WINV_URL . $relative_script_path;
 		$assets               = self::get_script_asset( $relative_script_path );
-		wp_enqueue_script( $handle, $script_path, $assets['dependencies'], $assets['version'], $args );
+		$dependencies         = apply_filters( 'winv_script_dependencies', $assets['dependencies'], $handle, $script_name );
+		if ( 'winv-editor-script' === $handle ) {
+			$dependencies[] = 'winv-ui';
+			$dependencies   = array_values( array_unique( $dependencies ) );
+		}
+		wp_enqueue_script( $handle, $script_path, $dependencies, $assets['version'], $args );
 	}
 
 	/**

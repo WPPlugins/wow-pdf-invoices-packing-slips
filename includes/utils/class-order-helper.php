@@ -650,7 +650,7 @@ class OrderHelper {
 	 * @param array $totals Totals data from get_totals_data().
 	 * @return float
 	 */
-	protected static function get_partial_payment_deposit_amount( array $totals ) {
+	protected static function get_partial_payment_deposit_amount( array $totals ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Preserve the extension signature; Pro overrides consume totals for deposit calculations.
 		return null;
 	}
 
@@ -793,9 +793,6 @@ class OrderHelper {
 		$total_weight     = self::format_quantity( self::get_total_weight( $order ) );
 		$billing_address  = self::build_order_address_line( $order, 'billing' );
 		$shipping_address = self::build_order_address_line( $order, 'shipping' );
-		$vat_id           = null;
-		$billing_tax_id   = null !== $vat_id ? $vat_id : '';
-		$shipping_tax_id  = null !== $vat_id ? $vat_id : '';
 
 		$label = sprintf(
 			/* translators: 1: order number, 2: customer or company, 3: email */
@@ -820,11 +817,9 @@ class OrderHelper {
 			'billingAddress'   => $billing_address,
 			'billingPhone'     => $billing_phone,
 			'customMetaRows'   => $custom_meta_rows,
-			'billingTaxId'     => $billing_tax_id,
 			'shippingName'     => $shipping_name,
 			'shippingAddress'  => $shipping_address,
 			'shippingPhone'    => $shipping_phone,
-			'shippingTaxId'    => $shipping_tax_id,
 			'items'            => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['items'] : array() ) : self::get_preview_items( $order ),
 			'freeLineItems'    => $is_credit_note ? array() : self::get_free_line_items( $order ),
 			'subtotal'         => $is_credit_note ? '' : self::format_money( $totals['subtotal'], $order, true ),
@@ -857,28 +852,6 @@ class OrderHelper {
 			'creditNoteCase'   => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['case'] : null ) : null,
 			'creditNoteReason' => $is_credit_note ? ( $credit_note_preview ? $credit_note_preview['reason'] : null ) : null,
 		);
-	}
-
-	/**
-	 * Build credit-note preview overrides (items/totals) aggregated across
-	 * all of the order's refunds, using the same case-classified logic as
-	 * the PDF. Returns null when the order has no refund to preview (falls
-	 * back to the generic order-shaped preview upstream).
-	 *
-	 * @param WC_Order $order Parent order.
-	 * @return array{
-		return null;
-	}
-
-	/**
-	 * Read the configured VAT id for preview data.
-	 *
-	 * @param WC_Order $order Order instance.
-	 * @param string   $doc_type Document type.
-	 * @return string|null Null when no VAT source setting exists.
-	 */
-	protected static function get_preview_vat_id( WC_Order $order, $doc_type ) {
-		return null;
 	}
 
 	/**
