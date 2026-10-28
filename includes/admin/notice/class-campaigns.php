@@ -41,7 +41,7 @@ final class Campaigns {
 	 */
 	public static function hellobar_keys() {
 		return array(
-			'winv_helloBar_flash_sale_2026_oct',
+			'winv_helloBar_halloween_2026',
 		);
 	}
 
@@ -64,6 +64,12 @@ final class Campaigns {
 				'end'     => '2026-10-16 23:59 Asia/Dhaka',
 				'text'    => __( 'Up to 60% Off', 'wow-pdf-invoices-packing-slips' ),
 				'utm_key' => 'flash-sale',
+			),
+			array(
+				'start'   => '2026-10-27 00:00 Asia/Dhaka',
+				'end'     => '2026-11-03 23:59 Asia/Dhaka',
+				'text'    => __( 'Upgrade to Pro - Up to 65% Off', 'wow-pdf-invoices-packing-slips' ),
+				'utm_key' => 'halloween_meta',
 			),
 		);
 	}

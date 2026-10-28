@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.2.2\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips for WooCommerce 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-22T04:27:25+00:00\n"
+"POT-Creation-Date: 2026-10-28T09:21:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -122,21 +122,24 @@ msgstr ""
 msgid "Up to 60% Off"
 msgstr ""
 
-#: includes/admin/notice/class-campaigns.php:82
+#: includes/admin/notice/class-campaigns.php:71
+msgid "Upgrade to Pro - Up to 65% Off"
+msgstr ""
+
+#: includes/admin/notice/class-campaigns.php:88
 msgid "New Year Offer!"
 msgstr ""
 
-#: includes/admin/notice/class-campaigns.php:123
-#: assets/js/winv-backend.js:1
+#: includes/admin/notice/class-campaigns.php:129
 msgid "Flash Sale:"
 msgstr ""
 
 #. translators: %s: discount percentage
-#: includes/admin/notice/class-campaigns.php:125
+#: includes/admin/notice/class-campaigns.php:131
 msgid "Enjoy up to %s on WowInvoice Pro."
 msgstr ""
 
-#: includes/admin/notice/class-campaigns.php:129
+#: includes/admin/notice/class-campaigns.php:135
 #: assets/js/winv-backend.js:1
 msgid "Upgrade Now"
 msgstr ""
@@ -1123,7 +1126,11 @@ msgid "The %1$s PDF for order #%2$s is attached to this email."
 msgstr ""
 
 #: assets/js/winv-backend.js:1
-msgid "Enjoy up to 60% OFF on WowInvoice Pro."
+msgid "Halloween Sale:"
+msgstr ""
+
+#: assets/js/winv-backend.js:1
+msgid "Unlock all WowInvoice Pro Features for $44 Only."
 msgstr ""
 
 #: assets/js/winv-backend.js:1

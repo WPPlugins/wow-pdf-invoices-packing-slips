@@ -103,6 +103,11 @@ class Xpo {
 				'medium'   => 'flash-sale',
 				'campaign' => 'wowinvoice-dashboard',
 			),
+			'halloween_meta'     => array(
+				'source'   => 'db-wowinvoice-plugin-meta',
+				'medium'   => 'halloween-sale',
+				'campaign' => 'wowinvoice-dashboard',
+			),
 		);
 
 		$base_url      = $params['url'] ?? 'https://www.wpxpo.com/product/wowinvoice/';

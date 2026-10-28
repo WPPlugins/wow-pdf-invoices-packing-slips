@@ -59,7 +59,7 @@ class Promo_Links {
 			return $links;
 		}
 
-		$links['winv_pro'] = '<a style="color: #0062ff; font-weight: bold;" target="_blank" href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['text'] ) . '</a>';
+		$links['winv_pro'] = '<a style="color: #ed2100; font-weight: bold;" target="_blank" href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['text'] ) . '</a>';
 		return $links;
 	}
 

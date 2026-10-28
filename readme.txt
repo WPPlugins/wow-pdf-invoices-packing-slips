@@ -1,14 +1,14 @@
-=== WowInvoice - PDF Invoices & Packing Slips for WooCommerce ===
+=== WowInvoice - PDF Invoices & Packing Slips ===
 Contributors: wpxpo
-Tags: invoices, pdf invoice, woocommerce pdf invoices, packing slips, delivery notes
+Tags: invoices, packing slips, pdf invoice, woocommerce pdf invoices, woocommerce packing slip
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Create PDF invoices, packing slips, and delivery notes for WooCommerce, with configurable invoice attachments and document notification emails.
+Create PDF invoices, packing slips and delivery notes with customizable templates and attach invoices to order emails.
 
 == Description ==
 
@@ -212,6 +212,9 @@ Generating a PDF, including a PDF preview or email attachment, can retrieve conf
 The operator depends on the image URLs and CDN configured for your site. No image-host account is required by this plugin; any CDN account, terms, and privacy policy belong to the provider you choose. Use locally hosted media to avoid external image requests. The plugin does not automatically send analytics or diagnostics to WPXPO.
 
 == Changelog ==
+
+= 1.2.3 - 28 Oct 2026 =
+- Fix: Performance improvements.
 
 = 1.2.2 - 22 Oct 2026 =
 - Fix: Removed VAT/TAX code.

@@ -29,7 +29,7 @@ if (!function_exists('humbug_phpscoper_expose_class')) {
         }
     }
 }
-humbug_phpscoper_expose_class('ComposerAutoloaderInit0ac401e3fbf12a3d6820263b91fb7f58', 'WINV_Vendor\ComposerAutoloaderInit0ac401e3fbf12a3d6820263b91fb7f58');
+humbug_phpscoper_expose_class('ComposerAutoloaderInitbc85e846df5ebb9b4ea4a65df2300d0d', 'WINV_Vendor\ComposerAutoloaderInitbc85e846df5ebb9b4ea4a65df2300d0d');
 
 // Function aliases. For more information see:
 // https://github.com/humbug/php-scoper/blob/master/docs/further-reading.md#function-aliases
