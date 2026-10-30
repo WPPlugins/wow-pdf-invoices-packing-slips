@@ -1,3 +1,6 @@
+= 1.2.2 - 22 Oct 2026 =
+- Fix: Removed VAT/TAX code.
+
 = 1.2.1 - 19 Oct 2026 =
 - Fix: Performance improvements.
 

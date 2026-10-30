@@ -4,7 +4,7 @@ Tags: invoices, packing slips, pdf invoice, woocommerce pdf invoices, woocommerc
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -213,10 +213,10 @@ The operator depends on the image URLs and CDN configured for your site. No imag
 
 == Changelog ==
 
+= 1.2.4 - 30 Oct 2026 =
+- Fix: Print and Regenerate buttons in the order edit screen not working on stores using legacy (non-HPOS) order storage.
+
 = 1.2.3 - 28 Oct 2026 =
 - Fix: Performance improvements.
-
-= 1.2.2 - 22 Oct 2026 =
-- Fix: Removed VAT/TAX code.
 
 [View the changelogs for older versions.](https://bitbucket.org/wpstabon/wow-pdf-invoices-packing-slips/src/release/changelog.txt)

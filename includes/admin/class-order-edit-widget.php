@@ -36,12 +36,15 @@ final class OrderEditWidget {
 	 * @return void
 	 */
 	public function load_widget_scripts() {
-		global $pagenow;
-		$page   = sanitize_text_field( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$action = sanitize_text_field( wp_unslash( $_GET['action'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$id     = sanitize_text_field( wp_unslash( $_GET['id'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		$is_wc_order_edit_page = ( 'admin.php' === $pagenow && 'wc-orders' === $page && 'edit' === $action && ! empty( $id ) );
+		// Match both HPOS (wc-orders) and legacy post-based (shop_order) order edit screens.
+		$order_screen_ids = array( 'shop_order' );
+		if ( function_exists( 'wc_get_page_screen_id' ) ) {
+			$order_screen_ids[] = wc_get_page_screen_id( 'shop-order' );
+		}
+
+		$is_wc_order_edit_page = $screen && in_array( $screen->id, $order_screen_ids, true );
 
 		if ( $is_wc_order_edit_page ) {
 			Utils::enqueue_style( 'winv-order-edit-style', 'style-order-widget' );
