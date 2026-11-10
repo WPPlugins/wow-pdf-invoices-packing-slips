@@ -63,8 +63,7 @@ class PdfDictionary extends PdfType
                 $streamReader->addOffset(1);
                 break;
             }
-            // ensure unique entries
-            $entries[PdfName::escape(PdfName::unescape($key->value))] = $value;
+            $entries[$key->value] = $value;
         }
         $v = new self();
         $v->value = $entries;

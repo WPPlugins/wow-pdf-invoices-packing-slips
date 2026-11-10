@@ -34,14 +34,14 @@ final class Campaigns {
 	}
 
 	/**
-	 * Hello bar ids the dashboard may dismiss. Every `id` in reactjs/src/dashboard/hellobar/index.js
-	 * must be listed here, or its bar can't be hidden: add the id here when you add a hello bar there.
+	 * Hello bar ids the dashboard may dismiss. Closing the bar in src/utils/hello-bar/index.js hides
+	 * every id listed here, so use a new id for each sale or last sale's dismissal hides the new bar.
 	 *
 	 * @return string[]
 	 */
 	public static function hellobar_keys() {
 		return array(
-			'winv_helloBar_halloween_2026',
+			'winv_helloBar_black_friday_2026',
 		);
 	}
 
@@ -70,6 +70,12 @@ final class Campaigns {
 				'end'     => '2026-11-03 23:59 Asia/Dhaka',
 				'text'    => __( 'Upgrade to Pro - Up to 65% Off', 'wow-pdf-invoices-packing-slips' ),
 				'utm_key' => 'halloween_meta',
+			),
+			array(
+				'start'   => '2026-11-12 00:00 Asia/Dhaka',
+				'end'     => '2026-12-06 23:59 Asia/Dhaka',
+				'text'    => __( 'Upgrade to Pro & Save Up to 70% This Black Friday!', 'wow-pdf-invoices-packing-slips' ),
+				'utm_key' => 'bfcm-plugin-meta',
 			),
 		);
 	}

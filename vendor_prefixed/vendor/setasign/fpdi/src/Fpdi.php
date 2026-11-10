@@ -9,6 +9,10 @@
  */
 namespace WINV_Vendor\setasign\Fpdi;
 
+use WINV_Vendor\setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
+use WINV_Vendor\setasign\Fpdi\PdfParser\PdfParserException;
+use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfIndirectObject;
+use WINV_Vendor\setasign\Fpdi\PdfParser\Type\PdfNull;
 /**
  * Class Fpdi
  *
@@ -23,5 +27,5 @@ class Fpdi extends FpdfTpl
      *
      * @string
      */
-    const VERSION = '2.6.9';
+    const VERSION = '2.6.8';
 }

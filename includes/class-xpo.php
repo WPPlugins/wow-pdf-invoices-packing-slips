@@ -108,6 +108,11 @@ class Xpo {
 				'medium'   => 'halloween-sale',
 				'campaign' => 'wowinvoice-dashboard',
 			),
+			'bfcm-plugin-meta'   => array(
+				'source'   => 'db-wowinvoice',
+				'medium'   => 'bfcm-plugin-meta',
+				'campaign' => 'wowinvoice-dashboard',
+			),
 		);
 
 		$base_url      = $params['url'] ?? 'https://www.wpxpo.com/product/wowinvoice/';
