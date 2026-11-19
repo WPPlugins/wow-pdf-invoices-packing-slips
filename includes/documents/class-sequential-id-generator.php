@@ -73,23 +73,14 @@ class SequentialIdGenerator {
 	 * @return void
 	 */
 	public static function sync_yearly_reset_marker( $doc_type, $reset_month ) {
-		$reset_month             = strtolower( (string) $reset_month );
-		$reset_marker_option_key = self::get_reset_marker_option_key( $doc_type );
+		update_option( self::get_reset_marker_option_key( $doc_type ), self::reset_marker( $reset_month ), false );
+	}
 
-		if ( ! isset( self::MONTH_MAP[ $reset_month ] ) ) {
-			update_option( $reset_marker_option_key, '', false );
-			return;
-		}
-
-		$current_year  = (int) wp_date( 'Y' );
-		$current_month = (int) wp_date( 'n' );
-
-		if ( $current_month >= self::MONTH_MAP[ $reset_month ] ) {
-			update_option( $reset_marker_option_key, $current_year . '-' . $reset_month, false );
-			return;
-		}
-
-		update_option( $reset_marker_option_key, '', false );
+	public static function reset_marker( $reset_month ): string {
+		$month = strtolower( (string) $reset_month );
+		return isset( self::MONTH_MAP[ $month ] ) && (int) wp_date( 'n' ) >= self::MONTH_MAP[ $month ]
+			? wp_date( 'Y' ) . '-' . $month
+			: '';
 	}
 
 	/**
@@ -153,11 +144,13 @@ class SequentialIdGenerator {
 	public static function get_next_sequence( $doc_type, $preview = false ) {
 		global $wpdb;
 
-		self::maybe_reset_yearly_sequence( $doc_type );
-
-		$option_key = self::get_option_key( $doc_type );
-
 		if ( $preview ) {
+			$option_key = self::OPTION_KEY_PREFIX . $doc_type;
+			$settings = DB::get_instance()->get_data( $doc_type );
+			$marker = self::reset_marker( $settings['yearlyResetMonth'] ?? 'none' );
+			if ( '' !== $marker && $marker !== get_option( self::RESET_MARKER_OPTION_KEY_PREFIX . $doc_type, '' ) ) {
+				return max( 1, (int) ( $settings['numberStart'] ?? 1 ) );
+			}
 			$current_value = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Read current counter directly from the known option row.
 				$wpdb->prepare(
 					"SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1",
@@ -168,10 +161,21 @@ class SequentialIdGenerator {
 			return (int) $current_value + 1;
 		}
 
+		$result = \WINV\Includes\Mcp\Configuration::lock( static function () use ( $doc_type ) {
+			return self::allocate_sequence( $doc_type );
+		} );
+		return is_wp_error( $result ) ? 0 : $result;
+	}
+
+	private static function allocate_sequence( $doc_type ): int {
+		global $wpdb;
+		self::maybe_reset_yearly_sequence( $doc_type );
+		$option_key = self::get_option_key( $doc_type );
+
 		// Intentional single-statement atomic increment. LAST_INSERT_ID(expr)
 		// stores the incremented value in connection state so we can read the
 		// exact counter that was written, safely under concurrent requests.
-		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Required for atomic increment semantics; Options API cannot provide this guarantee.
+		$changed = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Required for atomic increment semantics; Options API cannot provide this guarantee.
 			$wpdb->prepare(
 				"UPDATE {$wpdb->options}
              SET option_value = LAST_INSERT_ID(option_value + 1)
@@ -180,7 +184,7 @@ class SequentialIdGenerator {
 			)
 		);
 
-		return (int) $wpdb->get_var( 'SELECT LAST_INSERT_ID()' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Reads the value produced by the immediately preceding atomic increment query.
+		return 1 === $changed ? (int) $wpdb->get_var( 'SELECT LAST_INSERT_ID()' ) : 0; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Reads the value produced by the immediately preceding atomic increment query.
 	}
 
 	/**
@@ -211,10 +215,14 @@ class SequentialIdGenerator {
 			// Intentional direct DB write: this keeps the sequence in sync with the
 			// same atomic SQL-based counter path used during ID generation.
 			// Store previous value because get_next_sequence() increments before returning.
-			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomic counter storage update; intentionally bypasses Options API.
-				$wpdb->options,
-				array( 'option_value' => $target_value ),
-				array( 'option_name' => $option_key )
+			// Issuance may advance the counter after the read above. Compare again
+			// atomically so a settings save can never rewind an issued sequence.
+			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Atomic forward-only counter update; intentionally bypasses Options API.
+				$wpdb->prepare(
+					"UPDATE {$wpdb->options} SET option_value = GREATEST(CAST(option_value AS UNSIGNED), %d) WHERE option_name = %s",
+					$target_value,
+					$option_key
+				)
 			);
 		}
 	}

@@ -19,6 +19,11 @@ use WINV\Includes\Integrations\EmailAttachments;
 use WINV\Includes\Integrations\EmailDownloadButton;
 use WINV\Includes\Integrations\EmailPlaceholders;
 use WINV\Includes\Rest\Rest;
+use WINV\Includes\Mcp\Activity;
+use WINV\Includes\Mcp\AdminRest;
+use WINV\Includes\Mcp\OAuthBridge;
+use WINV\Includes\Mcp\OAuthProvider;
+use WINV\Includes\Mcp\Server;
 use WINV\Includes\Filesystem\CacheCleanup;
 use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Utils\Flags;
@@ -64,6 +69,13 @@ class Init {
 
 		new Ajax();
 		new Rest();
+		Server::hooks();
+		\WINV\Includes\Mcp\Artifacts::hooks();
+		add_action( 'winv_mcp_cleanup', array( \WINV\Includes\Mcp\Reviews::class, 'cleanup' ) );
+		OAuthProvider::hooks();
+		add_action( 'init', array( OAuthBridge::class, 'register' ), 0 );
+		add_action( 'rest_api_init', array( AdminRest::class, 'register' ) );
+		add_action( 'winv_mcp_cleanup', array( Activity::class, 'cleanup' ) );
 		new EmailAttachments();
 		new EmailDownloadButton();
 		new EmailPlaceholders();
@@ -214,6 +226,9 @@ class Init {
 				'winv_admin_data',
 				array(
 					'ajax'                        => admin_url( 'admin-ajax.php' ),
+					'canManageMcp'                 => current_user_can( 'manage_options' ) ? 'yes' : 'no',
+					'mcpAdapterUrl'                => current_user_can( 'install_plugins' ) || current_user_can( 'activate_plugins' ) ? admin_url( 'plugins.php' ) : '',
+					'applicationPasswordsUrl'     => admin_url( 'profile.php#application-passwords-section' ),
 					'adminPost'                   => admin_url( 'admin-post.php' ),
 					'url'                         => WINV_URL,
 					'db_url'                      => admin_url( 'admin.php?page=winv-dashboard#' ),

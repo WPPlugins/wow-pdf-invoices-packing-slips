@@ -4,19 +4,41 @@ Tags: invoices, packing slips, pdf invoice, woocommerce pdf invoices, woocommerc
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Create PDF invoices, packing slips and delivery notes with customizable templates and attach invoices to order emails.
+Create PDF invoices, packing slips and delivery notes with customizable templates, email attachments and AI-assisted MCP support.
 
 == Description ==
 
-WowInvoice helps you create PDF invoices, packing slips, and delivery notes for your WooCommerce orders. Configure your store details, customize the included document templates, and choose the available email options for each document type.
+WowInvoice is an all-in-one PDF invoices and packing slips plugin with AI-assisted document management through MCP integration.
+
+Create and manage PDF invoices, packing slips and delivery notes from one place. Generate PDFs, preview documents and manage supported invoice settings using natural-language prompts through compatible AI assistants.
 
 [Documentation](https://www.wpxpo.com/docs/wowinvoice/) | [WowInvoice Pro](https://www.wpxpo.com/product/wowinvoice/)
 
-**Free vs Pro:** The free plugin generates PDF invoices, packing slips, and delivery notes. Picklists, shipping labels, credit notes, and UBL invoices are Pro features provided by the separately installed [WowInvoice Pro](https://www.wpxpo.com/product/wowinvoice/); they are not included in this plugin.
+**Free vs Pro:** The free plugin generates PDF invoices, packing slips, delivery notes and MCP support. Proforma invoices, Picklists, shipping labels, credit notes, and UBL invoices are Pro features provided by the separately installed [WowInvoice Pro](https://www.wpxpo.com/product/wowinvoice/); they are not included in this plugin.
+
+✅ AI-assisted PDF invoice generation and document management with MCP integration.
+
+== AI-Assisted PDF Invoice Management with MCP ==
+
+Generate PDF invoices, preview documents and manage supported invoice settings using natural-language prompts. WowInvoice connects with ChatGPT, Claude, Gemini, Cursor and other compatible AI assistants through Model Context Protocol (MCP).
+
+* **PDF Generation:** Generate PDF documents for eligible WooCommerce orders after confirmation.
+* **Document Preview:** Create private, watermarked PDF previews.
+* **Invoice Settings:** Review, update and publish supported document configurations.
+* **Document Templates:** Retrieve available PDF invoice templates, layouts and settings.
+* **Document Management:** Check order document status, view retained originals and manage document snapshots.
+
+WowInvoice provides 17 MCP tools with four access modes: Off, Read only, Manage and Full access. Some templates, settings and operations require WowInvoice Pro.
+
+**WowInvoice MCP Tutorial (may show Free and Pro features):**
+
+https://www.youtube.com/watch?v=9IFXqrfIN1A
+
+Requires WordPress 6.9+, WooCommerce, an active [WordPress MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) and a compatible AI client.
 
 == How It Works ==
 
@@ -115,6 +137,10 @@ Customize the available settings within the included template. Invoice display o
 
 Save and publish the document configuration. Documents can then be generated for eligible orders through the supported download, print, and email workflows. To generate invoices for orders placed before installation, enable the existing-order option. Zero-total orders have a separate generation option.
 
+= Optional MCP integration =
+
+Administrators can connect an MCP client through **WooCommerce → WowInvoice → AI Tools**. The integration starts disabled and requires WordPress 6.9 or newer, pretty permalinks, and the [WordPress MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) plugin. Choose an access mode to inspect order documents, generate published documents, or reset saved template snapshots.
+
 == Frequently Asked Questions ==
 
 = Do I need any technical knowledge to use WowInvoice? =
@@ -147,7 +173,23 @@ Suitability depends on your hosting resources, order volume, document settings, 
 
 = Which document types are included in the free plugin? =
 
-The free plugin generates PDF invoices, packing slips, and delivery notes. Picklists, shipping labels, credit notes, and UBL invoices are available only in the separately installed WowInvoice Pro plugin.
+The free plugin generates PDF invoices, packing slips, and delivery notes. Proforma invoices, picklists, shipping labels, credit notes, and UBL invoices are available only in the separately installed WowInvoice Pro plugin.
+
+= Can I generate WooCommerce PDF invoices using AI? =
+
+Yes. WowInvoice MCP lets you generate PDF invoices and other supported order documents for eligible WooCommerce orders using natural-language prompts after confirmation.
+
+= Can I customize PDF invoice settings using AI? =
+
+Yes. WowInvoice MCP lets you inspect invoice templates, preview documents and review, update and publish supported invoice configurations through compatible AI assistants.
+
+= Can I control AI access to my WooCommerce invoices? =
+
+Yes. WowInvoice provides four MCP access modes: Off, Read only, Manage and Full access. All MCP operations require WordPress administrator permissions.
+
+= Which AI assistants work with WowInvoice MCP? =
+
+WowInvoice supports custom MCP connections with ChatGPT, Claude, Gemini, Cursor, Windsurf, VS Code and compatible CLI tools.
 
 == Screenshots ==
 
@@ -203,6 +245,17 @@ Readable JavaScript, styles, PHP source, and build configuration are available i
 
 Clicking a tutorial play button loads an embedded video from YouTube (Google). YouTube receives your IP, requested video ID, and browser metadata, and may use cookies under its policies. Viewing is optional and requires no account in this plugin. [Terms](https://www.youtube.com/t/terms) and [Privacy](https://policies.google.com/privacy).
 
+= Optional AI assistants (MCP integration) =
+
+When MCP is enabled and authorized, connected AI assistants may receive document settings, template information, order document status and private document links. Documents and previews may contain personal and financial information.
+
+MCP requires administrator authorization and supports configurable access permissions. Disclose connected AI services in your store's privacy policy.
+
+* OpenAI: [Terms](https://openai.com/policies/terms-of-use/) | [Privacy](https://openai.com/policies/privacy-policy/)
+* Anthropic: [Terms](https://www.anthropic.com/legal/consumer-terms) | [Privacy](https://www.anthropic.com/legal/privacy)
+* Google: [Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy) | [Gemini Privacy Notice](https://support.google.com/gemini/answer/13594961)
+* Cursor: [Terms](https://cursor.com/terms-of-service) | [Privacy](https://cursor.com/privacy)
+
 = Configured image hosts and media CDNs =
 
 If your selected store logo or product images use an external host or media CDN, opening the logo control or builder preview can request those images from your browser. The image host receives your browser IP, requested image URL, and ordinary HTTP metadata; referrer information and cookies depend on your browser and the host.
@@ -212,6 +265,9 @@ Generating a PDF, including a PDF preview or email attachment, can retrieve conf
 The operator depends on the image URLs and CDN configured for your site. No image-host account is required by this plugin; any CDN account, terms, and privacy policy belong to the provider you choose. Use locally hosted media to avoid external image requests. The plugin does not automatically send analytics or diagnostics to WPXPO.
 
 == Changelog ==
+
+= 1.2.6 - 19 Nov 2026 =
+* New: MCP support for AI assistants.
 
 = 1.2.5 - 10 Nov 2026 =
 - Fix: Performance improvements.

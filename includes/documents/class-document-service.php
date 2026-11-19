@@ -233,7 +233,18 @@ final class DocumentService {
 			return null;
 		}
 
-		return new $doc_class( $order, $init, $settings_override, $is_preview );
+		if ( ! $init || $is_preview ) {
+			return new $doc_class( $order, $init, $settings_override, $is_preview, ! $is_preview );
+		}
+		$result = \WINV\Includes\Mcp\Configuration::lock( static function () use ( $doc_class, $order, $settings_override ) {
+			$order->read_meta_data( true );
+			if ( is_a( $doc_class, '\\WINV_PRO\\Includes\\Documents\\Impl\\CreditNote', true )
+				&& ! ( new $doc_class( $order, false, $settings_override, false, false ) )->should_generate() ) {
+				return null;
+			}
+			return new $doc_class( $order, true, $settings_override, false );
+		} );
+		return is_wp_error( $result ) ? null : $result;
 	}
 
 	/**
@@ -335,15 +346,22 @@ final class DocumentService {
 
 		$trigger = 'wc-' . $status;
 
-		if ( self::should_skip_document( $order, 'inv', 'creation_trigger' ) ) {
-			return;
-		}
-
-		$doc_data          = DB::get_instance()->get_data()['inv'] ?? array();
-		$creation_triggers = array_map( 'strval', (array) ( $doc_data['creationTrigger'] ?? array() ) );
-
-		if ( in_array( $trigger, $creation_triggers, true ) ) {
-			self::instantiate_document( $order, 'inv', true );
+		/**
+		 * Opt registered document types into status-triggered initialization.
+		 *
+		 * @param string[] $types Document types, defaulting to Invoice and Packing Slip.
+		 */
+		$types = apply_filters( 'winv_creation_trigger_document_types', array( 'inv', 'ps' ) );
+		$types = array_intersect( array_unique( array_filter( (array) $types, 'is_string' ) ), DocumentRegistry::get_types() );
+		foreach ( $types as $type ) {
+			if ( self::should_skip_document( $order, $type, 'creation_trigger' ) ) {
+				continue;
+			}
+			$doc_data = DB::get_instance()->get_data( $type ) ?? array();
+			$creation_triggers = array_map( 'strval', (array) ( $doc_data['creationTrigger'] ?? array() ) );
+			if ( in_array( $trigger, $creation_triggers, true ) ) {
+				self::instantiate_document( $order, $type, true );
+			}
 		}
 	}
 
@@ -385,16 +403,17 @@ final class DocumentService {
 	 *
 	 * @param int    $order_id Order id.
 	 * @param string $doc_type Doc type.
-	 * @param array  $args Render options.
+	 * @param array  $args Render options. Set existing_only to render without initializing or retaining an original.
 	 * @return array{bytes:string,filename:string,mime:string}|null
 	 * @throws PrivateStorageException When private storage is unavailable.
 	 */
 	public static function render_document_for_order( $order_id, $doc_type, $args = array() ) {
-		$order_id     = absint( $order_id );
-		$doc_type     = sanitize_key( $doc_type );
-		$args         = is_array( $args ) ? $args : array();
-		$is_preview   = ! empty( $args['is_preview'] );
-		$preview_data = is_array( $args['preview_data'] ?? null ) ? $args['preview_data'] : array();
+		$order_id      = absint( $order_id );
+		$doc_type      = sanitize_key( $doc_type );
+		$args          = is_array( $args ) ? $args : array();
+		$is_preview    = ! empty( $args['is_preview'] );
+		$existing_only = ! empty( $args['existing_only'] );
+		$preview_data  = is_array( $args['preview_data'] ?? null ) ? $args['preview_data'] : array();
 
 		if ( ! $order_id || ! self::is_valid_document_type( $doc_type ) ) {
 			return null;
@@ -425,8 +444,13 @@ final class DocumentService {
 		}
 
 		// Check storage before document construction can persist invoice metadata.
-		$dirs         = TempDirs::ensure_all();
-		$doc_instance = self::instantiate_document( $order, $doc_type, ! $is_preview, $doc_data, $is_preview );
+		$dirs = TempDirs::ensure_all();
+		if ( $existing_only ) {
+			$doc_class    = self::get_registered_document_class( $doc_type );
+			$doc_instance = new $doc_class( $order, false, $doc_data, $is_preview, false );
+		} else {
+			$doc_instance = self::instantiate_document( $order, $doc_type, ! $is_preview, $doc_data, $is_preview );
+		}
 
 		if ( is_null( $doc_instance ) ) {
 			return null;
@@ -451,6 +475,10 @@ final class DocumentService {
 				'settings' => DB::get_instance()->get_settings(),
 			)
 		);
+
+		if ( ! $is_preview && ! $existing_only && '' !== $bytes ) {
+			\WINV\Includes\Mcp\IssuedFiles::retain( $order, $doc_type, $bytes );
+		}
 
 		return array(
 			'bytes'    => $bytes,

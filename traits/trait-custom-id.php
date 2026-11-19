@@ -17,9 +17,18 @@ trait CustomId {
 	 */
 	protected function assign_id() {
 		if ( 'order' === $this->get_settings( 'numberType' ) ) {
-			$id = $this->order->get_order_number();
+			if ( $this->order instanceof \WC_Order_Refund ) {
+				$parent = wc_get_order( $this->order->get_parent_id() );
+				$parent_number = $parent instanceof \WC_Order ? $parent->get_order_number() : $this->order->get_parent_id();
+				$id = $parent_number . '-R' . $this->order->get_id();
+			} else {
+				$id = $this->order->get_order_number();
+			}
 		} else {
 			$id = SequentialIdGenerator::get_next_sequence( $this->get_type() );
+			if ( $id < 1 ) {
+				throw new \RuntimeException( 'Could not allocate a document sequence number.' );
+			}
 		}
 
 		$prefix = trim( $this->get_settings( 'customPrefix', '' ) );

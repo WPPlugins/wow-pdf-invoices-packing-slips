@@ -249,6 +249,9 @@ final class Ajax {
 			wp_die( esc_html( $message ), 500 );
 		}
 
+		if ( ! $is_preview && ! headers_sent() ) {
+			\WINV\Includes\Mcp\OrderDocuments::delivered( $order_id, $doc );
+		}
 		DocumentService::stream_download(
 			$result['bytes'],
 			$result['filename'],

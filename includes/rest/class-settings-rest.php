@@ -127,10 +127,10 @@ class SettingsRest extends BaseRest {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function api_update_settings( WP_REST_Request $request ) {
-		$this->db->update_settings( $request->get_param( 'data' ) );
+		$success = $this->db->update_settings( $request->get_param( 'data' ) );
 		return rest_ensure_response(
 			array(
-				'success' => true,
+				'success' => $success,
 			)
 		);
 	}

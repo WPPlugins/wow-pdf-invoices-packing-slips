@@ -75,8 +75,9 @@ abstract class BaseDocument implements Document {
 	 * @param bool                     $init Whether to initialize the document immediately.
 	 * @param array                    $settings_override Optional preview settings override.
 	 * @param bool                     $is_preview Whether this instance is for preview rendering.
+	 * @param bool                     $initialize_hash Whether to initialize the verification hash.
 	 */
-	public function __construct( $order, $init = false, $settings_override = array(), $is_preview = false ) {
+	public function __construct( $order, $init = false, $settings_override = array(), $is_preview = false, $initialize_hash = true ) {
 		$this->order             = $order;
 		$this->order_meta        = new OrderMeta( $order, $this->get_type() );
 		$this->db                = DB::get_instance();
@@ -84,9 +85,15 @@ abstract class BaseDocument implements Document {
 		$this->template_manager  = TemplateManager::class;
 		$this->settings_override = is_array( $settings_override ) ? $settings_override : array();
 		$this->is_preview        = (bool) $is_preview;
-		$this->generate_hash();
+		if ( $initialize_hash ) {
+			$this->generate_hash();
+		}
 
 		if ( $init ) {
+			if ( ! $this->is_preview && \WINV\Includes\Mcp\IssuedFiles::enabled() && $this->should_generate()
+				&& ! $this->order_meta->has_metadata( 'timestamp' ) && ! $this->order_meta->has_metadata( 'id' ) ) {
+				$this->order_meta->update_metadata( 'tracking_started', time() );
+			}
 			$this->init_document();
 		}
 	}

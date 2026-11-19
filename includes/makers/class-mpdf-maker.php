@@ -506,7 +506,7 @@ final class MpdfMaker implements PdfMakerInterface {
 		$mpdf->shrink_tables_to_fit = 1;
 		// phpcs:enable
 
-		if ( Flags::is_previewing() ) {
+		if ( true === ( $context['preview'] ?? false ) || Flags::is_previewing() ) {
 			$mpdf->SetWatermarkText(
 				new WatermarkText(
 					esc_html__( 'LIVE PREVIEW', 'wow-pdf-invoices-packing-slips' ),

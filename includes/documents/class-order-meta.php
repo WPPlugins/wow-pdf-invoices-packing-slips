@@ -48,6 +48,10 @@ class OrderMeta {
 		'reset_count' => 'reset_count',
 		'dl_count'    => 'dl_count',
 		'hash'        => 'hash',
+		'tracking_started' => 'mcp_tracking_started',
+		'original_at'      => 'mcp_original_at',
+		'delivered'        => 'mcp_delivered',
+		'print_assertion'  => 'mcp_print_assertion',
 	);
 
 	/**
@@ -145,7 +149,11 @@ class OrderMeta {
 		$meta_key = $this->get_key( $key );
 		if ( $meta_key ) {
 			$this->order->update_meta_data( $meta_key, $value );
-			$this->order->save();
+			if ( $this->order instanceof \WC_Order_Refund ) {
+				$this->order->save_meta_data();
+			} else {
+				$this->order->save();
+			}
 		}
 	}
 
@@ -159,7 +167,11 @@ class OrderMeta {
 		$meta_key = $this->get_key( $key );
 		if ( $meta_key ) {
 			$this->order->delete_meta_data( $meta_key );
-			$this->order->save();
+			if ( $this->order instanceof \WC_Order_Refund ) {
+				$this->order->save_meta_data();
+			} else {
+				$this->order->save();
+			}
 		}
 	}
 

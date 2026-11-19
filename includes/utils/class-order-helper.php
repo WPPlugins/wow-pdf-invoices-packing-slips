@@ -367,6 +367,30 @@ class OrderHelper {
 		return $country_code;
 	}
 
+    /** Get totals for a document while preserving legacy helper overrides. */
+    public static function get_document_totals_data( $order, $document_type ) {
+        $helper = apply_filters( 'winv_order_data_helper', __CLASS__ );
+        if ( self::has_document_helper_method( $helper, __FUNCTION__ ) ) {
+            return $helper::get_document_totals_data( $order, $document_type );
+        }
+        return self::get_totals_data( $order );
+    }
+
+    /** Get a current line item through the optional document-aware contract. */
+    public static function get_document_line_item_data( WC_Order_Item_Product $item, $order, $document_type ) {
+        $helper = apply_filters( 'winv_order_data_helper', __CLASS__ );
+        if ( self::has_document_helper_method( $helper, __FUNCTION__ ) ) {
+            return $helper::get_document_line_item_data( $item, $order, $document_type );
+        }
+        return self::get_line_item_data( $item, $order );
+    }
+
+    /** Inherited fallback methods must not recursively dispatch to themselves. */
+    private static function has_document_helper_method( $helper, $method ) {
+        return __CLASS__ !== $helper && is_callable( array( $helper, $method ) )
+            && __CLASS__ !== ( new \ReflectionMethod( $helper, $method ) )->getDeclaringClass()->getName();
+    }
+
 	/**
 	 * Resolve a state code to its WooCommerce display name.
 	 *
@@ -861,6 +885,16 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_preview_items( WC_Order $order ) {
+        return self::build_get_preview_items( $order, '' );
+    }
+
+    /** Document-aware preview rows; the legacy entry point keeps its signature. */
+    public static function get_document_preview_items( WC_Order $order, $document_type ) {
+        return self::build_get_preview_items( $order, $document_type );
+    }
+
+    /** Build preview rows without adding parameters to overridable methods. */
+    private static function build_get_preview_items( WC_Order $order, $document_type ) {
 		$items         = method_exists( $order, 'get_items' ) ? $order->get_items( 'line_item' ) : array();
 		$preview_items = array();
 
@@ -874,7 +908,7 @@ class OrderHelper {
 				continue;
 			}
 
-			$item_data       = self::get_line_item_data( $item, $order );
+			$item_data       = self::get_document_line_item_data( $item, $order, $document_type );
 			$preview_items[] = array(
 				'name'          => $item_data['name'],
 				'variant'       => $item_data['variation'],
@@ -903,6 +937,16 @@ class OrderHelper {
 	 * @return array
 	 */
 	public static function get_free_line_items( WC_Order $order ) {
+        return self::build_get_free_line_items( $order, '' );
+    }
+
+    /** Document-aware preview rows; the legacy entry point keeps its signature. */
+    public static function get_document_free_line_items( WC_Order $order, $document_type ) {
+        return self::build_get_free_line_items( $order, $document_type );
+    }
+
+    /** Build preview rows without adding parameters to overridable methods. */
+    private static function build_get_free_line_items( WC_Order $order, $document_type ) {
 		$items      = method_exists( $order, 'get_items' ) ? $order->get_items( 'line_item' ) : array();
 		$free_items = array();
 
@@ -919,7 +963,7 @@ class OrderHelper {
 				continue;
 			}
 
-			$item_data    = self::get_line_item_data( $item, $order );
+			$item_data    = self::get_document_line_item_data( $item, $order, $document_type );
 			$free_items[] = array(
 				'name'          => $item_data['name'],
 				'variant'       => $item_data['variation'],

@@ -1,0 +1,422 @@
+{
+	"inv": {
+		"title": "",
+		"status": "draft",
+		"version": 1,
+		"storeLogo": "",
+		"fontSize": 1,
+		"enableLogo": true,
+		"logoSize": 30,
+		"type": "inv",
+		"templateId": "inv-1",
+		"creationTrigger": [
+			"wc-processing",
+			"wc-completed",
+			"wc-refunded"
+		],
+		"attachToEmail": [
+			"customer_completed_order"
+		],
+		"allowCustomerDownloadType": "always",
+		"downloadButtonLabel": {
+			"label": "Invoice",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"allowCustomerDownloadOrderStatus": [
+			"wc-processing",
+			"wc-completed",
+			"wc-refunded"
+		],
+		"enablePrintButtonInOrderEmail": true,
+		"emailPrintButtonLabel": {
+			"label": "Print Invoice",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"numberType": "order",
+		"numberStart": "",
+		"customPrefix": "",
+		"customSuffix": "",
+		"customLength": "",
+		"yearlyResetMonth": "none",
+		"enableUseLatestSettings": false,
+		"layout": "a4",
+		"enableOrderDate": true,
+		"enableInvoiceDate": true,
+		"enableDueDate": true,
+		"productSorting": "",
+		"enableGroupByCategory": false,
+		"enableGenerateForOldOrder": false,
+		"enableGenerateForFreeOrder": false,
+		"enableFreeLineItems": false,
+		"enableOrderNumber": true,
+		"enableInvoiceNumber": true,
+		"enableOrderTag": false,
+		"enablePaymentDueOrder": false,
+		"enableShippingAddress": true,
+		"enableShippingEmail": true,
+		"enableShippingPhone": true,
+		"enableBillingAddress": true,
+		"enableBillingEmail": true,
+		"enableBillingPhone": true,
+		"enableBillingPaymentMethod": false,
+		"enableProductImage": false,
+		"enableProductSKU": true,
+		"enableProductWeight": false,
+		"enableProductVariant": false,
+		"enableProductType": false,
+		"enableDiscount": false,
+		"enableItemPriceExcludeTax": false,
+		"enableItemPriceAfterDiscount": false,
+		"enableOrderDiscount": true,
+		"enableOrderSubtotal": true,
+		"enableOrderTaxVat": true,
+		"enableShipping": true,
+		"enableOrderPaidByCustomer": false,
+		"enableOrderRefundAmount": false,
+		"enableTotalAmount": true,
+		"enableOrderNote": true,
+		"headerText": {
+			"label": "Invoice",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"invoiceNumberLabel": {
+			"label": "Invoice No",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderNumberLabel": {
+			"label": "Order No",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderDateLabel": {
+			"label": "Order Date",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"invoiceDateLabel": {
+			"label": "Invoice Date",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"shippingAddressLabel": {
+			"label": "Shipping Address",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"addressLabel": {
+			"label": "Address",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"emailLabel": {
+			"label": "Email",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"phoneLabel": {
+			"label": "Phone",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"paymentMethodLabel": {
+			"label": "Payment Method",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"billingAddressLabel": {
+			"label": "Billing Address",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemDescriptionLabel": {
+			"label": "Description",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemSkuLabel": {
+			"label": "SKU",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemAmountLabel": {
+			"label": "Amount (EXCL. Tax)",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemDiscountLabel": {
+			"label": "Discount",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemAfterDiscountLabel": {
+			"label": "After Disc.",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemQuantityLabel": {
+			"label": "Qty",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemTotalLabel": {
+			"label": "Total",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"subtotalLabel": {
+			"label": "Subtotal",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"discountLabel": {
+			"label": "Discount",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"taxVatLabel": {
+			"label": "Tax/VAT",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"shippingLabel": {
+			"label": "Shipping",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderPaidByCustomerLabel": {
+			"label": "Paid",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"refundLabel": {
+			"label": "Refunded",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"totalLabel": {
+			"label": "Total",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderNoteLabel": {
+			"label": "Order Note",
+			"domain": "wow-pdf-invoices-packing-slips"
+		}
+	},
+	"ps": {
+		"title": "",
+		"status": "draft",
+		"version": 1,
+		"storeLogo": "",
+		"fontSize": 1,
+		"enableLogo": true,
+		"logoSize": 30,
+		"type": "ps",
+		"templateId": "ps-1",
+		"creationTrigger": [],
+		"attachToEmail": [],
+		"enableNotificationEmail": false,
+		"notificationOrderStatuses": [],
+		"notificationEmails": [],
+		"layout": "a4",
+		"allowCustomerDownloadType": "never",
+		"downloadButtonLabel": {
+			"label": "Packing Slip",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"allowCustomerDownloadOrderStatus": [
+			"wc-processing",
+			"wc-completed",
+			"wc-refunded"
+		],
+		"enableOrderDate": true,
+		"productSorting": "",
+		"enableGroupByCategory": false,
+		"enableFreeLineItems": true,
+		"enableOrderNumber": true,
+		"enableOrderTag": false,
+		"enableShippingAddress": true,
+		"enableShippingEmail": true,
+		"enableShippingPhone": true,
+		"enableBillingAddress": true,
+		"enableBillingEmail": true,
+		"enableBillingPhone": true,
+		"enableProductImage": false,
+		"enableProductSKU": true,
+		"enableProductWeight": false,
+		"enableProductVariant": false,
+		"enableProductType": false,
+		"enableProductTotal": false,
+		"enableOrderNote": true,
+		"headerText": {
+			"label": "Packing Slip",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"invoiceNumberLabel": {
+			"label": "Invoice No",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderNumberLabel": {
+			"label": "Order No",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderDateLabel": {
+			"label": "Order Date",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"invoiceDateLabel": {
+			"label": "Invoice Date",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"shippingAddressLabel": {
+			"label": "Shipping Address",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"fromLabel": {
+			"label": "From",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"addressLabel": {
+			"label": "Address",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"emailLabel": {
+			"label": "Email",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"phoneLabel": {
+			"label": "Phone",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"billingAddressLabel": {
+			"label": "Billing Address",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemTotalLabel": {
+			"label": "Total",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemDescriptionLabel": {
+			"label": "Description",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemSkuLabel": {
+			"label": "SKU",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemQuantityLabel": {
+			"label": "Qty",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderNoteLabel": {
+			"label": "Order Note",
+			"domain": "wow-pdf-invoices-packing-slips"
+		}
+	},
+	"dn": {
+		"title": "",
+		"status": "draft",
+		"version": 1,
+		"storeLogo": "",
+		"fontSize": 1,
+		"enableLogo": true,
+		"logoSize": 30,
+		"type": "dn",
+		"templateId": "dn-1",
+		"creationTrigger": [],
+		"attachToEmail": [],
+		"enableNotificationEmail": false,
+		"notificationOrderStatuses": [],
+		"notificationEmails": [],
+		"layout": "a4",
+		"enablePrintButtonInOrderListPage": false,
+		"enablePrintButtonInOrderDetailsPage": false,
+		"enableOrderDate": true,
+		"productSorting": "",
+		"enableGroupByCategory": false,
+		"enableOrderNumber": true,
+		"enableOrderTag": false,
+		"enableShippingAddress": true,
+		"enableShippingEmail": true,
+		"enableShippingPhone": true,
+		"enableBillingAddress": true,
+		"enableBillingEmail": true,
+		"enableBillingPhone": true,
+		"enableFinancialInformation": false,
+		"enableOrderDiscount": true,
+		"enableOrderSubtotal": true,
+		"enableOrderTaxVat": true,
+		"enableShipping": true,
+		"enableOrderPaidByCustomer": false,
+		"enableOrderRefundAmount": false,
+		"enableTotalAmount": true,
+		"enableProductImage": false,
+		"enableProductSKU": true,
+		"enableProductWeight": false,
+		"enableProductVariant": false,
+		"enableProductType": false,
+		"enableProductTotal": false,
+		"enableOrderNote": true,
+		"headerText": {
+			"label": "Delivery Note",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderNumberLabel": {
+			"label": "Order No",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderDateLabel": {
+			"label": "Order Date",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"shippingAddressLabel": {
+			"label": "To",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"addressLabel": {
+			"label": "Address",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"emailLabel": {
+			"label": "Email",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"phoneLabel": {
+			"label": "Phone",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"billingAddressLabel": {
+			"label": "From",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemDescriptionLabel": {
+			"label": "Description",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemSkuLabel": {
+			"label": "SKU",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemQuantityLabel": {
+			"label": "Qty",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemTotalLabel": {
+			"label": "Total",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"subtotalLabel": {
+			"label": "Subtotal",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"discountLabel": {
+			"label": "Discount",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"taxVatLabel": {
+			"label": "Tax/VAT",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"shippingLabel": {
+			"label": "Shipping",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderPaidByCustomerLabel": {
+			"label": "Paid",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"refundLabel": {
+			"label": "Refunded",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"totalLabel": {
+			"label": "Total",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"orderNoteLabel": {
+			"label": "Order Note",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"signatureLabel": {
+			"label": "Signature",
+			"domain": "wow-pdf-invoices-packing-slips"
+		}
+	}
+}

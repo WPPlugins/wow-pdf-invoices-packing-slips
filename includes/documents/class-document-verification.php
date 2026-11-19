@@ -31,14 +31,15 @@ final class DocumentVerification {
 	 * @return array<string, string>
 	 */
 	private static function get_document_type_codes() {
-		return array(
+		/** @param array<string,string> $codes Compact secure-link type codes. */
+		return apply_filters( 'winv_document_type_codes', array(
 			'inv' => 'i',
 			'cn'  => 'c',
 			'ps'  => 'p',
 			'pl'  => 'l',
 			'dn'  => 'n',
 			'sl'  => 's',
-		);
+		) );
 	}
 
 	/**

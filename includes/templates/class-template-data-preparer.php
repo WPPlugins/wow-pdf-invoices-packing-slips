@@ -12,6 +12,7 @@ use WINV\Includes\Documents\OrderMeta;
 use WINV\Includes\Utils\DateTimeFormatter;
 use WINV\Includes\Utils\Flags;
 use WINV\Includes\Utils\OrderHelper;
+use WINV\Includes\Utils\Utils;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,7 +69,7 @@ class TemplateDataPreparer {
 		$identity        = OrderHelper::get_identity_data( $order, $type );
 		$db              = DB::get_instance();
 		$settings        = $db->get_settings();
-		$store           = $db->get_store_data();
+		$store           = static::store_profile( $db->get_store_data(), $data );
 		$labels          = static::build_invoice_labels( $data );
 		$product_sorting = OrderMeta::normalize_product_sorting( $data['productSorting'] ?? '' );
 		$totals_data     = OrderHelper::get_totals_data( $order );
@@ -285,6 +286,15 @@ class TemplateDataPreparer {
 		}
 
 		return nl2br( esc_html( $content ) );
+	}
+
+	/** Apply WooCommerce defaults after saved store fields and legacy document overrides. */
+	protected static function store_profile( array $saved, array $data ): array {
+		$defaults = Utils::get_localized_store_defaults();
+		$legacy = array_filter( array_intersect_key( $data, $defaults ), static function ( $value ) {
+			return '' !== $value && null !== $value;
+		} );
+		return $saved + $legacy + $defaults;
 	}
 
 	/**
@@ -777,7 +787,7 @@ class TemplateDataPreparer {
 				continue;
 			}
 
-			$item_data         = OrderHelper::get_line_item_data( $item, $order );
+			$item_data         = OrderHelper::get_document_line_item_data( $item, $order, $flags['document_type'] ?? '' );
 			$product           = $item_data['product'];
 			$product_image_url = $item_data['image_url'];
 
@@ -830,7 +840,7 @@ class TemplateDataPreparer {
 				continue;
 			}
 
-			$item_data         = OrderHelper::get_line_item_data( $item, $order );
+			$item_data         = OrderHelper::get_document_line_item_data( $item, $order, $flags['document_type'] ?? '' );
 			$product           = $item_data['product'];
 			$product_image_url = $item_data['image_url'];
 

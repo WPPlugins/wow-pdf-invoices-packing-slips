@@ -63,6 +63,16 @@ abstract class AbstractDocumentNotificationEmail extends \WC_Email {
 		$this->recipient = '';
 	}
 
+	/** Coordinate dashboard email settings with reviewed configuration writes. */
+	public function process_admin_options() {
+		$result = \WINV\Includes\Mcp\Configuration::lock( function () {
+			wp_cache_delete( $this->get_option_key(), 'options' );
+			$this->init_settings();
+			return parent::process_admin_options();
+		} );
+		return is_wp_error( $result ) ? false : $result;
+	}
+
 	/**
 	 * Trigger the email.
 	 *

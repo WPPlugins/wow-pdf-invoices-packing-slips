@@ -141,6 +141,12 @@ class DB {
 	 * @return bool
 	 */
 	public function update_data( $_data ) {
+		return true === \WINV\Includes\Mcp\Configuration::lock( function () use ( $_data ) {
+			return $this->update_data_locked( $_data );
+		} );
+	}
+
+	private function update_data_locked( $_data ) {
 		if ( is_wp_error( BuilderValidator::validate( $_data ) ) ) {
 			return false;
 		}
@@ -167,18 +173,6 @@ class DB {
 			}
 			$doc_data = Sanitizer::sanitize_document_data( $doc_data, $type );
 
-			if ( 'inv' === $type ) {
-				$curr_start = isset( $existing_data['inv']['numberStart'] ) ? absint( $existing_data['inv']['numberStart'] ) : 0;
-
-				if ( ( $previous_settings['yearlyResetMonth'] ?? 'none' ) !== ( $doc_data['yearlyResetMonth'] ?? 'none' ) ) {
-					SequentialIdGenerator::sync_yearly_reset_marker( 'inv', $doc_data['yearlyResetMonth'] ?? 'none' );
-				}
-
-				if ( SequentialIdGenerator::get_next_sequence( 'inv', true ) !== $curr_start ) {
-					SequentialIdGenerator::set_starting_sequence( 'inv', $curr_start );
-				}
-			}
-
 			if ( 'sl' === $type ) {
 				$doc_data['customWidth']  = isset( $doc_data['customWidth'] ) ? max( 0.1, min( 100, (float) $doc_data['customWidth'] ) ) : 4;
 				$doc_data['customHeight'] = isset( $doc_data['customHeight'] ) ? max( 0.1, min( 100, (float) $doc_data['customHeight'] ) ) : 6;
@@ -195,7 +189,28 @@ class DB {
 			$existing_data['store'] = $store_data;
 		}
 
-		update_option( self::OPTION_KEY, $existing_data, true );
+		if ( ! update_option( self::OPTION_KEY, $existing_data, true ) && $existing_data !== get_option( self::OPTION_KEY, array() ) ) {
+			return false;
+		}
+		if ( ! empty( $doc_data ) && in_array( $type, array( 'inv', 'cn' ), true ) ) {
+			$start = (int) ( $doc_data['numberStart'] ?? 0 );
+			if ( $start > 0 && $start !== (int) ( $previous_settings['numberStart'] ?? 0 ) ) {
+				SequentialIdGenerator::set_starting_sequence( $type, $start );
+			}
+			if ( 'inv' === $type && ( $previous_settings['yearlyResetMonth'] ?? 'none' ) !== ( $doc_data['yearlyResetMonth'] ?? 'none' ) ) {
+				SequentialIdGenerator::sync_yearly_reset_marker( $type, $doc_data['yearlyResetMonth'] ?? 'none' );
+			}
+		}
+		if ( ! empty( $doc_data ) ) {
+			/**
+			 * Runs after validated document settings have been persisted.
+			 *
+			 * @param string $type Document type.
+			 * @param array $doc_data Newly saved settings.
+			 * @param array $previous_settings Previous document settings.
+			 */
+			do_action( 'winv_document_settings_saved', $type, $doc_data, $previous_settings );
+		}
 
 		return true;
 	}
@@ -237,9 +252,15 @@ class DB {
 	 * @return void
 	 */
 	public function update_settings( $new_settings ) {
+		return true === \WINV\Includes\Mcp\Configuration::lock( function () use ( $new_settings ) {
+			return $this->update_settings_locked( $new_settings );
+		} );
+	}
+
+	private function update_settings_locked( $new_settings ) {
 		$new_settings = Sanitizer::sanitize_settings( $new_settings );
 		$args         = wp_parse_args( $new_settings, self::get_settings() );
 
-		update_option( self::SETTINGS_KEY, $args, true );
+		return update_option( self::SETTINGS_KEY, $args, true ) || $args === get_option( self::SETTINGS_KEY, array() );
 	}
 }
