@@ -358,7 +358,7 @@ final class TempDirs {
 	}
 
 	/**
-	 * Scan the attachments directory and delete stale top-level cache entries.
+	 * Scan the attachments directory and delete stale cache files and per-send folders.
 	 *
 	 * @param int $max_age_seconds Max cache age in seconds.
 	 * @return int Number of deleted files and empty directories.
@@ -395,12 +395,9 @@ final class TempDirs {
 				continue;
 			}
 
-			if ( $entry->isDir() && $entry->getMTime() <= $cutoff && self::is_empty_directory( $path ) ) {
-				$filesystem = self::filesystem();
-
-				if ( $filesystem && $filesystem->rmdir( $path, false ) ) {
-					++$deleted;
-				}
+			// Per-send subfolders hold one named attachment each; drop them once stale.
+			if ( $entry->isDir() && $entry->getMTime() <= $cutoff && self::delete_directory( $path ) ) {
+				++$deleted;
 			}
 		}
 
@@ -478,25 +475,5 @@ final class TempDirs {
 		}
 		clearstatcache( true, $path );
 		return ! file_exists( $path ) && ! is_link( $path );
-	}
-
-	/**
-	 * Check if a directory has no non-dot entries.
-	 *
-	 * @param string $path Directory path.
-	 * @return bool
-	 */
-	private static function is_empty_directory( string $path ): bool {
-		if ( ! is_dir( $path ) || ! is_readable( $path ) ) {
-			return false;
-		}
-
-		foreach ( new \DirectoryIterator( $path ) as $entry ) {
-			if ( ! $entry->isDot() ) {
-				return false;
-			}
-		}
-
-		return true;
 	}
 }

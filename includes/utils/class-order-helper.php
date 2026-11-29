@@ -502,6 +502,7 @@ class OrderHelper {
 		$after_discount      = $qty > 0 ? $line_total / $qty : $line_total;
 		$discount_percentage = $line_subtotal > 0 ? ( ( $line_subtotal - $line_total ) / $line_subtotal ) * 100 : 0;
 		$tax_percentage      = $line_total > 0 ? ( $line_tax / $line_total ) * 100 : 0;
+		$tax_percent_display = self::get_line_item_tax_percent( $item, $order, $tax_percentage );
 		$deposit_amount      = 0;
 		$product             = $item->get_product();
 		$variation_html      = wc_display_item_meta(
@@ -525,7 +526,7 @@ class OrderHelper {
 			'after_discount'   => self::format_money( $after_discount, $order, true ),
 			'deposit_amount'   => $deposit_amount > 0 ? self::format_money( $deposit_amount, $order, true ) : '',
 			'qty_display'      => self::format_quantity( $qty ),
-			'tax_percent'      => self::format_percent( $tax_percentage ),
+			'tax_percent'      => $tax_percent_display,
 			'tax_amount'       => self::format_money( $line_tax, $order, true ),
 			'total'            => self::format_money( $line_total + $line_tax, $order, true ),
 			'weight'           => self::get_product_weight_display( $product ),
@@ -732,6 +733,61 @@ class OrderHelper {
 		}
 
 		return rtrim( rtrim( number_format( $value, 2, '.', '' ), '0' ), '.' ) . '%';
+	}
+
+	/**
+	 * Get the tax rate shown for a line item.
+	 *
+	 * Uses the rate WooCommerce stored on the order's tax lines, so a 21% rate
+	 * shows as 21% even when rounding makes tax / net come out at 20.98%.
+	 * Falls back to the calculated percentage when no stored rate is found
+	 * (orders from before WooCommerce 3.7, or tax entered by hand).
+	 *
+	 * @param WC_Order_Item_Product    $item Line item.
+	 * @param WC_Order|WC_Order_Refund $order Order instance.
+	 * @param float                    $calculated Calculated percentage (tax / net * 100).
+	 * @return string
+	 */
+	public static function get_line_item_tax_percent( WC_Order_Item_Product $item, $order, $calculated ) {
+		$rates     = array();
+		$line_tax  = (array) ( $item->get_taxes()['total'] ?? array() );
+		$tax_items = method_exists( $order, 'get_items' ) ? (array) $order->get_items( 'tax' ) : array();
+
+		// Refunds may not carry tax lines; use the parent order's.
+		if ( empty( $tax_items ) && method_exists( $order, 'get_parent_id' ) && $order->get_parent_id() ) {
+			$parent    = wc_get_order( $order->get_parent_id() );
+			$tax_items = $parent ? (array) $parent->get_items( 'tax' ) : array();
+		}
+
+		$percent_by_rate = array();
+		foreach ( $tax_items as $tax_item ) {
+			if ( is_object( $tax_item ) && method_exists( $tax_item, 'get_rate_percent' ) && null !== $tax_item->get_rate_percent() && '' !== (string) $tax_item->get_rate_percent() ) {
+				$percent_by_rate[ absint( $tax_item->get_rate_id() ) ] = (float) wc_format_decimal( $tax_item->get_rate_percent() );
+			}
+		}
+
+		foreach ( $line_tax as $rate_id => $amount ) {
+			if ( ! is_numeric( $amount ) || 0.0 === (float) $amount ) {
+				continue;
+			}
+			if ( ! isset( $percent_by_rate[ absint( $rate_id ) ] ) ) {
+				$rates = array();
+				break; // A rate without a stored percent: don't show a partial answer.
+			}
+			$rates[] = self::format_percent( $percent_by_rate[ absint( $rate_id ) ] );
+		}
+
+		$display = empty( $rates ) ? self::format_percent( (float) $calculated ) : implode( ' + ', array_unique( $rates ) );
+
+		/**
+		 * Filters the tax rate shown for a line item on documents.
+		 *
+		 * @param string                   $display    Displayed rate, e.g. "21%".
+		 * @param WC_Order_Item_Product    $item       Line item.
+		 * @param WC_Order|WC_Order_Refund $order      Order or refund.
+		 * @param float                    $calculated Calculated percentage (tax / net * 100).
+		 */
+		return sanitize_text_field( (string) apply_filters( 'winv_line_item_tax_percent', $display, $item, $order, $calculated ) );
 	}
 
 	/**

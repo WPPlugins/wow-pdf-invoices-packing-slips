@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips 1.2.6\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips 1.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T09:54:15+00:00\n"
+"POT-Creation-Date: 2026-11-29T04:15:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -1311,11 +1311,11 @@ msgid "Fee"
 msgstr ""
 
 #. translators: 1: order number, 2: customer or company, 3: email
-#: includes/utils/class-order-helper.php:823
+#: includes/utils/class-order-helper.php:879
 msgid "#%1$s - %2$s%3$s"
 msgstr ""
 
-#: includes/utils/class-order-helper.php:825
+#: includes/utils/class-order-helper.php:881
 msgid "Unknown customer"
 msgstr ""
 
@@ -1812,7 +1812,7 @@ msgid "Copy test prompt"
 msgstr ""
 
 #: assets/js/winv-backend.js:4
-msgid "Learn more about MCP"
+msgid "How to connect MCP in detail"
 msgstr ""
 
 #: assets/js/winv-backend.js:4

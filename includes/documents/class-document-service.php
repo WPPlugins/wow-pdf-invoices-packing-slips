@@ -514,7 +514,7 @@ final class DocumentService {
 				return null;
 			}
 
-			$path = self::get_attachment_path( $doc_type, $order );
+			$path = self::get_attachment_path( $doc_type, $order, (string) ( $result['filename'] ?? '' ) );
 			TempDirs::write_cache( $path, $result['bytes'] );
 
 			return TempDirs::cache_exists( $path ) ? $path : null;
@@ -642,18 +642,32 @@ final class DocumentService {
 	 * Build the transient attachment file path for an email PDF.
 	 *
 	 * Lives in the private temp dir (never public uploads). The file is
-	 * rewritten on every send — it is not a cache — so a fresh random suffix
-	 * avoids clashing with a concurrent send for the same order.
+	 * rewritten on every send — it is not a cache. Each send gets its own
+	 * random subfolder so concurrent sends for the same order don't clash,
+	 * while the file itself keeps the document's normal name, because mail
+	 * clients show the attachment's file name to the customer.
 	 *
 	 * @param string    $doc_type Doc type.
 	 * @param \WC_Order $order Order.
+	 * @param string    $filename Document file name, e.g. invoice-1234.pdf.
 	 * @return string
 	 */
-	private static function get_attachment_path( $doc_type, $order ) {
+	private static function get_attachment_path( $doc_type, $order, $filename = '' ) {
 		$dirs = TempDirs::ensure_all();
 
-		$suffix = function_exists( 'wp_generate_uuid4' ) ? wp_generate_uuid4() : uniqid( '', true );
+		$doc_type = sanitize_key( $doc_type );
+		$suffix   = sanitize_key( function_exists( 'wp_generate_uuid4' ) ? wp_generate_uuid4() : str_replace( '.', '', uniqid( '', true ) ) );
+		$filename = sanitize_file_name( $filename );
 
-		return untrailingslashit( $dirs['attachments'] ) . '/' . $doc_type . '-' . (int) $order->get_id() . '-' . $suffix . '.pdf';
+		if ( '' === $filename || '.pdf' !== strtolower( substr( $filename, -4 ) ) ) {
+			$filename = sanitize_file_name( $doc_type . '-' . $order->get_order_number() . '.pdf' );
+		}
+
+		if ( '' === $suffix || '.pdf' === $filename ) {
+			$suffix   = '' === $suffix ? sanitize_key( md5( uniqid( '', true ) ) ) : $suffix;
+			$filename = '.pdf' === $filename ? 'document-' . absint( $order->get_id() ) . '.pdf' : $filename;
+		}
+
+		return untrailingslashit( $dirs['attachments'] ) . '/' . $suffix . '/' . $filename;
 	}
 }
