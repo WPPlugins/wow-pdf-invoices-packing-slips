@@ -19,33 +19,64 @@ final class IssuedFiles {
 		return 'full' === Access::policy()['mode'];
 	}
 
+	/**
+	 * Delete the private original, regardless of the current MCP access mode.
+	 *
+	 * @param \WC_Order|\WC_Order_Refund $order Document record.
+	 * @param string                     $type  Document type.
+	 * @return bool
+	 */
+	public static function forget( $order, string $type ): bool {
+		try {
+			return TempDirs::delete_cache( self::path( (int) $order->get_id(), $type ) );
+		} catch ( PrivateStorageException $error ) {
+			return false;
+		}
+	}
+
 	public static function retain( $order, string $type, string $bytes ): void {
 		if ( ! self::enabled() || strlen( $bytes ) > 32 * 1024 * 1024 || 0 !== strpos( $bytes, '%PDF-' ) ) {
 			return;
 		}
-		$meta = new OrderMeta( $order, $type );
-		if ( ! $meta->has_metadata( 'tracking_started' ) || $meta->has_metadata( 'original_at' ) ) {
+		$hash = ( new OrderMeta( $order, $type ) )->get_metadata( 'hash' );
+		if ( ! $hash ) {
 			return;
 		}
 		try {
-			$path = self::path( (int) $order->get_id(), $type );
-			// Exclusive creation prevents a subsequent render from replacing the first PDF.
-			$handle = @fopen( $path, 'xb' );
-			if ( false === $handle ) {
-				return;
-			}
-			try {
-				$ok = chmod( $path, 0600 ) && fwrite( $handle, $bytes ) === strlen( $bytes ) && fflush( $handle );
-			} finally {
-				fclose( $handle );
-			}
-			if ( $ok ) {
-				$meta->update_metadata( 'original_at', time() );
-			} else {
-				TempDirs::delete_cache( $path );
-			}
+			Configuration::lock( static function () use ( $order, $type, $bytes, $hash ) {
+				$record = wc_get_order( $order->get_id() );
+				if ( ! $record ) {
+					return;
+				}
+				$record->read_meta_data( true );
+				$meta = new OrderMeta( $record, $type );
+				if ( $meta->has_metadata( 'removed' ) || $hash !== $meta->get_metadata( 'hash' )
+					|| ! $meta->has_metadata( 'tracking_started' ) || $meta->has_metadata( 'original_at' ) ) {
+					return;
+				}
+				self::write_original( $record, $type, $bytes, $meta );
+			} );
 		} catch ( \Throwable $error ) {
 			// The original user-facing render should still complete if retention fails.
+		}
+	}
+
+	private static function write_original( $order, string $type, string $bytes, OrderMeta $meta ): void {
+		$path = self::path( (int) $order->get_id(), $type );
+		// Exclusive creation prevents a subsequent render from replacing the first PDF.
+		$handle = @fopen( $path, 'xb' );
+		if ( false === $handle ) {
+			return;
+		}
+		try {
+			$ok = chmod( $path, 0600 ) && fwrite( $handle, $bytes ) === strlen( $bytes ) && fflush( $handle );
+		} finally {
+			fclose( $handle );
+		}
+		if ( $ok ) {
+			$meta->update_metadata( 'original_at', time() );
+		} else {
+			TempDirs::delete_cache( $path );
 		}
 	}
 
@@ -53,7 +84,7 @@ final class IssuedFiles {
 		$order = $document['refund'] ?? $document['order'];
 		$meta = new OrderMeta( $order, $type );
 		$at = (int) $meta->get_metadata( 'original_at' );
-		if ( ! $at || $at + 30 * DAY_IN_SECONDS <= time() ) {
+		if ( $meta->has_metadata( 'removed' ) || ! $at || $at + 30 * DAY_IN_SECONDS <= time() ) {
 			return null;
 		}
 		try {

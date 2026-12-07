@@ -8,7 +8,9 @@
 namespace WINV\Includes\Admin;
 
 use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
+use WINV\Includes\Documents\DocumentDeletion;
 use WINV\Includes\Documents\DocumentRegistry;
+use WINV\Includes\Documents\OrderMeta;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Utils\DateTimeFormatter;
 use WINV\Includes\Utils\Utils;
@@ -59,9 +61,28 @@ final class OrderEditWidget {
 				'winv-order-edit-script',
 				'winvOrderEdit',
 				array(
+					'restUrl' => rest_url( 'winv/v1/documents' ),
+					'nonce'   => wp_create_nonce( 'wp_rest' ),
 					'strings' => array(
 						'regeneratePrompt' => __( 'Are you sure you want to regenerate this document? This will make the document reflect the most current settings (such as footer text, document name, etc.) rather than using historical settings.', 'wow-pdf-invoices-packing-slips' ),
 						'regenerateError'  => __( 'An error occurred while regenerating the document. Please try again.', 'wow-pdf-invoices-packing-slips' ),
+						'cancel'           => __( 'Cancel', 'wow-pdf-invoices-packing-slips' ),
+						'close'            => __( 'Close', 'wow-pdf-invoices-packing-slips' ),
+						'delete'           => __( 'Delete', 'wow-pdf-invoices-packing-slips' ),
+						'deleteGap'        => __( 'Delete and leave gap', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: %s: document label. */
+						'deleteTitle'      => __( 'Delete %s?', 'wow-pdf-invoices-packing-slips' ),
+						'blockedTitle'     => __( 'Document cannot be deleted', 'wow-pdf-invoices-packing-slips' ),
+						'deleteUnnumbered' => __( 'After you click Create, the document is created again the next time it is downloaded, printed, or emailed.', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: %s: formatted document number. */
+						'deleteOrder'      => __( 'If you create this document again, it will use the order number %s.', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: 1: formatted document number, 2: plain sequence number. */
+						'deleteLatest'     => __( '%1$s is your latest document. The next document can reuse sequence #%2$s, keeping the numbering gap-free.', 'wow-pdf-invoices-packing-slips' ),
+						/* translators: %s: formatted document number. */
+						'deleteOlder'      => __( 'Deleting %s can leave a gap in your numbering. Some countries require consecutive numbers. Consider using a credit note instead.', 'wow-pdf-invoices-packing-slips' ),
+						'delivered'        => __( 'This document was already sent or downloaded. The customer may still have their copy.', 'wow-pdf-invoices-packing-slips' ),
+						'actionError'      => __( 'Could not update the document. Please try again.', 'wow-pdf-invoices-packing-slips' ),
+						'cleanupPending'   => __( 'The document was deleted. Its private file could not be removed yet.', 'wow-pdf-invoices-packing-slips' ),
 					),
 				)
 			);
@@ -135,7 +156,7 @@ final class OrderEditWidget {
 		$header_metadata = '';
 		$inv_metadata    = DocumentService::get_invoice_admin_metadata( $order );
 
-		if ( isset( $inv_metadata['error'] ) ) {
+		if ( isset( $inv_metadata['error'] ) && 'deleted' !== $inv_metadata['error'] ) {
 			$msg = '';
 
 			switch ( $inv_metadata['error'] ) {
@@ -192,46 +213,41 @@ final class OrderEditWidget {
 		}
 
 		$table_render_data = array();
+		$deletable         = DocumentDeletion::types();
 
 		foreach ( $data as $doc => $doc_config ) {
-
-			if ( DocumentService::should_skip_document( $order, $doc ) ) {
+			$row = $this->document_row( $order, $doc, $doc_config, $deletable );
+			if ( $row ) {
+				$table_render_data[] = $row;
+			}
+			if ( 'cn' !== $doc ) {
 				continue;
 			}
 
-			$can_regenerate = DocumentService::can_regenerate_document( $order, $doc );
-
-			$url            = Utils::build_doc_download_url( (int) $order->get_id(), $doc );
-			$regenerate_url = $can_regenerate
-				? Utils::build_doc_download_url( (int) $order->get_id(), $doc, 'regenerate' )
-				: null;
-
-			$label = $doc_config['label'];
-			$type  = $doc_config['file_type'];
-
-			// translators: 1: document type, 2: output type.
-			$download_label = sprintf( __( 'Download %1$s %2$s', 'wow-pdf-invoices-packing-slips' ), $label, $type );
-			// translators: %s document type, e.g. Invoice, Packing Slip, etc.
-			$print_label = sprintf( __( 'Print %s PDF', 'wow-pdf-invoices-packing-slips' ), $label );
-			// translators: %s document type, e.g. Invoice, Packing Slip, etc.
-			$regenerate_label = sprintf( __( 'Regenerate %s', 'wow-pdf-invoices-packing-slips' ), $label );
-
-			$table_render_data[] = array(
-				'label'            => $label,
-				'can_print'        => ! empty( $doc_config['can_print'] ),
-				'download_label'   => $download_label,
-				'print_label'      => $print_label,
-				'regenerate_label' => $regenerate_label,
-				'can_regenerate'   => $can_regenerate,
-				'url'              => $url,
-				'regenerate_url'   => $regenerate_url,
-			);
+			foreach ( $order->get_refunds() as $refund ) {
+				$meta = new OrderMeta( $refund, $doc );
+				if ( ! $meta->has_metadata( 'id' ) && ! $meta->has_metadata( 'timestamp' ) && ! $meta->has_metadata( 'removed' ) ) {
+					continue;
+				}
+				$refund_config          = $doc_config;
+				$refund_config['label'] = sprintf(
+					/* translators: 1: document type, 2: refund ID. */
+					__( '%1$s (refund #%2$d)', 'wow-pdf-invoices-packing-slips' ),
+					$doc_config['label'],
+					$refund->get_id()
+				);
+				$row = $this->document_row( $refund, $doc, $refund_config, $deletable );
+				if ( $row ) {
+					$table_render_data[] = $row;
+				}
+			}
 		}
 
 		ob_start();
 		try {
 			?>
 			<div id="winv-order-widget">
+				<p class="winv-document-action-error" role="alert" hidden></p>
 				<div>
 					<?php echo wp_kses_post( $header_metadata ); ?>
 				</div>
@@ -255,6 +271,14 @@ final class OrderEditWidget {
 								<?php echo esc_html( $item['label'] ); ?>
 							</strong>
 							<div class="winv-action-group">
+								<?php if ( $item['removed'] ) : ?>
+									<button
+										type="button"
+										class="button winv-document-restore"
+										data-winv-order="<?php echo esc_attr( $item['order_id'] ); ?>"
+										data-winv-type="<?php echo esc_attr( $item['type'] ); ?>"
+									><?php echo esc_html( $item['create_label'] ); ?></button>
+								<?php elseif ( $item['url'] ) : ?>
 								<a 
 									class="button winv-action-btn winv-action-btn--download winv-action-btn-base"
 									aria-label="<?php echo esc_attr( $item['download_label'] ); ?>"
@@ -265,7 +289,7 @@ final class OrderEditWidget {
 								>
 									<span class="dashicons dashicons-download winv-action-icon"></span>
 								</a>
-								<?php if ( ! empty( $item['can_print'] ) ) : ?>
+									<?php if ( ! empty( $item['can_print'] ) ) : ?>
 								<button 
 									type="button" 
 									class="button winv-download-button winv-action-btn winv-action-btn--print winv-action-btn-base" 
@@ -277,7 +301,7 @@ final class OrderEditWidget {
 									<span class="winv-btn-icon dashicons dashicons-printer winv-action-icon winv-action-icon-visible"></span>
 								</button>
 								<?php endif; ?>
-								<?php if ( ! empty( $item['can_regenerate'] ) && ! empty( $item['regenerate_url'] ) ) : ?>
+									<?php if ( ! empty( $item['can_regenerate'] ) && ! empty( $item['regenerate_url'] ) ) : ?>
 								<button 
 									type="button" 
 									class="button winv-regenerate-button winv-action-btn winv-action-btn--regenerate winv-action-btn-base" 
@@ -288,6 +312,18 @@ final class OrderEditWidget {
 								>
 									<span class="winv-btn-icon dashicons dashicons-image-rotate winv-action-icon winv-action-icon-visible"></span>
 								</button>
+								<?php endif; ?>
+								<?php endif; ?>
+								<?php if ( $item['can_delete'] ) : ?>
+									<button
+										type="button"
+										class="button winv-action-btn winv-action-btn-base winv-document-delete"
+										data-winv-order="<?php echo esc_attr( $item['order_id'] ); ?>"
+										data-winv-type="<?php echo esc_attr( $item['type'] ); ?>"
+										data-winv-label="<?php echo esc_attr( $item['document_label'] ); ?>"
+										aria-label="<?php echo esc_attr( $item['delete_label'] ); ?>"
+										title="<?php echo esc_attr( $item['delete_label'] ); ?>"
+									><span class="dashicons dashicons-trash winv-action-icon" aria-hidden="true"></span></button>
 								<?php endif; ?>
 							</div>
 						</div>
@@ -308,10 +344,13 @@ final class OrderEditWidget {
 					'id'    => true,
 				),
 				'p'      => array(
-					'class' => true,
+					'class'  => true,
+					'role'   => true,
+					'hidden' => true,
 				),
 				'span'   => array(
-					'class' => true,
+					'class'       => true,
+					'aria-hidden' => true,
 				),
 				'strong' => array(),
 				'a'      => array(
@@ -323,12 +362,15 @@ final class OrderEditWidget {
 					'rel'        => true,
 				),
 				'button' => array(
-					'class'          => true,
-					'type'           => true,
-					'aria-label'     => true,
-					'title'          => true,
-					'data-winv-url'  => true,
-					'data-winv-icon' => true,
+					'class'           => true,
+					'type'            => true,
+					'aria-label'      => true,
+					'title'           => true,
+					'data-winv-url'   => true,
+					'data-winv-icon'  => true,
+					'data-winv-order' => true,
+					'data-winv-type'  => true,
+					'data-winv-label' => true,
 				),
 			);
 
@@ -337,5 +379,50 @@ final class OrderEditWidget {
 			ob_end_clean();
 		}
 		echo wp_kses( $widget_html, $allowed_html );
+	}
+	/**
+	 * Build one row for a document on a saved order or refund.
+	 *
+	 * @param \WC_Order|\WC_Order_Refund $order Document record.
+	 * @param string                     $type Document type.
+	 * @param array                      $config Document definition.
+	 * @param string[]                   $deletable Document types available for deletion.
+	 * @return array|null
+	 */
+	private function document_row( $order, string $type, array $config, array $deletable ): ?array {
+		$meta     = new OrderMeta( $order, $type );
+		$removed  = $meta->has_metadata( 'removed' );
+		$issued   = $meta->has_metadata( 'id' ) || $meta->has_metadata( 'timestamp' );
+		$editable = in_array( $type, $deletable, true ) && DocumentDeletion::can_edit( $order );
+		$download = ! $removed && ! DocumentService::should_skip_document( $order, $type );
+		if ( ! $download && ! ( $editable && ( $removed || $issued ) ) ) {
+			return null;
+		}
+		$label          = $config['label'];
+		$order_id       = (int) $order->get_id();
+		$can_regenerate = $download && DocumentService::can_regenerate_document( $order, $type );
+		return array(
+			// translators: %s: document name.
+			'label'            => $removed ? sprintf( __( '%s deleted', 'wow-pdf-invoices-packing-slips' ), $label ) : $label,
+			'document_label'   => $label,
+			'order_id'         => $order_id,
+			'type'             => $type,
+			'removed'          => $removed,
+			'can_delete'       => ! $removed && $issued && $editable,
+			'can_print'        => ! empty( $config['can_print'] ),
+			'can_regenerate'   => $can_regenerate,
+			// translators: 1: document name, 2: output type.
+			'download_label'   => sprintf( __( 'Download %1$s %2$s', 'wow-pdf-invoices-packing-slips' ), $label, $config['file_type'] ),
+			// translators: %s: document name.
+			'print_label'      => sprintf( __( 'Print %s PDF', 'wow-pdf-invoices-packing-slips' ), $label ),
+			// translators: %s: document name.
+			'regenerate_label' => sprintf( __( 'Regenerate %s', 'wow-pdf-invoices-packing-slips' ), $label ),
+			// translators: %s: document name.
+			'delete_label'     => sprintf( __( 'Delete %s', 'wow-pdf-invoices-packing-slips' ), $label ),
+			// translators: %s: document name.
+			'create_label'     => sprintf( __( 'Create %s', 'wow-pdf-invoices-packing-slips' ), $label ),
+			'url'              => $download ? Utils::build_doc_download_url( $order_id, $type ) : null,
+			'regenerate_url'   => $can_regenerate ? Utils::build_doc_download_url( $order_id, $type, 'regenerate' ) : null,
+		);
 	}
 }

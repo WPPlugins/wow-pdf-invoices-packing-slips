@@ -26,7 +26,7 @@ abstract class BaseRest {
 		foreach ( $routes as $route ) {
 			$path = $this->build_path( $this->get_route_path(), $route['path'] );
 			register_rest_route(
-				$this->namespace,
+				$this->get_namespace(),
 				$path,
 				array(
 					'methods'             => $route['methods'],
@@ -36,6 +36,15 @@ abstract class BaseRest {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Get the REST namespace for this controller.
+	 *
+	 * @return string
+	 */
+	protected function get_namespace(): string {
+		return $this->namespace;
 	}
 
 	/**

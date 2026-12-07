@@ -3,6 +3,8 @@
 
 namespace WINV\Includes\Mcp;
 
+use WINV\Includes\Documents\DocumentRegistry;
+use WINV\Includes\Documents\NumberingSettings;
 use WINV\Includes\Documents\SequentialIdGenerator;
 
 defined( 'ABSPATH' ) || exit;
@@ -174,7 +176,7 @@ final class SettingsChanges {
 					if ( ! is_array( $saved ) || Settings::issues( $target, array_replace( $candidate, $saved ) ) ) {
 						return Settings::invalid( array( array( 'path' => 'document', 'message' => 'A dependent setting failed validation.' ) ) );
 					}
-					$sequence = self::sequence( $type, $saved, $state['saved'] );
+					$sequence = self::sequence( $type, $saved, $state['effective'] );
 					if ( is_wp_error( $sequence ) ) {
 						return $sequence;
 					}
@@ -203,17 +205,17 @@ final class SettingsChanges {
 	}
 
 	private static function sequence( string $type, array $saved, array $old ) {
-		if ( ! in_array( $type, array( 'inv', 'pi', 'cn' ), true ) ) {
+		if ( ! in_array( $type, DocumentRegistry::get_custom_id_supported_documents(), true ) ) {
 			return true;
 		}
 		$start = (int) ( $saved['numberStart'] ?? 0 );
-		$counter_key = 'winv_sequential_id_' . $type;
 		if ( $start > 0 && $start !== (int) ( $old['numberStart'] ?? 0 ) ) {
-			$counter = (int) Configuration::get( $counter_key, '0' );
-			if ( $start <= $counter ) {
-				return Settings::invalid( array( array( 'path' => 'numbering.numberStart', 'message' => 'Choose a number greater than the current sequence counter.' ) ) );
+			$result = NumberingSettings::advance_reviewed( $type, $start );
+			if ( is_wp_error( $result ) ) {
+				return 'below_current_next' === $result->get_error_code()
+					? Settings::invalid( array( array( 'path' => 'numbering.numberStart', 'message' => $result->get_error_message() ) ) )
+					: $result;
 			}
-			Configuration::put( $counter_key, (string) ( $start - 1 ) );
 		}
 		$month = $saved['yearlyResetMonth'] ?? 'none';
 		if ( $month !== ( $old['yearlyResetMonth'] ?? 'none' ) ) {

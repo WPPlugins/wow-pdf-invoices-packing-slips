@@ -23,19 +23,28 @@ final class Configuration {
 			self::flush( array( 'winv-data', 'winv-settings', 'edd_winv_license_data', 'edd_winv_license_key', Access::OPTION ) );
 			return $work();
 		} finally {
+			if ( self::$dirty ) {
+				self::flush( array_keys( self::$dirty ) );
+				self::$dirty = array();
+			}
 			self::$locked = false;
 			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $name ) );
 		}
 	}
 
-	public static function transaction( callable $work ) {
+	public static function transaction( callable $work, array $tables = array() ) {
 		global $wpdb;
-		return self::lock( static function () use ( $wpdb, $work ) {
-			$engine = $wpdb->get_var( $wpdb->prepare(
-				'SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s',
-				$wpdb->options
-			) );
-			if ( 'innodb' !== strtolower( (string) $engine ) || false === $wpdb->query( 'START TRANSACTION' ) ) {
+		return self::lock( static function () use ( $wpdb, $work, $tables ) {
+			foreach ( array_merge( array( $wpdb->options ), $tables ) as $table ) {
+				$engine = $wpdb->get_var( $wpdb->prepare(
+					'SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s',
+					$table
+				) );
+				if ( 'innodb' !== strtolower( (string) $engine ) ) {
+					return Access::error( 'operation_failed', 503 );
+				}
+			}
+			if ( false === $wpdb->query( 'START TRANSACTION' ) ) {
 				return Access::error( 'operation_failed', 503 );
 			}
 			self::$dirty = array();
@@ -77,7 +86,7 @@ final class Configuration {
 		return null === $value ? $default : maybe_unserialize( $value );
 	}
 
-	/** Write and verify a known option inside the transaction. */
+	/** Write and verify a known option inside the configuration lock. */
 	public static function put( string $key, $value ): void {
 		global $wpdb;
 		$encoded = maybe_serialize( $value );
@@ -90,6 +99,16 @@ final class Configuration {
 		if ( false === $result || $value !== self::get( $key, null ) ) {
 			throw new \RuntimeException( 'Configuration write failed.' );
 		}
+		self::mark_option_dirty( $key );
+	}
+
+	/**
+	 * Invalidate an option's cache after the write commits or the lock releases.
+	 *
+	 * @param string $key Option name.
+	 * @return void
+	 */
+	public static function mark_option_dirty( string $key ): void {
 		self::$dirty[ $key ] = true;
 	}
 }

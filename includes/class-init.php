@@ -10,6 +10,8 @@ use WINV\Includes\Admin\OrderEditWidget;
 use WINV\Includes\Admin\OrderList;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentVerification;
+use WINV\Includes\Documents\NumberingSettings;
+use WINV\Includes\Documents\SequenceBackfill;
 use WINV\Includes\Frontend\FrontendDownload;
 use WINV\Includes\Integrations\DocumentNotificationManager;
 use WINV\Includes\Utils\Options;
@@ -54,6 +56,11 @@ class Init {
 		if ( ! class_exists( '\WooCommerce' ) ) {
 			return;
 		}
+
+		add_action( 'admin_init', array( Upgrader::class, 'maybe_run' ) );
+		add_action( 'action_scheduler_ensure_recurring_actions', array( Upgrader::class, 'maybe_run' ) );
+		add_action( SequenceBackfill::HOOK, array( SequenceBackfill::class, 'run_batch' ), 10, 3 );
+		add_action( 'winv_sequence_changed', array( NumberingSettings::class, 'record_change' ), 10, 4 );
 
 		add_action(
 			'init',
@@ -227,6 +234,7 @@ class Init {
 				array(
 					'ajax'                        => admin_url( 'admin-ajax.php' ),
 					'canManageMcp'                 => current_user_can( 'manage_options' ) ? 'yes' : 'no',
+					'canEditOrders'                => current_user_can( 'edit_shop_orders' ) ? 'yes' : 'no', // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce registers the order-editing capability.
 					'mcpAdapterUrl'                => current_user_can( 'install_plugins' ) || current_user_can( 'activate_plugins' ) ? admin_url( 'plugins.php' ) : '',
 					'applicationPasswordsUrl'     => admin_url( 'profile.php#application-passwords-section' ),
 					'adminPost'                   => admin_url( 'admin-post.php' ),

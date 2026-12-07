@@ -24,7 +24,7 @@ class Options {
 		add_action( 'admin_menu', array( $this, 'reorder_wc_submenu' ), 100 );
 		// Strip unrelated admin notices on the WowInvoice dashboard. Runs just before
 		// admin_notices renders, so every registered notice callback is already present.
-		// add_action( 'in_admin_header', array( __CLASS__, 'remove_all_notices' ) );
+		add_action( 'in_admin_header', array( __CLASS__, 'remove_all_notices' ) );
 	}
 
 	/**

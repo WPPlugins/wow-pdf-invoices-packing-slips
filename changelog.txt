@@ -1,3 +1,20 @@
+= 1.2.7 - 29 Nov 2026 =
+* Fix: Tax percentage display on invoice line items.
+* Fix: PDF attachment path handling.
+* Improvement: AI tools connection setup and guides.
+
+= 1.2.6 - 19 Nov 2026 =
+* New: MCP support for AI assistants.
+
+= 1.2.5 - 10 Nov 2026 =
+- Fix: Performance improvements.
+
+= 1.2.4 - 30 Oct 2026 =
+- Fix: Print and Regenerate buttons in the order edit screen not working on stores using legacy (non-HPOS) order storage.
+
+= 1.2.3 - 28 Oct 2026 =
+- Fix: Performance improvements.
+
 = 1.2.2 - 22 Oct 2026 =
 - Fix: Removed VAT/TAX code.
 

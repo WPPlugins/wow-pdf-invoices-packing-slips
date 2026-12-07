@@ -236,8 +236,11 @@ final class DocumentService {
 		if ( ! $init || $is_preview ) {
 			return new $doc_class( $order, $init, $settings_override, $is_preview, ! $is_preview );
 		}
-		$result = \WINV\Includes\Mcp\Configuration::lock( static function () use ( $doc_class, $order, $settings_override ) {
+		$result = \WINV\Includes\Mcp\Configuration::lock( static function () use ( $doc_class, $order, $doc_type, $settings_override ) {
 			$order->read_meta_data( true );
+			if ( self::is_removed( $order, $doc_type ) ) {
+				return null;
+			}
 			if ( is_a( $doc_class, '\\WINV_PRO\\Includes\\Documents\\Impl\\CreditNote', true )
 				&& ! ( new $doc_class( $order, false, $settings_override, false, false ) )->should_generate() ) {
 				return null;
@@ -256,6 +259,9 @@ final class DocumentService {
 	 */
 	public static function should_skip_order_for_document( $order, $doc_type ) {
 		if ( ! $order instanceof WC_Order && ! $order instanceof WC_Order_Refund ) {
+			return true;
+		}
+		if ( self::is_removed( $order, $doc_type ) ) {
 			return true;
 		}
 
@@ -282,6 +288,17 @@ final class DocumentService {
 	}
 
 	/**
+	 * Tell whether a document was explicitly deleted.
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Document record.
+	 * @param string                   $doc_type Document type.
+	 * @return bool
+	 */
+	public static function is_removed( $order, string $doc_type ): bool {
+		return ( new OrderMeta( $order, $doc_type ) )->has_metadata( 'removed' );
+	}
+
+	/**
 	 * Check whether document type supports regenerate/reset behavior.
 	 *
 	 * @param WC_Order|WC_Order_Refund $order The WooCommerce order object.
@@ -289,7 +306,7 @@ final class DocumentService {
 	 * @return boolean
 	 */
 	public static function can_regenerate_document( $order, $doc_type ) {
-		if ( ! $order || ! self::is_valid_document_type( $doc_type ) ) {
+		if ( ! $order || ! self::is_valid_document_type( $doc_type ) || self::is_removed( $order, $doc_type ) ) {
 			return false;
 		}
 
@@ -424,6 +441,12 @@ final class DocumentService {
 		if ( ! $order ) {
 			return null;
 		}
+		if ( ! $is_preview ) {
+			$order->read_meta_data( true );
+			if ( self::is_removed( $order, $doc_type ) ) {
+				return null;
+			}
+		}
 
 		$doc_data = DB::get_instance()->get_data()[ $doc_type ] ?? array();
 
@@ -545,7 +568,7 @@ final class DocumentService {
 
 		$order = OrderHelper::get_order( $order_id );
 
-		if ( ! $order ) {
+		if ( ! $order || self::is_removed( $order, $doc_type ) ) {
 			return false;
 		}
 
@@ -575,6 +598,9 @@ final class DocumentService {
 	 * @return array<string, mixed>
 	 */
 	public static function get_invoice_admin_metadata( $order ) {
+		if ( self::is_removed( $order, 'inv' ) ) {
+			return array( 'error' => 'deleted' );
+		}
 		$doc_data = DB::get_instance()->get_data()['inv'] ?? array();
 
 		if ( empty( $doc_data ) ) {

@@ -121,6 +121,9 @@ final class Ajax {
 		if ( ! $this->can_access_order( $order ) ) {
 			wp_die( esc_html__( 'You do not have permission to access this order.', 'wow-pdf-invoices-packing-slips' ), 403 );
 		}
+		if ( DocumentService::is_removed( $order, $doc ) ) {
+			wp_die( esc_html__( 'This document has been deleted.', 'wow-pdf-invoices-packing-slips' ), '', array( 'response' => 404 ) );
+		}
 
 		if ( ! Flags::is_user_admin() && (
 			! CustomerDocumentAccess::is_customer_download_allowed( $doc, $order ) ||

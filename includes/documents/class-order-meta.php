@@ -42,12 +42,16 @@ class OrderMeta {
 	 * @var array
 	 */
 	private static $keys = array(
-		'id'          => 'id',
-		'data'        => 'settings',
-		'timestamp'   => 'timestamp',
-		'reset_count' => 'reset_count',
-		'dl_count'    => 'dl_count',
-		'hash'        => 'hash',
+		'id'               => 'id',
+		'seq'              => 'seq',
+		'seq_checked'      => 'seq_checked',
+		'cycle'            => 'seq_cycle',
+		'removed'          => 'removed',
+		'data'             => 'settings',
+		'timestamp'        => 'timestamp',
+		'reset_count'      => 'reset_count',
+		'dl_count'         => 'dl_count',
+		'hash'             => 'hash',
 		'tracking_started' => 'mcp_tracking_started',
 		'original_at'      => 'mcp_original_at',
 		'delivered'        => 'mcp_delivered',
@@ -69,13 +73,6 @@ class OrderMeta {
 	private $doc_type;
 
 	/**
-	 * Prefix
-	 *
-	 * @var string
-	 */
-	private $prefix;
-
-	/**
 	 * Constructor
 	 *
 	 * @param WC_Order|WC_Order_Refund $order The order object.
@@ -84,7 +81,6 @@ class OrderMeta {
 	public function __construct( $order, $doc_type ) {
 		$this->order    = $order;
 		$this->doc_type = $doc_type;
-		$this->prefix   = "_winv_{$doc_type}";
 	}
 
 	/**
@@ -94,8 +90,19 @@ class OrderMeta {
 	 * @return string|null
 	 */
 	public function get_key( $key ) {
+		return self::key_for_type( $this->doc_type, $key );
+	}
+
+	/**
+	 * Resolve a document meta key without loading an order.
+	 *
+	 * @param string $doc_type Document type.
+	 * @param string $key      Document meta key.
+	 * @return string
+	 */
+	public static function key_for_type( $doc_type, $key ) {
 		if ( isset( self::$keys[ $key ] ) ) {
-			return $this->prefix . '_' . self::$keys[ $key ];
+			return "_winv_{$doc_type}_" . self::$keys[ $key ];
 		}
 
 		return $key;
@@ -107,7 +114,7 @@ class OrderMeta {
 	 * @return string
 	 */
 	public static function get_invoice_id_key() {
-		return '_winv_inv_' . self::$keys['id'];
+		return self::key_for_type( 'inv', 'id' );
 	}
 
 	/**
@@ -121,7 +128,7 @@ class OrderMeta {
 		$meta_key = $this->get_key( $key );
 		if ( $meta_key ) {
 			$value = $this->order->get_meta( $meta_key, true );
-			if ( ! empty( $value ) ) {
+			if ( ! empty( $value ) || ( 'cycle' === $key && in_array( $value, array( 0, '0' ), true ) ) ) {
 				return $value;
 			}
 		}
@@ -146,14 +153,29 @@ class OrderMeta {
 	 * @return void
 	 */
 	public function update_metadata( $key, $value ) {
-		$meta_key = $this->get_key( $key );
-		if ( $meta_key ) {
-			$this->order->update_meta_data( $meta_key, $value );
-			if ( $this->order instanceof \WC_Order_Refund ) {
-				$this->order->save_meta_data();
-			} else {
-				$this->order->save();
+		$this->update_many( array( $key => $value ) );
+	}
+
+	/**
+	 * Update several document fields in a single order save.
+	 *
+	 * @param array $values        Document meta values keyed by field name.
+	 * @param bool  $metadata_only Save only metadata during a migration.
+	 * @return void
+	 */
+	public function update_many( array $values, bool $metadata_only = false ) {
+		$updated = false;
+		foreach ( $values as $key => $value ) {
+			$meta_key = $this->get_key( $key );
+			if ( $meta_key ) {
+				$this->order->update_meta_data( $meta_key, $value );
+				$updated = true;
 			}
+		}
+		if ( $updated && $metadata_only ) {
+			$this->order->save_meta_data();
+		} elseif ( $updated ) {
+			$this->save();
 		}
 	}
 
@@ -164,14 +186,39 @@ class OrderMeta {
 	 * @return void
 	 */
 	public function delete_metadata( $key ) {
-		$meta_key = $this->get_key( $key );
-		if ( $meta_key ) {
-			$this->order->delete_meta_data( $meta_key );
-			if ( $this->order instanceof \WC_Order_Refund ) {
-				$this->order->save_meta_data();
-			} else {
-				$this->order->save();
+		$this->delete_many( array( $key ) );
+	}
+
+	/**
+	 * Delete several document fields in a single order save.
+	 *
+	 * @param array $keys Document meta keys to delete.
+	 * @return void
+	 */
+	public function delete_many( array $keys ) {
+		$deleted = false;
+		foreach ( $keys as $key ) {
+			$meta_key = $this->get_key( $key );
+			if ( $meta_key ) {
+				$this->order->delete_meta_data( $meta_key );
+				$deleted = true;
 			}
+		}
+		if ( $deleted ) {
+			$this->save();
+		}
+	}
+
+	/**
+	 * Persist through the order's authoritative WooCommerce data store.
+	 *
+	 * @return void
+	 */
+	private function save() {
+		if ( $this->order instanceof WC_Order_Refund ) {
+			$this->order->save_meta_data();
+		} else {
+			$this->order->save();
 		}
 	}
 

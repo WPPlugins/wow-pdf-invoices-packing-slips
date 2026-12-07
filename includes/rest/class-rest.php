@@ -28,6 +28,8 @@ class Rest {
 
 		$classes = array(
 			SettingsRest::class,
+			NumberingRest::class,
+			DocumentDeletionRest::class,
 			StatusRest::class,
 			DocumentDownloadCountsRest::class,
 			BuilderRest::class,

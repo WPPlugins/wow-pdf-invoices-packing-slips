@@ -2,6 +2,7 @@
 
 namespace WINV\Traits;
 
+use WINV\Includes\Documents\DocumentNumberFormatter;
 use WINV\Includes\Documents\SequentialIdGenerator;
 
 /**
@@ -18,69 +19,44 @@ trait CustomId {
 	protected function assign_id() {
 		if ( 'order' === $this->get_settings( 'numberType' ) ) {
 			if ( $this->order instanceof \WC_Order_Refund ) {
-				$parent = wc_get_order( $this->order->get_parent_id() );
+				$parent        = wc_get_order( $this->order->get_parent_id() );
 				$parent_number = $parent instanceof \WC_Order ? $parent->get_order_number() : $this->order->get_parent_id();
-				$id = $parent_number . '-R' . $this->order->get_id();
+				$id            = $parent_number . '-R' . $this->order->get_id();
 			} else {
 				$id = $this->order->get_order_number();
 			}
-		} else {
-			$id = SequentialIdGenerator::get_next_sequence( $this->get_type() );
-			if ( $id < 1 ) {
-				throw new \RuntimeException( 'Could not allocate a document sequence number.' );
+			$this->order_meta->update_metadata( 'id', $this->format_id( $id ) );
+			return;
+		}
+
+		SequentialIdGenerator::issue(
+			$this->get_type(),
+			fn( $sequence ) => $this->format_id( $sequence ),
+			function ( $id, $sequence, $cycle ) {
+				$this->order_meta->update_many(
+					array(
+						'seq'   => $sequence,
+						'cycle' => $cycle,
+						'id'    => $id,
+					)
+				);
 			}
-		}
-
-		$prefix = trim( $this->get_settings( 'customPrefix', '' ) );
-
-		if ( ! empty( $prefix ) ) {
-			$prefix = $this->do_date_shortcode( $prefix );
-		}
-
-		$suffix = trim( $this->get_settings( 'customSuffix', '' ) );
-
-		if ( ! empty( $suffix ) ) {
-			$suffix = $this->do_date_shortcode( $suffix );
-		}
-
-		$length = (int) $this->get_settings( 'customLength', 0 );
-
-		if ( $length > 0 ) {
-			$id = str_pad( $id, $length, '0', STR_PAD_LEFT );
-		}
-
-		$id = implode( '', array_filter( array( $prefix, $id, $suffix ) ) );
-
-		$this->order_meta->update_metadata( 'id', $id );
+		);
 	}
 
 	/**
-	 * Replace [order_*] and [doc_*] date shortcodes in a string.
+	 * Format a sequence or order number with the document's live settings.
 	 *
-	 * @param string $sc String that may contain date shortcodes.
+	 * @param int|string $id Number to format.
 	 * @return string
 	 */
-	private function do_date_shortcode( $sc ) {
-		if ( ! is_string( $sc ) || false === strpos( $sc, '[' ) ) {
-			return $sc;
-		}
-
-		$order_date      = $this->order->get_date_created();
-		$order_timestamp = $order_date ? $order_date->getTimestamp() : null;
-		$doc_timestamp   = $this->order_meta->get_metadata( 'timestamp' );
-
-		return preg_replace_callback(
-			'/\[(order|doc)_([^\]]+)\]/',
-			function ( $matches ) use ( $order_timestamp, $doc_timestamp ) {
-				$timestamp = 'order' === $matches[1] ? $order_timestamp : $doc_timestamp;
-
-				if ( empty( $timestamp ) ) {
-					return $matches[0];
-				}
-
-				return wp_date( $matches[2], (int) $timestamp );
-			},
-			$sc
+	protected function format_id( $id ): string {
+		$order_date = $this->order->get_date_created();
+		return DocumentNumberFormatter::format(
+			$id,
+			(array) $this->get_settings(),
+			$order_date ? $order_date->getTimestamp() : 0,
+			(int) $this->order_meta->get_metadata( 'timestamp' )
 		);
 	}
 }

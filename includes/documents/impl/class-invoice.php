@@ -78,6 +78,9 @@ class Invoice extends BaseNumberedDocument implements HistoricalSettingsDocument
 	 * @return void
 	 */
 	public function init_document() {
+		if ( $this->is_removed() ) {
+			return;
+		}
 		parent::init_document();
 
 		// ID.
@@ -126,6 +129,9 @@ class Invoice extends BaseNumberedDocument implements HistoricalSettingsDocument
 	 * @return boolean
 	 */
 	public function should_generate(): bool {
+		if ( ! parent::should_generate() ) {
+			return false;
+		}
 		$enable_generate_for_free_order = (bool) ( $this->get_settings( 'enableGenerateForFreeOrder' ) ?? false );
 
 		if ( ! $enable_generate_for_free_order ) {

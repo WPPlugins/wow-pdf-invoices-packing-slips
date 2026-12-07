@@ -44,7 +44,7 @@ final class OrderDocuments {
 		$definition = Documents::types()[ $type ];
 		$class = $definition['class'];
 		$doc = new $class( $record, false, array(), false, false );
-		$eligible = DocumentService::is_document_published( $type ) && $doc->should_generate();
+		$eligible = DocumentService::is_document_published( $type ) && ! $meta->has_metadata( 'removed' ) && $doc->should_generate();
 		$original = (int) $meta->get_metadata( 'original_at' );
 		$issued = $timestamp > 0 || $meta->has_metadata( 'id' );
 		$legacy_aggregate = 'cn' === $type && ( new OrderMeta( $order, $type ) )->has_metadata( 'timestamp' );
@@ -141,10 +141,16 @@ final class OrderDocuments {
 			return;
 		}
 		try {
-			$order = wc_get_order( $id );
-			if ( $order instanceof \WC_Order || $order instanceof \WC_Order_Refund ) {
-				( new OrderMeta( $order, $type ) )->update_metadata( 'delivered', time() );
-			}
+			Configuration::lock( static function () use ( $id, $type ) {
+				$order = wc_get_order( $id );
+				if ( $order instanceof \WC_Order || $order instanceof \WC_Order_Refund ) {
+					$order->read_meta_data( true );
+					$meta = new OrderMeta( $order, $type );
+					if ( ! $meta->has_metadata( 'removed' ) ) {
+						$meta->update_metadata( 'delivered', time() );
+					}
+				}
+			} );
 		} catch ( \Throwable $error ) {
 			// Activity recording cannot prevent the PDF response.
 		}

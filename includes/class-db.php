@@ -166,12 +166,19 @@ class DB {
 				return false;
 			}
 
-			$previous_settings = $existing_data[ $type ] ?? array();
-			$doc_data          = apply_filters( 'winv_document_settings_before_save', $doc_data, $type );
+			$previous_settings = (array) ( $existing_data[ $type ] ?? array() );
+			unset( $doc_data['numberStart'] );
+			$doc_data = apply_filters( 'winv_document_settings_before_save', $doc_data, $type );
 			if ( is_wp_error( BuilderValidator::validate( array( 'data' => $doc_data ) ) ) ) {
 				return false;
 			}
 			$doc_data = Sanitizer::sanitize_document_data( $doc_data, $type );
+
+			// The saved start belongs to sequence controls, including for older builders.
+			unset( $doc_data['numberStart'] );
+			if ( array_key_exists( 'numberStart', $previous_settings ) ) {
+				$doc_data['numberStart'] = $previous_settings['numberStart'];
+			}
 
 			if ( 'sl' === $type ) {
 				$doc_data['customWidth']  = isset( $doc_data['customWidth'] ) ? max( 0.1, min( 100, (float) $doc_data['customWidth'] ) ) : 4;
@@ -192,14 +199,8 @@ class DB {
 		if ( ! update_option( self::OPTION_KEY, $existing_data, true ) && $existing_data !== get_option( self::OPTION_KEY, array() ) ) {
 			return false;
 		}
-		if ( ! empty( $doc_data ) && in_array( $type, array( 'inv', 'cn' ), true ) ) {
-			$start = (int) ( $doc_data['numberStart'] ?? 0 );
-			if ( $start > 0 && $start !== (int) ( $previous_settings['numberStart'] ?? 0 ) ) {
-				SequentialIdGenerator::set_starting_sequence( $type, $start );
-			}
-			if ( 'inv' === $type && ( $previous_settings['yearlyResetMonth'] ?? 'none' ) !== ( $doc_data['yearlyResetMonth'] ?? 'none' ) ) {
-				SequentialIdGenerator::sync_yearly_reset_marker( $type, $doc_data['yearlyResetMonth'] ?? 'none' );
-			}
+		if ( ! empty( $doc_data ) && 'inv' === $type && ( $previous_settings['yearlyResetMonth'] ?? 'none' ) !== ( $doc_data['yearlyResetMonth'] ?? 'none' ) ) {
+			SequentialIdGenerator::sync_yearly_reset_marker( $type, $doc_data['yearlyResetMonth'] ?? 'none' );
 		}
 		if ( ! empty( $doc_data ) ) {
 			/**

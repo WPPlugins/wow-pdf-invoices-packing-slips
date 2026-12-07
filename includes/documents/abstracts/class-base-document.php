@@ -8,6 +8,7 @@ use WINV\Includes\DB;
 use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Documents\DocumentSettingsResolver;
 use WINV\Includes\Documents\OrderMeta;
+use WINV\Includes\Mcp\Configuration;
 use WINV\Includes\Templates\TemplateManager;
 
 defined( 'ABSPATH' ) || exit;
@@ -85,6 +86,9 @@ abstract class BaseDocument implements Document {
 		$this->template_manager  = TemplateManager::class;
 		$this->settings_override = is_array( $settings_override ) ? $settings_override : array();
 		$this->is_preview        = (bool) $is_preview;
+		if ( ! $this->is_preview && $this->is_removed() ) {
+			return;
+		}
 		if ( $initialize_hash ) {
 			$this->generate_hash();
 		}
@@ -115,7 +119,9 @@ abstract class BaseDocument implements Document {
 	 * @return void
 	 */
 	public function init_document() {
-		$this->ensure_timestamp();
+		if ( ! $this->is_removed() ) {
+			$this->ensure_timestamp();
+		}
 	}
 
 	/**
@@ -154,14 +160,25 @@ abstract class BaseDocument implements Document {
 	 * @return string The generated document output.
 	 */
 	public function generate_document(): string {
-		$settings = $this->get_settings();
-
 		if ( ! $this->is_preview ) {
-			$this->increment_download_count();
+			$hash   = $this->get_hash();
+			$result = Configuration::lock(
+				function () use ( $hash ) {
+					$this->order->read_meta_data( true );
+					if ( $this->is_removed() || $hash !== $this->get_hash() ) {
+						return false;
+					}
+					$this->increment_download_count();
+					return true;
+				}
+			);
+			if ( true !== $result ) {
+				return '';
+			}
 		}
 
 		return $this->template_manager::generate(
-			$settings,
+			$this->get_settings(),
 			$this->order
 		);
 	}
@@ -181,7 +198,16 @@ abstract class BaseDocument implements Document {
 	 * @return bool
 	 */
 	public function should_generate(): bool {
-		return true;
+		return ! $this->is_removed();
+	}
+
+	/**
+	 * Check whether a merchant must restore the document before issuance.
+	 *
+	 * @return bool
+	 */
+	protected function is_removed(): bool {
+		return $this->order_meta->has_metadata( 'removed' );
 	}
 
 	/**
@@ -200,7 +226,7 @@ abstract class BaseDocument implements Document {
 	 * @inheritDoc
 	 */
 	public function generate_hash( $regenerate = false ) {
-		if ( ! $regenerate && $this->order_meta->has_metadata( 'hash' ) ) {
+		if ( $this->is_removed() || ( ! $regenerate && $this->order_meta->has_metadata( 'hash' ) ) ) {
 			return;
 		}
 
