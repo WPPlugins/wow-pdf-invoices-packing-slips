@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips 1.2.8\n"
+"Project-Id-Version: WowInvoice - PDF Invoices & Packing Slips 1.2.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wow-pdf-invoices-packing-slips\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T06:30:42+00:00\n"
+"POT-Creation-Date: 2026-12-08T05:42:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: wow-pdf-invoices-packing-slips\n"
@@ -46,8 +46,8 @@ msgstr ""
 #: includes/class-init.php:163
 #: assets/js/winv-backend.js:13
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:3468
-#: assets/js/winv-ui.js:4721
+#: assets/js/winv-ui.js:3842
+#: assets/js/winv-ui.js:5095
 msgid "Cancel"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgstr ""
 #: includes/admin/notice/class-promo-links.php:186
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:2611
+#: assets/js/winv-ui.js:2646
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -262,9 +262,9 @@ msgstr ""
 #: includes/class-ajax.php:68
 #: includes/class-ajax.php:112
 #: includes/class-ajax.php:184
-#: includes/class-ajax.php:318
-#: includes/class-ajax.php:397
-#: includes/class-ajax.php:446
+#: includes/class-ajax.php:319
+#: includes/class-ajax.php:398
+#: includes/class-ajax.php:447
 msgid "Invalid nonce."
 msgstr ""
 
@@ -273,8 +273,8 @@ msgid "You do not have permission to regenerate this order."
 msgstr ""
 
 #: includes/class-ajax.php:76
-#: includes/class-ajax.php:326
-#: includes/class-ajax.php:405
+#: includes/class-ajax.php:327
+#: includes/class-ajax.php:406
 msgid "WooCommerce is required."
 msgstr ""
 
@@ -321,8 +321,8 @@ msgid "Invalid download hash."
 msgstr ""
 
 #: includes/class-ajax.php:188
-#: includes/class-ajax.php:314
-#: includes/class-ajax.php:393
+#: includes/class-ajax.php:315
+#: includes/class-ajax.php:394
 msgid "Invalid document type."
 msgstr ""
 
@@ -339,58 +339,58 @@ msgstr ""
 msgid "Invalid builder data."
 msgstr ""
 
-#: includes/class-ajax.php:240
+#: includes/class-ajax.php:241
 msgid "Failed to generate document preview."
 msgstr ""
 
-#: includes/class-ajax.php:241
+#: includes/class-ajax.php:242
 msgid "Document engine not available."
 msgstr ""
 
-#: includes/class-ajax.php:306
+#: includes/class-ajax.php:307
 msgid "Invalid action mode."
 msgstr ""
 
-#: includes/class-ajax.php:310
-#: includes/class-ajax.php:389
+#: includes/class-ajax.php:311
+#: includes/class-ajax.php:390
 msgid "No orders selected."
 msgstr ""
 
-#: includes/class-ajax.php:322
-#: includes/class-ajax.php:401
-#: includes/class-ajax.php:450
+#: includes/class-ajax.php:323
+#: includes/class-ajax.php:402
+#: includes/class-ajax.php:451
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-ajax.php:330
-#: includes/class-ajax.php:409
+#: includes/class-ajax.php:331
+#: includes/class-ajax.php:410
 msgid "Invoice is not published."
 msgstr ""
 
-#: includes/class-ajax.php:336
-#: includes/class-ajax.php:423
+#: includes/class-ajax.php:337
+#: includes/class-ajax.php:424
 #: includes/class-init.php:172
 msgid "No invoices available for selected orders."
 msgstr ""
 
-#: includes/class-ajax.php:340
+#: includes/class-ajax.php:341
 msgid "ZIP extension is required for bulk download."
 msgstr ""
 
-#: includes/class-ajax.php:345
+#: includes/class-ajax.php:346
 msgid "Failed to prepare ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:351
+#: includes/class-ajax.php:352
 msgid "Failed to open ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:364
+#: includes/class-ajax.php:365
 msgid "Failed to build ZIP file."
 msgstr ""
 
-#: includes/class-ajax.php:455
-#: includes/class-ajax.php:470
+#: includes/class-ajax.php:456
+#: includes/class-ajax.php:471
 msgid "Combined print document not found."
 msgstr ""
 
@@ -553,11 +553,11 @@ msgstr ""
 #: assets/js/winv-backend.js:21
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:10058
-#: assets/js/winv-ui.js:10128
-#: assets/js/winv-ui.js:13305
-#: assets/js/winv-ui.js:13369
-#: assets/js/winv-ui.js:14215
+#: assets/js/winv-ui.js:10447
+#: assets/js/winv-ui.js:10517
+#: assets/js/winv-ui.js:13694
+#: assets/js/winv-ui.js:13758
+#: assets/js/winv-ui.js:14604
 msgid "Invoice"
 msgstr ""
 
@@ -565,22 +565,22 @@ msgstr ""
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:7205
-#: assets/js/winv-ui.js:7276
-#: assets/js/winv-ui.js:11324
-#: assets/js/winv-ui.js:12131
-#: assets/js/winv-ui.js:12201
-#: assets/js/winv-ui.js:13423
-#: assets/js/winv-ui.js:13457
-#: assets/js/winv-ui.js:14239
+#: assets/js/winv-ui.js:7582
+#: assets/js/winv-ui.js:7653
+#: assets/js/winv-ui.js:11714
+#: assets/js/winv-ui.js:12520
+#: assets/js/winv-ui.js:12590
+#: assets/js/winv-ui.js:13812
+#: assets/js/winv-ui.js:13846
+#: assets/js/winv-ui.js:14628
 msgid "Packing Slip"
 msgstr ""
 
 #: includes/documents/class-document-registry.php:54
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:6212
-#: assets/js/winv-ui.js:13524
+#: assets/js/winv-ui.js:6589
+#: assets/js/winv-ui.js:13913
 msgid "Delivery Note"
 msgstr ""
 
@@ -627,9 +627,9 @@ msgstr ""
 
 #: includes/documents/class-document-verification.php:197
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13371
-#: assets/js/winv-ui.js:13459
-#: assets/js/winv-ui.js:13525
+#: assets/js/winv-ui.js:13760
+#: assets/js/winv-ui.js:13848
+#: assets/js/winv-ui.js:13914
 msgid "Order No"
 msgstr ""
 
@@ -643,8 +643,8 @@ msgstr ""
 
 #: includes/documents/class-document-verification.php:244
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13402
-#: assets/js/winv-ui.js:13536
+#: assets/js/winv-ui.js:13791
+#: assets/js/winv-ui.js:13925
 msgid "Subtotal"
 msgstr ""
 
@@ -654,11 +654,11 @@ msgstr ""
 
 #: includes/documents/class-document-verification.php:252
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13401
-#: assets/js/winv-ui.js:13408
-#: assets/js/winv-ui.js:13474
-#: assets/js/winv-ui.js:13535
-#: assets/js/winv-ui.js:13542
+#: assets/js/winv-ui.js:13790
+#: assets/js/winv-ui.js:13797
+#: assets/js/winv-ui.js:13863
+#: assets/js/winv-ui.js:13924
+#: assets/js/winv-ui.js:13931
 msgid "Total"
 msgstr ""
 
@@ -680,8 +680,8 @@ msgstr ""
 
 #: includes/documents/class-document-verification.php:505
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13370
-#: assets/js/winv-ui.js:13458
+#: assets/js/winv-ui.js:13759
+#: assets/js/winv-ui.js:13847
 msgid "Invoice No"
 msgstr ""
 
@@ -696,8 +696,8 @@ msgstr ""
 
 #: includes/documents/class-document-verification.php:530
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13373
-#: assets/js/winv-ui.js:13461
+#: assets/js/winv-ui.js:13762
+#: assets/js/winv-ui.js:13850
 msgid "Invoice Date"
 msgstr ""
 
@@ -1386,15 +1386,15 @@ msgstr ""
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6935
-#: assets/js/winv-ui.js:7012
-#: assets/js/winv-ui.js:9783
-#: assets/js/winv-ui.js:9860
-#: assets/js/winv-ui.js:11917
-#: assets/js/winv-ui.js:11994
-#: assets/js/winv-ui.js:13378
-#: assets/js/winv-ui.js:13467
-#: assets/js/winv-ui.js:13528
+#: assets/js/winv-ui.js:7312
+#: assets/js/winv-ui.js:7389
+#: assets/js/winv-ui.js:10172
+#: assets/js/winv-ui.js:10249
+#: assets/js/winv-ui.js:12306
+#: assets/js/winv-ui.js:12383
+#: assets/js/winv-ui.js:13767
+#: assets/js/winv-ui.js:13856
+#: assets/js/winv-ui.js:13917
 msgid "Address"
 msgstr ""
 
@@ -1402,20 +1402,20 @@ msgstr ""
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6017
-#: assets/js/winv-ui.js:6952
-#: assets/js/winv-ui.js:7030
-#: assets/js/winv-ui.js:8163
-#: assets/js/winv-ui.js:8260
-#: assets/js/winv-ui.js:9800
-#: assets/js/winv-ui.js:9878
-#: assets/js/winv-ui.js:11020
-#: assets/js/winv-ui.js:11117
-#: assets/js/winv-ui.js:11934
-#: assets/js/winv-ui.js:12012
-#: assets/js/winv-ui.js:13380
-#: assets/js/winv-ui.js:13469
-#: assets/js/winv-ui.js:13530
+#: assets/js/winv-ui.js:6392
+#: assets/js/winv-ui.js:7329
+#: assets/js/winv-ui.js:7407
+#: assets/js/winv-ui.js:8540
+#: assets/js/winv-ui.js:8637
+#: assets/js/winv-ui.js:10189
+#: assets/js/winv-ui.js:10267
+#: assets/js/winv-ui.js:11409
+#: assets/js/winv-ui.js:11506
+#: assets/js/winv-ui.js:12323
+#: assets/js/winv-ui.js:12401
+#: assets/js/winv-ui.js:13769
+#: assets/js/winv-ui.js:13858
+#: assets/js/winv-ui.js:13919
 msgid "Phone"
 msgstr ""
 
@@ -1423,20 +1423,20 @@ msgstr ""
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6005
-#: assets/js/winv-ui.js:6943
-#: assets/js/winv-ui.js:7021
-#: assets/js/winv-ui.js:8152
-#: assets/js/winv-ui.js:8246
-#: assets/js/winv-ui.js:9791
-#: assets/js/winv-ui.js:9869
-#: assets/js/winv-ui.js:11009
-#: assets/js/winv-ui.js:11103
-#: assets/js/winv-ui.js:11925
-#: assets/js/winv-ui.js:12003
-#: assets/js/winv-ui.js:13379
-#: assets/js/winv-ui.js:13468
-#: assets/js/winv-ui.js:13529
+#: assets/js/winv-ui.js:6380
+#: assets/js/winv-ui.js:7320
+#: assets/js/winv-ui.js:7398
+#: assets/js/winv-ui.js:8529
+#: assets/js/winv-ui.js:8623
+#: assets/js/winv-ui.js:10180
+#: assets/js/winv-ui.js:10258
+#: assets/js/winv-ui.js:11398
+#: assets/js/winv-ui.js:11492
+#: assets/js/winv-ui.js:12314
+#: assets/js/winv-ui.js:12392
+#: assets/js/winv-ui.js:13768
+#: assets/js/winv-ui.js:13857
+#: assets/js/winv-ui.js:13918
 msgid "Email"
 msgstr ""
 
@@ -1444,24 +1444,24 @@ msgstr ""
 #: includes/templates/raw/class-inv1.php:34
 #: includes/templates/raw/class-ps1.php:32
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13409
-#: assets/js/winv-ui.js:13478
-#: assets/js/winv-ui.js:13543
+#: assets/js/winv-ui.js:13798
+#: assets/js/winv-ui.js:13867
+#: assets/js/winv-ui.js:13932
 msgid "Order Note"
 msgstr ""
 
 #: includes/templates/raw/class-dn1.php:32
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13544
+#: assets/js/winv-ui.js:13933
 msgid "Signature"
 msgstr ""
 
 #: includes/templates/raw/class-dn1.php:140
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:7623
-#: assets/js/winv-ui.js:13466
-#: assets/js/winv-ui.js:13531
+#: assets/js/winv-ui.js:8000
+#: assets/js/winv-ui.js:13855
+#: assets/js/winv-ui.js:13920
 msgid "From"
 msgstr ""
 
@@ -1470,11 +1470,11 @@ msgstr ""
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:7081
-#: assets/js/winv-ui.js:8924
-#: assets/js/winv-ui.js:9929
-#: assets/js/winv-ui.js:12063
-#: assets/js/winv-ui.js:13381
+#: assets/js/winv-ui.js:7458
+#: assets/js/winv-ui.js:9304
+#: assets/js/winv-ui.js:10318
+#: assets/js/winv-ui.js:12452
+#: assets/js/winv-ui.js:13770
 msgid "Payment Method"
 msgstr ""
 
@@ -1484,8 +1484,8 @@ msgstr ""
 
 #: includes/utils/class-order-helper.php:219
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13406
-#: assets/js/winv-ui.js:13540
+#: assets/js/winv-ui.js:13795
+#: assets/js/winv-ui.js:13929
 msgid "Paid"
 msgstr ""
 
@@ -1564,7 +1564,7 @@ msgstr ""
 
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13940
+#: assets/js/winv-ui.js:14329
 msgid "Documentation"
 msgstr ""
 
@@ -1607,6 +1607,7 @@ msgstr ""
 #: assets/js/winv-backend.js:1
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:1242
+#: assets/js/winv-ui.js:2821
 msgid "Learn More"
 msgstr ""
 
@@ -2238,31 +2239,31 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13956
+#: assets/js/winv-ui.js:14345
 msgid "Access to All Templates"
 msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13957
+#: assets/js/winv-ui.js:14346
 msgid "Full Customization Freedom"
 msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13958
+#: assets/js/winv-ui.js:14347
 msgid "Bulk Invoice Import"
 msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13959
+#: assets/js/winv-ui.js:14348
 msgid "Attach Additional Files"
 msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13960
+#: assets/js/winv-ui.js:14349
 msgid "Priority Support and Feature Request"
 msgstr ""
 
@@ -2284,7 +2285,7 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14253
+#: assets/js/winv-ui.js:14642
 msgid "Delivery Notes"
 msgstr ""
 
@@ -2385,9 +2386,9 @@ msgstr ""
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6734
-#: assets/js/winv-ui.js:9506
-#: assets/js/winv-ui.js:14287
+#: assets/js/winv-ui.js:7111
+#: assets/js/winv-ui.js:9893
+#: assets/js/winv-ui.js:14676
 msgid "Shipping Label"
 msgstr ""
 
@@ -2405,7 +2406,7 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14267
+#: assets/js/winv-ui.js:14656
 msgid "Credit Note"
 msgstr ""
 
@@ -2415,8 +2416,8 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8690
-#: assets/js/winv-ui.js:8698
+#: assets/js/winv-ui.js:9069
+#: assets/js/winv-ui.js:9078
 msgid "Partial Payment"
 msgstr ""
 
@@ -2426,7 +2427,7 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14277
+#: assets/js/winv-ui.js:14666
 msgid "Picklist"
 msgstr ""
 
@@ -2437,9 +2438,9 @@ msgstr ""
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6311
-#: assets/js/winv-ui.js:8953
-#: assets/js/winv-ui.js:11472
+#: assets/js/winv-ui.js:6686
+#: assets/js/winv-ui.js:9334
+#: assets/js/winv-ui.js:11860
 msgid "Order Meta"
 msgstr ""
 
@@ -2458,9 +2459,9 @@ msgstr ""
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6050
-#: assets/js/winv-ui.js:8200
-#: assets/js/winv-ui.js:11057
+#: assets/js/winv-ui.js:6426
+#: assets/js/winv-ui.js:8578
+#: assets/js/winv-ui.js:11447
 msgid "Billing Address Meta"
 msgstr ""
 
@@ -2479,9 +2480,9 @@ msgstr ""
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6072
-#: assets/js/winv-ui.js:8303
-#: assets/js/winv-ui.js:11160
+#: assets/js/winv-ui.js:6449
+#: assets/js/winv-ui.js:8681
+#: assets/js/winv-ui.js:11550
 msgid "Shipping Address Meta"
 msgstr ""
 
@@ -2492,9 +2493,9 @@ msgstr ""
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6589
-#: assets/js/winv-ui.js:9363
-#: assets/js/winv-ui.js:11739
+#: assets/js/winv-ui.js:6966
+#: assets/js/winv-ui.js:9750
+#: assets/js/winv-ui.js:12128
 msgid "Product Meta"
 msgstr ""
 
@@ -2512,7 +2513,7 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9325
+#: assets/js/winv-ui.js:9711
 msgid "Item's Tax Amount"
 msgstr ""
 
@@ -2522,8 +2523,8 @@ msgstr ""
 
 #: assets/js/winv-backend.js:7
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9062
-#: assets/js/winv-ui.js:9068
+#: assets/js/winv-ui.js:9444
+#: assets/js/winv-ui.js:9451
 msgid "QR Code"
 msgstr ""
 
@@ -3072,10 +3073,10 @@ msgstr ""
 #: assets/js/winv-backend.js:20
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6042
-#: assets/js/winv-ui.js:6301
-#: assets/js/winv-ui.js:8918
-#: assets/js/winv-ui.js:11462
+#: assets/js/winv-ui.js:6417
+#: assets/js/winv-ui.js:6677
+#: assets/js/winv-ui.js:9298
+#: assets/js/winv-ui.js:11851
 msgid "Other Information"
 msgstr ""
 
@@ -3170,430 +3171,430 @@ msgid "Done"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14216
+#: assets/js/winv-ui.js:14605
 msgid "Automatically generate and send invoices as email attachments with your branding."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14220
+#: assets/js/winv-ui.js:14609
 msgid "Automatically generate and email branded invoices based on your order settings."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14229
+#: assets/js/winv-ui.js:14618
 msgid "Proforma Invoice"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14230
+#: assets/js/winv-ui.js:14619
 msgid "Send a proforma invoice for an existing order before final invoicing."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14240
+#: assets/js/winv-ui.js:14629
 msgid "Set auto-generated packing slips for every order that you can add to delivery packages."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14244
+#: assets/js/winv-ui.js:14633
 msgid "Include essential order and product details for easy and accurate packing."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14254
+#: assets/js/winv-ui.js:14643
 msgid "Create a proof-of-delivery fulfillment process that enables customers to verify delivery."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14258
+#: assets/js/winv-ui.js:14647
 msgid "Provide customers with essential order details included with their delivery."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14268
+#: assets/js/winv-ui.js:14657
 msgid "Auto-generate and send credit notes to process refunds or adjust delivery/pricing mistakes."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14278
+#: assets/js/winv-ui.js:14667
 msgid "Set up internal picklists for warehouse staff, so they can efficiently get the right products."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14288
+#: assets/js/winv-ui.js:14677
 msgid "Generate accurate shipping labels to ensure packages are delivered to the correct addresses."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13312
+#: assets/js/winv-ui.js:13701
 msgid "Print Invoice"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13372
-#: assets/js/winv-ui.js:13460
-#: assets/js/winv-ui.js:13526
+#: assets/js/winv-ui.js:13761
+#: assets/js/winv-ui.js:13849
+#: assets/js/winv-ui.js:13915
 msgid "Order Date"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:7300
-#: assets/js/winv-ui.js:7471
-#: assets/js/winv-ui.js:10152
-#: assets/js/winv-ui.js:10323
-#: assets/js/winv-ui.js:12225
-#: assets/js/winv-ui.js:12395
-#: assets/js/winv-ui.js:13374
-#: assets/js/winv-ui.js:13462
+#: assets/js/winv-ui.js:7677
+#: assets/js/winv-ui.js:7848
+#: assets/js/winv-ui.js:10541
+#: assets/js/winv-ui.js:10712
+#: assets/js/winv-ui.js:12614
+#: assets/js/winv-ui.js:12784
+#: assets/js/winv-ui.js:13763
+#: assets/js/winv-ui.js:13851
 msgid "Shipping Address"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:7291
-#: assets/js/winv-ui.js:7463
-#: assets/js/winv-ui.js:10143
-#: assets/js/winv-ui.js:10313
-#: assets/js/winv-ui.js:12216
-#: assets/js/winv-ui.js:12385
-#: assets/js/winv-ui.js:13385
-#: assets/js/winv-ui.js:13470
+#: assets/js/winv-ui.js:7668
+#: assets/js/winv-ui.js:7840
+#: assets/js/winv-ui.js:10532
+#: assets/js/winv-ui.js:10702
+#: assets/js/winv-ui.js:12605
+#: assets/js/winv-ui.js:12774
+#: assets/js/winv-ui.js:13774
+#: assets/js/winv-ui.js:13859
 msgid "Billing Address"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5417
-#: assets/js/winv-ui.js:13389
-#: assets/js/winv-ui.js:13475
-#: assets/js/winv-ui.js:13532
+#: assets/js/winv-ui.js:5792
+#: assets/js/winv-ui.js:13778
+#: assets/js/winv-ui.js:13864
+#: assets/js/winv-ui.js:13921
 msgid "Description"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13390
-#: assets/js/winv-ui.js:13476
-#: assets/js/winv-ui.js:13533
+#: assets/js/winv-ui.js:13779
+#: assets/js/winv-ui.js:13865
+#: assets/js/winv-ui.js:13922
 msgid "SKU"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13391
+#: assets/js/winv-ui.js:13780
 msgid "Amount (EXCL. Tax)"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13395
-#: assets/js/winv-ui.js:13403
-#: assets/js/winv-ui.js:13537
+#: assets/js/winv-ui.js:13784
+#: assets/js/winv-ui.js:13792
+#: assets/js/winv-ui.js:13926
 msgid "Discount"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13396
+#: assets/js/winv-ui.js:13785
 msgid "After Disc."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13400
-#: assets/js/winv-ui.js:13477
-#: assets/js/winv-ui.js:13534
+#: assets/js/winv-ui.js:13789
+#: assets/js/winv-ui.js:13866
+#: assets/js/winv-ui.js:13923
 msgid "Qty"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13404
-#: assets/js/winv-ui.js:13538
+#: assets/js/winv-ui.js:13793
+#: assets/js/winv-ui.js:13927
 msgid "Tax/VAT"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6720
-#: assets/js/winv-ui.js:9495
-#: assets/js/winv-ui.js:13405
-#: assets/js/winv-ui.js:13539
+#: assets/js/winv-ui.js:7097
+#: assets/js/winv-ui.js:9882
+#: assets/js/winv-ui.js:13794
+#: assets/js/winv-ui.js:13928
 msgid "Shipping"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13407
-#: assets/js/winv-ui.js:13541
-#: assets/js/winv-ui.js:13808
+#: assets/js/winv-ui.js:13796
+#: assets/js/winv-ui.js:13930
+#: assets/js/winv-ui.js:14197
 msgid "Refunded"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13527
+#: assets/js/winv-ui.js:13916
 msgid "To"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4598
+#: assets/js/winv-ui.js:4972
 msgid "useNav must be used within an AddonProvider"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13663
+#: assets/js/winv-ui.js:14052
 msgid "A4"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13669
+#: assets/js/winv-ui.js:14058
 msgid "A5"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13675
+#: assets/js/winv-ui.js:14064
 msgid "Letter"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13788
+#: assets/js/winv-ui.js:14177
 msgid "Pending payment"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13792
+#: assets/js/winv-ui.js:14181
 msgid "Processing"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13796
+#: assets/js/winv-ui.js:14185
 msgid "On hold"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13800
+#: assets/js/winv-ui.js:14189
 msgid "Completed"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13804
+#: assets/js/winv-ui.js:14193
 msgid "Cancelled"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13812
+#: assets/js/winv-ui.js:14201
 msgid "Failed"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13816
+#: assets/js/winv-ui.js:14205
 msgid "Draft"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13822
+#: assets/js/winv-ui.js:14211
 msgid "Always"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13826
+#: assets/js/winv-ui.js:14215
 msgid "Specific order statuses"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13833
+#: assets/js/winv-ui.js:14222
 msgid "Never"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13839
+#: assets/js/winv-ui.js:14228
 msgid "New order (Admin email)"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13846
+#: assets/js/winv-ui.js:14235
 msgid "Cancelled order"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13850
+#: assets/js/winv-ui.js:14239
 msgid "Failed order"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13854
+#: assets/js/winv-ui.js:14243
 msgid "Order on-hold"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13858
+#: assets/js/winv-ui.js:14247
 msgid "Processing order"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13862
+#: assets/js/winv-ui.js:14251
 msgid "Completed order"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13866
+#: assets/js/winv-ui.js:14255
 msgid "Refunded order"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13870
+#: assets/js/winv-ui.js:14259
 msgid "Order details (Manual email)"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13877
+#: assets/js/winv-ui.js:14266
 msgid "Customer note"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13886
+#: assets/js/winv-ui.js:14275
 msgid "Overview"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13893
+#: assets/js/winv-ui.js:14282
 msgid "Settings"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13903
+#: assets/js/winv-ui.js:14292
 msgid "AI Tools"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13914
+#: assets/js/winv-ui.js:14303
 msgid "Pro Features"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13924
+#: assets/js/winv-ui.js:14313
 msgid "Help & Docs"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13932
+#: assets/js/winv-ui.js:14321
 msgid "Tutorial"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13941
+#: assets/js/winv-ui.js:14330
 msgid "Read Now"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13945
+#: assets/js/winv-ui.js:14334
 msgid "Quick Tutorials"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13946
+#: assets/js/winv-ui.js:14335
 msgid "Watch Video"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13950
+#: assets/js/winv-ui.js:14339
 msgid "Roadmap"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13951
+#: assets/js/winv-ui.js:14340
 msgid "Request a Feature"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13967
+#: assets/js/winv-ui.js:14356
 msgid "Do I need the free version of the plugin on my site?"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13971
+#: assets/js/winv-ui.js:14360
 msgid "Yes. You can use the free version of the plugin, which includes the free features of WowInvoice. However, please note that to use the pro features, you need the free version of the plugin installed on your WordPress site."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13977
+#: assets/js/winv-ui.js:14366
 msgid "Where do I get my product license?"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13981
+#: assets/js/winv-ui.js:14370
 msgid "You can copy the product license from the client dashboard. Once you copy it, paste the license key into the WowInvoice License validation page."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13987
+#: assets/js/winv-ui.js:14376
 msgid "How do I get help to use WowInvoice Pro?"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:13992
+#: assets/js/winv-ui.js:14381
 msgid "Please go to the support link: <a href='https://www.wpxpo.com/contact/.' target='_blank'>www.wpxpo.com/contact</a>"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14000
+#: assets/js/winv-ui.js:14389
 msgid "None"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14004
+#: assets/js/winv-ui.js:14393
 msgid "January"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14008
+#: assets/js/winv-ui.js:14397
 msgid "February"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14012
+#: assets/js/winv-ui.js:14401
 msgid "March"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14016
+#: assets/js/winv-ui.js:14405
 msgid "April"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14020
+#: assets/js/winv-ui.js:14409
 msgid "May"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14024
+#: assets/js/winv-ui.js:14413
 msgid "June"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14028
+#: assets/js/winv-ui.js:14417
 msgid "July"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14032
+#: assets/js/winv-ui.js:14421
 msgid "August"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14036
+#: assets/js/winv-ui.js:14425
 msgid "September"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14040
+#: assets/js/winv-ui.js:14429
 msgid "October"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14044
+#: assets/js/winv-ui.js:14433
 msgid "November"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:14048
+#: assets/js/winv-ui.js:14437
 msgid "December"
 msgstr ""
 
@@ -3605,33 +3606,38 @@ msgstr ""
 
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:2439
-#: assets/js/winv-ui.js:3167
+#: assets/js/winv-ui.js:3541
 msgid "Search…"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
 #: assets/js/winv-ui.js:2449
-#: assets/js/winv-ui.js:3178
+#: assets/js/winv-ui.js:3552
 msgid "Clear search"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:2723
+#: assets/js/winv-ui.js:3097
 msgid "Renew"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:2724
+#: assets/js/winv-ui.js:3098
 msgid "Pro"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:3307
+#: assets/js/winv-ui.js:2789
+msgid "Preview"
+msgstr ""
+
+#: assets/js/winv-ui.js:1
+#: assets/js/winv-ui.js:3681
 msgid "(Pro)"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:2885
+#: assets/js/winv-ui.js:3259
 msgid "Select…"
 msgstr ""
 
@@ -3647,1039 +3653,1039 @@ msgid "Close video popup"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4895
+#: assets/js/winv-ui.js:5269
 msgid "useToast must be used within a ToastProvider"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:3926
+#: assets/js/winv-ui.js:4300
 msgid "useBuilder must be used within a BuilderProvider"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4097
+#: assets/js/winv-ui.js:4471
 msgid "Error fetching preview order."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4148
+#: assets/js/winv-ui.js:4522
 msgid "Error searching orders."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4180
+#: assets/js/winv-ui.js:4554
 msgid "Order ID is required to select preview order."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4466
+#: assets/js/winv-ui.js:4840
 msgid "Template saved as draft."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4470
+#: assets/js/winv-ui.js:4844
 msgid "Template updated successfully."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4515
+#: assets/js/winv-ui.js:4889
 msgid "Could not save the template."
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4689
+#: assets/js/winv-ui.js:5063
 msgid "usePrompt must be used within a PromptProvider"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4713
+#: assets/js/winv-ui.js:5087
 msgid "Confirm Action"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4714
+#: assets/js/winv-ui.js:5088
 msgid "This can’t be undone. Are you sure you want to continue?"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:4719
+#: assets/js/winv-ui.js:5093
 msgid "Confirm"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:5128
+#: assets/js/winv-ui.js:5503
 msgid "Show Logo"
 msgstr ""
 
 #: assets/js/winv-ui.js:1
-#: assets/js/winv-ui.js:5135
+#: assets/js/winv-ui.js:5510
 msgid "Logo Size"
 msgstr ""
 
 #. translators: %s: document label.
 #: assets/js/winv-ui.js:2
-#: assets/js/winv-ui.js:5188
+#: assets/js/winv-ui.js:5563
 msgid "Send %s notification email"
 msgstr ""
 
 #: assets/js/winv-ui.js:2
-#: assets/js/winv-ui.js:5202
+#: assets/js/winv-ui.js:5577
 msgid "Notification order statuses"
 msgstr ""
 
 #: assets/js/winv-ui.js:2
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5208
-#: assets/js/winv-ui.js:8585
-#: assets/js/winv-ui.js:11366
+#: assets/js/winv-ui.js:5583
+#: assets/js/winv-ui.js:8963
+#: assets/js/winv-ui.js:11756
 msgid "Select order statuses"
 msgstr ""
 
 #: assets/js/winv-ui.js:2
-#: assets/js/winv-ui.js:5220
+#: assets/js/winv-ui.js:5595
 msgid "Notification email recipients"
 msgstr ""
 
 #. translators: %s: document label.
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5240
+#: assets/js/winv-ui.js:5615
 msgid "Edit %s notification email template."
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5614
+#: assets/js/winv-ui.js:5989
 msgid "Next Number Preview"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5625
+#: assets/js/winv-ui.js:6000
 msgid "Change"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5287
+#: assets/js/winv-ui.js:5662
 msgid "Numbering Strategy"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5298
+#: assets/js/winv-ui.js:5673
 msgid "Order Number"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5315
+#: assets/js/winv-ui.js:5690
 msgid "You can use shortcodes to include dynamic data in the prefix or suffix. For example, use [order_Y] to include the current year of Order date."
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5322
+#: assets/js/winv-ui.js:5697
 msgid "Prefix"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5336
+#: assets/js/winv-ui.js:5711
 msgid "Suffix"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5356
+#: assets/js/winv-ui.js:5731
 msgid "Minimum Length"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5393
+#: assets/js/winv-ui.js:5768
 msgid "View Available Shortcodes"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5401
+#: assets/js/winv-ui.js:5776
 msgid "Available Shortcodes"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5411
+#: assets/js/winv-ui.js:5786
 msgid "Shortcode"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5423
+#: assets/js/winv-ui.js:5798
 msgid "Example"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5429
+#: assets/js/winv-ui.js:5804
 msgid "Action"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5485
+#: assets/js/winv-ui.js:5860
 msgid "Copied"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5486
+#: assets/js/winv-ui.js:5861
 msgid "Copy shortcode"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5507
+#: assets/js/winv-ui.js:5882
 msgid "Dynamic value."
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5512
+#: assets/js/winv-ui.js:5887
 msgid "order date"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5513
+#: assets/js/winv-ui.js:5888
 msgid "document date"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5516
+#: assets/js/winv-ui.js:5891
 msgid "day-month-full year"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5517
+#: assets/js/winv-ui.js:5892
 msgid "day/month/short year"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5518
+#: assets/js/winv-ui.js:5893
 msgid "day of the month"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5519
+#: assets/js/winv-ui.js:5894
 msgid "short weekday name"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5520
+#: assets/js/winv-ui.js:5895
 msgid "month number"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5521
+#: assets/js/winv-ui.js:5896
 msgid "short month name"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5522
+#: assets/js/winv-ui.js:5897
 msgid "short year"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5523
+#: assets/js/winv-ui.js:5898
 msgid "full year"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5524
+#: assets/js/winv-ui.js:5899
 msgid "full month name"
 msgstr ""
 
 #: assets/js/winv-ui.js:3
-#: assets/js/winv-ui.js:5525
+#: assets/js/winv-ui.js:5900
 msgid "day of the month with suffix"
 msgstr ""
 
 #. translators: 1: date source, 2: date format description.
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:5533
+#: assets/js/winv-ui.js:5908
 msgid "Adds the %1$s as %2$s."
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:5536
+#: assets/js/winv-ui.js:5911
 msgid "the selected date format"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5998
-#: assets/js/winv-ui.js:8225
-#: assets/js/winv-ui.js:11082
+#: assets/js/winv-ui.js:6373
+#: assets/js/winv-ui.js:8602
+#: assets/js/winv-ui.js:11471
 msgid "Shipping address"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6054
-#: assets/js/winv-ui.js:8204
-#: assets/js/winv-ui.js:11061
+#: assets/js/winv-ui.js:6430
+#: assets/js/winv-ui.js:8582
+#: assets/js/winv-ui.js:11451
 msgid "Billing Address Meta is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6076
-#: assets/js/winv-ui.js:8307
-#: assets/js/winv-ui.js:11164
+#: assets/js/winv-ui.js:6453
+#: assets/js/winv-ui.js:8685
+#: assets/js/winv-ui.js:11554
 msgid "Shipping Address Meta is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6093
-#: assets/js/winv-ui.js:8327
-#: assets/js/winv-ui.js:11184
+#: assets/js/winv-ui.js:6470
+#: assets/js/winv-ui.js:8705
+#: assets/js/winv-ui.js:11574
 msgid "Labels"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6098
-#: assets/js/winv-ui.js:10981
+#: assets/js/winv-ui.js:6475
+#: assets/js/winv-ui.js:11370
 msgid "From Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:6110
+#: assets/js/winv-ui.js:6487
 msgid "To Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6119
-#: assets/js/winv-ui.js:8332
-#: assets/js/winv-ui.js:11189
+#: assets/js/winv-ui.js:6496
+#: assets/js/winv-ui.js:8710
+#: assets/js/winv-ui.js:11579
 msgid "Address Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6132
-#: assets/js/winv-ui.js:8345
-#: assets/js/winv-ui.js:11202
+#: assets/js/winv-ui.js:6509
+#: assets/js/winv-ui.js:8723
+#: assets/js/winv-ui.js:11592
 msgid "Email Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6143
-#: assets/js/winv-ui.js:8356
-#: assets/js/winv-ui.js:11213
+#: assets/js/winv-ui.js:6520
+#: assets/js/winv-ui.js:8734
+#: assets/js/winv-ui.js:11603
 msgid "Phone Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6179
-#: assets/js/winv-ui.js:8428
-#: assets/js/winv-ui.js:11259
+#: assets/js/winv-ui.js:6556
+#: assets/js/winv-ui.js:8806
+#: assets/js/winv-ui.js:11649
 msgid "Layout Settings"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6187
-#: assets/js/winv-ui.js:8436
-#: assets/js/winv-ui.js:11267
+#: assets/js/winv-ui.js:6564
+#: assets/js/winv-ui.js:8814
+#: assets/js/winv-ui.js:11657
 msgid "Layout Size"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6196
-#: assets/js/winv-ui.js:8446
-#: assets/js/winv-ui.js:11276
+#: assets/js/winv-ui.js:6573
+#: assets/js/winv-ui.js:8824
+#: assets/js/winv-ui.js:11666
 msgid "Font Size Multiplier"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6238
-#: assets/js/winv-ui.js:8796
-#: assets/js/winv-ui.js:11399
+#: assets/js/winv-ui.js:6615
+#: assets/js/winv-ui.js:9176
+#: assets/js/winv-ui.js:11789
 msgid "Date"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6241
-#: assets/js/winv-ui.js:8799
-#: assets/js/winv-ui.js:11402
+#: assets/js/winv-ui.js:6618
+#: assets/js/winv-ui.js:9179
+#: assets/js/winv-ui.js:11792
 msgid "Show Order Date"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6256
-#: assets/js/winv-ui.js:8814
-#: assets/js/winv-ui.js:11417
+#: assets/js/winv-ui.js:6633
+#: assets/js/winv-ui.js:9194
+#: assets/js/winv-ui.js:11807
 msgid "Order Date Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6269
-#: assets/js/winv-ui.js:8854
-#: assets/js/winv-ui.js:11430
+#: assets/js/winv-ui.js:6646
+#: assets/js/winv-ui.js:9234
+#: assets/js/winv-ui.js:11820
 msgid "ID"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6272
-#: assets/js/winv-ui.js:8857
-#: assets/js/winv-ui.js:11433
+#: assets/js/winv-ui.js:6649
+#: assets/js/winv-ui.js:9237
+#: assets/js/winv-ui.js:11823
 msgid "Show Order Number"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6287
-#: assets/js/winv-ui.js:8872
-#: assets/js/winv-ui.js:11448
+#: assets/js/winv-ui.js:6664
+#: assets/js/winv-ui.js:9252
+#: assets/js/winv-ui.js:11838
 msgid "Order Number Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6315
-#: assets/js/winv-ui.js:8957
-#: assets/js/winv-ui.js:11476
+#: assets/js/winv-ui.js:6690
+#: assets/js/winv-ui.js:9338
+#: assets/js/winv-ui.js:11864
 msgid "Order Meta is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6353
-#: assets/js/winv-ui.js:8995
-#: assets/js/winv-ui.js:11514
+#: assets/js/winv-ui.js:6728
+#: assets/js/winv-ui.js:9376
+#: assets/js/winv-ui.js:11902
 msgid "Header Text"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6363
-#: assets/js/winv-ui.js:9005
-#: assets/js/winv-ui.js:11524
+#: assets/js/winv-ui.js:6738
+#: assets/js/winv-ui.js:9386
+#: assets/js/winv-ui.js:11912
 msgid "Brand Color"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6405
-#: assets/js/winv-ui.js:9047
-#: assets/js/winv-ui.js:11565
+#: assets/js/winv-ui.js:6781
+#: assets/js/winv-ui.js:9429
+#: assets/js/winv-ui.js:11954
 msgid "Bar Code"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6406
-#: assets/js/winv-ui.js:9048
-#: assets/js/winv-ui.js:11566
+#: assets/js/winv-ui.js:6782
+#: assets/js/winv-ui.js:9430
+#: assets/js/winv-ui.js:11955
 msgid "Bar Code is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6422
-#: assets/js/winv-ui.js:9087
-#: assets/js/winv-ui.js:11582
+#: assets/js/winv-ui.js:6798
+#: assets/js/winv-ui.js:9470
+#: assets/js/winv-ui.js:11971
 msgid "Order note"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6436
-#: assets/js/winv-ui.js:9099
-#: assets/js/winv-ui.js:11596
+#: assets/js/winv-ui.js:6812
+#: assets/js/winv-ui.js:9482
+#: assets/js/winv-ui.js:11985
 msgid "Order Note Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:6450
+#: assets/js/winv-ui.js:6826
 msgid "Signature Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:14577
+#: assets/js/winv-ui.js:14966
 msgid "Default (WooCommerce order)"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:14584
+#: assets/js/winv-ui.js:14973
 msgid "Name Ascending"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:14588
+#: assets/js/winv-ui.js:14977
 msgid "Name Descending"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:14592
+#: assets/js/winv-ui.js:14981
 msgid "SKU Ascending"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:14596
+#: assets/js/winv-ui.js:14985
 msgid "SKU Descending"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6480
-#: assets/js/winv-ui.js:9150
-#: assets/js/winv-ui.js:11628
+#: assets/js/winv-ui.js:6856
+#: assets/js/winv-ui.js:9534
+#: assets/js/winv-ui.js:12017
 msgid "Columns"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6485
-#: assets/js/winv-ui.js:9155
-#: assets/js/winv-ui.js:11633
+#: assets/js/winv-ui.js:6861
+#: assets/js/winv-ui.js:9539
+#: assets/js/winv-ui.js:12022
 msgid "Description Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6497
-#: assets/js/winv-ui.js:9167
-#: assets/js/winv-ui.js:11645
+#: assets/js/winv-ui.js:6873
+#: assets/js/winv-ui.js:9551
+#: assets/js/winv-ui.js:12034
 msgid "Quantity Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6507
-#: assets/js/winv-ui.js:11656
+#: assets/js/winv-ui.js:6883
+#: assets/js/winv-ui.js:12045
 msgid "Show Product Total"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6521
-#: assets/js/winv-ui.js:6759
-#: assets/js/winv-ui.js:9179
-#: assets/js/winv-ui.js:9531
-#: assets/js/winv-ui.js:11670
+#: assets/js/winv-ui.js:6897
+#: assets/js/winv-ui.js:7136
+#: assets/js/winv-ui.js:9563
+#: assets/js/winv-ui.js:9918
+#: assets/js/winv-ui.js:12059
 msgid "Total Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6532
-#: assets/js/winv-ui.js:9189
-#: assets/js/winv-ui.js:11681
+#: assets/js/winv-ui.js:6908
+#: assets/js/winv-ui.js:9573
+#: assets/js/winv-ui.js:12070
 msgid "Show Product Image"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6543
-#: assets/js/winv-ui.js:9200
-#: assets/js/winv-ui.js:11692
+#: assets/js/winv-ui.js:6919
+#: assets/js/winv-ui.js:9584
+#: assets/js/winv-ui.js:12081
 msgid "Show Product SKU"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6557
-#: assets/js/winv-ui.js:9214
-#: assets/js/winv-ui.js:11706
+#: assets/js/winv-ui.js:6933
+#: assets/js/winv-ui.js:9598
+#: assets/js/winv-ui.js:12095
 msgid "SKU Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6570
-#: assets/js/winv-ui.js:9344
-#: assets/js/winv-ui.js:11720
+#: assets/js/winv-ui.js:6946
+#: assets/js/winv-ui.js:9730
+#: assets/js/winv-ui.js:12108
 msgid "Others"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6575
-#: assets/js/winv-ui.js:9349
-#: assets/js/winv-ui.js:11725
+#: assets/js/winv-ui.js:6951
+#: assets/js/winv-ui.js:9735
+#: assets/js/winv-ui.js:12113
 msgid "Product Sorting"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6593
-#: assets/js/winv-ui.js:9367
-#: assets/js/winv-ui.js:11743
+#: assets/js/winv-ui.js:6970
+#: assets/js/winv-ui.js:9754
+#: assets/js/winv-ui.js:12132
 msgid "Product Meta is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6626
-#: assets/js/winv-ui.js:9416
+#: assets/js/winv-ui.js:7003
+#: assets/js/winv-ui.js:9803
 msgid "Totals"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:6629
+#: assets/js/winv-ui.js:7006
 msgid "Show financial information"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6644
-#: assets/js/winv-ui.js:9419
+#: assets/js/winv-ui.js:7021
+#: assets/js/winv-ui.js:9806
 msgid "Order subtotal"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6658
-#: assets/js/winv-ui.js:9433
+#: assets/js/winv-ui.js:7035
+#: assets/js/winv-ui.js:9820
 msgid "Subtotal Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6669
-#: assets/js/winv-ui.js:9444
+#: assets/js/winv-ui.js:7046
+#: assets/js/winv-ui.js:9831
 msgid "Order discount"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6683
-#: assets/js/winv-ui.js:9240
-#: assets/js/winv-ui.js:9458
+#: assets/js/winv-ui.js:7060
+#: assets/js/winv-ui.js:9624
+#: assets/js/winv-ui.js:9845
 msgid "Discount Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6695
-#: assets/js/winv-ui.js:9470
+#: assets/js/winv-ui.js:7072
+#: assets/js/winv-ui.js:9857
 msgid "Order TAX/VAT"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6709
-#: assets/js/winv-ui.js:9484
+#: assets/js/winv-ui.js:7086
+#: assets/js/winv-ui.js:9871
 msgid "Tax/VAT Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:6745
-#: assets/js/winv-ui.js:9517
+#: assets/js/winv-ui.js:7122
+#: assets/js/winv-ui.js:9904
 msgid "Total Amount"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:7722
-#: assets/js/winv-ui.js:10523
-#: assets/js/winv-ui.js:12727
+#: assets/js/winv-ui.js:8099
+#: assets/js/winv-ui.js:10912
+#: assets/js/winv-ui.js:13116
 msgid "Loading metadata…"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8131
-#: assets/js/winv-ui.js:10988
+#: assets/js/winv-ui.js:8508
+#: assets/js/winv-ui.js:11377
 msgid "Billing address"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8138
-#: assets/js/winv-ui.js:10995
+#: assets/js/winv-ui.js:8515
+#: assets/js/winv-ui.js:11384
 msgid "Show Billing Address"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8187
-#: assets/js/winv-ui.js:8288
-#: assets/js/winv-ui.js:11044
-#: assets/js/winv-ui.js:11145
+#: assets/js/winv-ui.js:8564
+#: assets/js/winv-ui.js:8665
+#: assets/js/winv-ui.js:11433
+#: assets/js/winv-ui.js:11534
 msgid "Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8232
-#: assets/js/winv-ui.js:11089
+#: assets/js/winv-ui.js:8609
+#: assets/js/winv-ui.js:11478
 msgid "Show Shipping Address"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:5105
+#: assets/js/winv-ui.js:5480
 msgid "Additional Email Attachments"
 msgstr ""
 
 #: assets/js/winv-ui.js:6
-#: assets/js/winv-ui.js:5109
+#: assets/js/winv-ui.js:5484
 msgid "Additional Email Attachments is available in the Pro plugin."
 msgstr ""
 
 #. translators: %d Number of remaining files that can be attached.
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8384
+#: assets/js/winv-ui.js:8762
 msgid "Attach up to 3 files from the media library to invoice emails. %d slot(s) remaining."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8392
+#: assets/js/winv-ui.js:8770
 msgid "Select files to attach to invoice emails"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8461
+#: assets/js/winv-ui.js:8839
 msgid "Automation"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8464
+#: assets/js/winv-ui.js:8842
 msgid "Automate invoice creation"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8470
-#: assets/js/winv-ui.js:11296
+#: assets/js/winv-ui.js:8848
+#: assets/js/winv-ui.js:11686
 msgid "Select order status"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8483
+#: assets/js/winv-ui.js:8861
 msgid "Email Settings"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8489
+#: assets/js/winv-ui.js:8867
 msgid "Attach PDF Invoices to Emails"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8495
-#: assets/js/winv-ui.js:11313
+#: assets/js/winv-ui.js:8873
+#: assets/js/winv-ui.js:11703
 msgid "Select email types"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8514
+#: assets/js/winv-ui.js:8892
 msgid "Show print button in order emails"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8518
+#: assets/js/winv-ui.js:8896
 msgid "Adds a print button below the order table in WooCommerce customer emails. Works for guest and logged-in customers."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8531
+#: assets/js/winv-ui.js:8909
 msgid "Print button label in emails"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8544
+#: assets/js/winv-ui.js:8922
 msgid "Download/Print"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8552
+#: assets/js/winv-ui.js:8930
 msgid "Allow customers to download invoice"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8566
-#: assets/js/winv-ui.js:11348
+#: assets/js/winv-ui.js:8944
+#: assets/js/winv-ui.js:11738
 msgid "Download button label"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8579
-#: assets/js/winv-ui.js:11360
+#: assets/js/winv-ui.js:8957
+#: assets/js/winv-ui.js:11750
 msgid "Customer download order statuses"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8606
+#: assets/js/winv-ui.js:8984
 msgid "Invoice Number Format"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8610
+#: assets/js/winv-ui.js:8988
 msgid "Use order numbers or configure custom invoice number generation."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8614
+#: assets/js/winv-ui.js:8992
 msgid "Invoice Number"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8618
+#: assets/js/winv-ui.js:8996
 msgid "Invoice Prefix"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8622
+#: assets/js/winv-ui.js:9000
 msgid "Invoice Suffix"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8626
+#: assets/js/winv-ui.js:9004
 msgid "Available Shortcodes for Order/Invoice Date"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8630
+#: assets/js/winv-ui.js:9008
 msgid "Invoice Number Length"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8634
+#: assets/js/winv-ui.js:9012
 msgid "Set a minimum invoice number length. Zeros will be added to fill the remaining characters for a professional format."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8642
+#: assets/js/winv-ui.js:9020
 msgid "Auto Reset Invoice Numbers Annually"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8646
+#: assets/js/winv-ui.js:9024
 msgid "Select a month; the invoice number will reset on the first day of that month each year."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8662
-#: assets/js/winv-ui.js:8670
+#: assets/js/winv-ui.js:9040
+#: assets/js/winv-ui.js:9049
 msgid "Customer VAT/Tax Number"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8674
+#: assets/js/winv-ui.js:9053
 msgid "Customer VAT/Tax Number is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8702
+#: assets/js/winv-ui.js:9082
 msgid "Partial Payment is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8717
+#: assets/js/winv-ui.js:9097
 msgid "Advanced"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8721
+#: assets/js/winv-ui.js:9101
 msgid "Generate invoices for old orders"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8725
+#: assets/js/winv-ui.js:9105
 msgid "Enable this option to generate invoices for orders placed before WowInvoice was installed."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8736
+#: assets/js/winv-ui.js:9116
 msgid "Generate invoices for orders with no cost"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8740
+#: assets/js/winv-ui.js:9120
 msgid "Enable this option to generate invoices for zero-dollar (free) orders."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8751
+#: assets/js/winv-ui.js:9131
 msgid "Always use most current settings"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8757
+#: assets/js/winv-ui.js:9137
 msgid "When enabled, the document will always use the latest settings (such as footer text, document name, etc.) instead of historical settings."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8763
+#: assets/js/winv-ui.js:9143
 msgid "Caution: If you change your company name or address in the future, previously generated documents will also be affected."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8826
+#: assets/js/winv-ui.js:9206
 msgid "Show Invoice Date"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8841
+#: assets/js/winv-ui.js:9221
 msgid "Invoice Date Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8884
+#: assets/js/winv-ui.js:9264
 msgid "Show Invoice Number"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8899
+#: assets/js/winv-ui.js:9279
 msgid "Invoice Number Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:8939
+#: assets/js/winv-ui.js:9319
 msgid "Payment Method Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9072
+#: assets/js/winv-ui.js:9455
 msgid "QR Code is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9112
+#: assets/js/winv-ui.js:9496
 msgid "Terms & Conditions"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9116
+#: assets/js/winv-ui.js:9500
 msgid "Terms & Conditions is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9226
+#: assets/js/winv-ui.js:9610
 msgid "Show discount"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9252
+#: assets/js/winv-ui.js:9636
 msgid "Show item price exclude tax"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9266
+#: assets/js/winv-ui.js:9650
 msgid "Amount Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9277
+#: assets/js/winv-ui.js:9661
 msgid "Show item price after discount"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9291
+#: assets/js/winv-ui.js:9675
 msgid "After Discount Label"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9305
+#: assets/js/winv-ui.js:9690
 msgid "Item's Total Tax"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9309
+#: assets/js/winv-ui.js:9694
 msgid "Item's Total Tax is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9329
+#: assets/js/winv-ui.js:9715
 msgid "Item's Tax Amount is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9384
+#: assets/js/winv-ui.js:9771
 msgid "Show free line items"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9388
+#: assets/js/winv-ui.js:9775
 msgid "Enabling this will show items with a zero price (free items)"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5772
-#: assets/js/winv-ui.js:9555
+#: assets/js/winv-ui.js:6147
+#: assets/js/winv-ui.js:9943
 msgid "UBL"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9556
+#: assets/js/winv-ui.js:9944
 msgid "UBL is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9578
+#: assets/js/winv-ui.js:9967
 msgid "Watermark"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:9582
+#: assets/js/winv-ui.js:9971
 msgid "Watermark is available in the Pro plugin."
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:11290
+#: assets/js/winv-ui.js:11680
 msgid "Automate packing slip creation"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:11307
+#: assets/js/winv-ui.js:11697
 msgid "Attach packing slip PDF With Email"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:11334
+#: assets/js/winv-ui.js:11724
 msgid "Allow customers to download packing slip"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5725
-#: assets/js/winv-ui.js:5782
-#: assets/js/winv-ui.js:5815
+#: assets/js/winv-ui.js:6100
+#: assets/js/winv-ui.js:6157
+#: assets/js/winv-ui.js:6190
 msgid "Header & Logo"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5730
+#: assets/js/winv-ui.js:6105
 msgid "Date, Numbering & Identification"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5738
-#: assets/js/winv-ui.js:5792
-#: assets/js/winv-ui.js:5825
+#: assets/js/winv-ui.js:6113
+#: assets/js/winv-ui.js:6167
+#: assets/js/winv-ui.js:6200
 msgid "Billing & Shipping Address"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5746
-#: assets/js/winv-ui.js:5800
-#: assets/js/winv-ui.js:5833
+#: assets/js/winv-ui.js:6121
+#: assets/js/winv-ui.js:6175
+#: assets/js/winv-ui.js:6208
 msgid "Product Table"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5751
-#: assets/js/winv-ui.js:5838
+#: assets/js/winv-ui.js:6126
+#: assets/js/winv-ui.js:6213
 msgid "Totals & Financial Breakdown"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5759
-#: assets/js/winv-ui.js:5805
-#: assets/js/winv-ui.js:5846
+#: assets/js/winv-ui.js:6134
+#: assets/js/winv-ui.js:6180
+#: assets/js/winv-ui.js:6221
 msgid "Other Settings"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5764
+#: assets/js/winv-ui.js:6139
 msgid "Payment Received Watermark"
 msgstr ""
 
 #: assets/js/winv-ui.js:8
-#: assets/js/winv-ui.js:5787
-#: assets/js/winv-ui.js:5820
+#: assets/js/winv-ui.js:6162
+#: assets/js/winv-ui.js:6195
 msgid "Date & Number"
 msgstr ""

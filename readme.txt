@@ -4,7 +4,7 @@ Tags: invoices, packing slips, pdf invoice, woocommerce pdf invoices, woocommerc
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -153,6 +153,11 @@ Readable JavaScript, styles, PHP source, and build configuration are available i
 * **Tutorials.** Clicking a tutorial's play button loads YouTube, which receives the video ID, your IP address and browser details and may use cookies. [Privacy](https://policies.google.com/privacy)
 
 == Changelog ==
+
+= 1.2.9 - 8 Dec 2026 =
+* Fix: Tax rate names in invoice totals.
+* Improvement: Builder settings are validated on save, and unknown fields are removed.
+* Improvement: Images converted to WebP for faster loading.
 
 = 1.2.8 - 7 Dec 2026 =
 * New: Delete and restore generated documents from the order screen.

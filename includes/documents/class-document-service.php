@@ -456,6 +456,7 @@ final class DocumentService {
 			}
 			// Defense in depth: this is a public static entry point, so re-sanitize
 			// the preview payload here even though callers should sanitize at intake.
+			$preview_data = BuilderValidator::without_unknown_document_fields( $preview_data );
 			$preview_data = Sanitizer::sanitize_document_data( $preview_data, $doc_type );
 			$doc_data     = array_replace( $doc_data, $preview_data );
 		} elseif ( empty( $doc_data ) ) {

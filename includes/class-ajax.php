@@ -218,6 +218,7 @@ final class Ajax {
 			wp_die( esc_html( $valid->get_error_message() ), 400 );
 		}
 
+		$builder_data = BuilderValidator::without_unknown_document_fields( $builder_data );
 		$builder_data = Sanitizer::sanitize_document_data( $builder_data, $doc );
 
 		Flags::mark_current_req_as_preview();

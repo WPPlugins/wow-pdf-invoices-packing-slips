@@ -147,9 +147,11 @@ class DB {
 	}
 
 	private function update_data_locked( $_data ) {
-		if ( is_wp_error( BuilderValidator::validate( $_data ) ) ) {
+		if ( ! is_array( $_data ) || is_wp_error( BuilderValidator::validate( $_data ) ) ) {
 			return false;
 		}
+		// Unregistered fields are never taken from the request.
+		$_data = BuilderValidator::without_unknown_fields( $_data );
 
 		// Defense in depth: sanitize regardless of caller (REST callback already
 		// sanitizes, but the persistence layer must never trust its input).
@@ -172,7 +174,10 @@ class DB {
 			if ( is_wp_error( BuilderValidator::validate( array( 'data' => $doc_data ) ) ) ) {
 				return false;
 			}
+			$doc_data = BuilderValidator::without_unknown_document_fields( $doc_data );
 			$doc_data = Sanitizer::sanitize_document_data( $doc_data, $type );
+			// Keep stored settings of inactive extensions (e.g. Pro) intact.
+			$doc_data = array_replace( BuilderValidator::unknown_document_fields( $previous_settings ), $doc_data );
 
 			// The saved start belongs to sequence controls, including for older builders.
 			unset( $doc_data['numberStart'] );

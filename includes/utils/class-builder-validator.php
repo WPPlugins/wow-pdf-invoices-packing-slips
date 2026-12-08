@@ -25,6 +25,7 @@ final class BuilderValidator {
 		if ( ! is_array( $value ) ) {
 			return self::error( 'Builder data must be an object.' );
 		}
+		$value  = self::without_unknown_fields( $value );
 		$result = rest_validate_value_from_schema( $value, self::get_schema(), 'builder' );
 		if ( is_wp_error( $result ) ) {
 			return self::error( $result->get_error_message() );
@@ -60,10 +61,53 @@ final class BuilderValidator {
 	}
 
 	/**
+	 * Drop document/store fields the current schema does not register.
+	 *
+	 * Saved settings can hold fields from an extension that is now inactive
+	 * (e.g. Pro-only toggles after Pro is deactivated). Their types cannot be
+	 * checked, so they are removed instead of failing the whole payload.
+	 *
+	 * @param array $value {data, store} builder payload.
+	 * @return array
+	 */
+	public static function without_unknown_fields( array $value ) {
+		$schema = self::get_schema()['properties'];
+		foreach ( array( 'data', 'store' ) as $section ) {
+			if ( isset( $value[ $section ] ) && is_array( $value[ $section ] ) ) {
+				$value[ $section ] = array_intersect_key( $value[ $section ], $schema[ $section ]['properties'] );
+			}
+		}
+		return $value;
+	}
+
+	/**
+	 * Drop unregistered fields from flat document settings.
+	 *
+	 * @param array $document Flat document settings.
+	 * @return array
+	 */
+	public static function without_unknown_document_fields( array $document ) {
+		return self::without_unknown_fields( array( 'data' => $document ) )['data'];
+	}
+
+	/**
+	 * Stored document fields the current schema does not register.
+	 *
+	 * Carried over on save so an inactive extension's settings survive.
+	 *
+	 * @param array $document Previously stored document settings.
+	 * @return array
+	 */
+	public static function unknown_document_fields( array $document ) {
+		return array_diff_key( $document, self::get_schema()['properties']['data']['properties'] );
+	}
+
+	/**
 	 * Schema shared by REST, preview, and persistence callers.
 	 *
 	 * Extensions register fields through winv_builder_data_schema. Unknown fields
-	 * are rejected rather than inferring safe types from the submitted values.
+	 * are never trusted: callers drop them from input (see without_unknown_fields)
+	 * rather than inferring safe types from the submitted values.
 	 *
 	 * @return array
 	 */

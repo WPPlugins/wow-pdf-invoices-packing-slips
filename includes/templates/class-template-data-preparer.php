@@ -933,6 +933,74 @@ class TemplateDataPreparer {
 	}
 
 	/**
+	 * Build the tax rows of the totals block: one row per tax rate, labelled
+	 * with the rate name stored on the order (e.g. "VAT 20%"), so orders
+	 * with several rates never blend them under one generic label.
+	 *
+	 * Falls back to a single row with the configured label when the order
+	 * has no tax lines, or when the tax lines don't add up to the order's
+	 * tax total (so the figure shown always matches the order).
+	 *
+	 * @param WC_Order|WC_Order_Refund $order Order instance.
+	 * @param string                   $default_label Configured tax label.
+	 * @param float                    $tax Order tax total.
+	 * @return array<int, array{label: string, value: string}>
+	 */
+	protected static function build_tax_rows( $order, $default_label, $tax ) {
+		$fallback = array(
+			array(
+				'label' => $default_label,
+				'value' => OrderHelper::format_money( $tax, $order ),
+			),
+		);
+
+		if ( ! is_object( $order ) || ! method_exists( $order, 'get_items' ) ) {
+			return $fallback;
+		}
+
+		$by_rate = array();
+
+		foreach ( (array) $order->get_items( 'tax' ) as $tax_item ) {
+			if ( ! $tax_item instanceof \WC_Order_Item_Tax ) {
+				continue;
+			}
+
+			$amount = (float) $tax_item->get_tax_total() + (float) $tax_item->get_shipping_tax_total();
+
+			if ( abs( $amount ) < 0.005 ) {
+				continue;
+			}
+
+			$rate_id = (int) $tax_item->get_rate_id();
+			$label   = trim( wp_strip_all_tags( (string) $tax_item->get_label() ) );
+
+			if ( ! isset( $by_rate[ $rate_id ] ) ) {
+				$by_rate[ $rate_id ] = array(
+					'label'  => '' !== $label ? $label : $default_label,
+					'amount' => 0.0,
+				);
+			}
+
+			$by_rate[ $rate_id ]['amount'] += $amount;
+		}
+
+		if ( empty( $by_rate ) || abs( array_sum( array_column( $by_rate, 'amount' ) ) - (float) $tax ) > 0.01 ) {
+			return $fallback;
+		}
+
+		$rows = array();
+
+		foreach ( $by_rate as $rate ) {
+			$rows[] = array(
+				'label' => $rate['label'],
+				'value' => OrderHelper::format_money( $rate['amount'], $order ),
+			);
+		}
+
+		return $rows;
+	}
+
+	/**
 	 * Build totals block rows.
 	 *
 	 * @param WC_Order|WC_Order_Refund $order Order instance.
@@ -988,10 +1056,7 @@ class TemplateDataPreparer {
 		}
 
 		if ( ! empty( $flags['enableOrderTaxVat'] ) ) {
-			$totals[] = array(
-				'label' => $labels['taxVatLabel'],
-				'value' => OrderHelper::format_money( $tax, $order ),
-			);
+			$totals = array_merge( $totals, static::build_tax_rows( $order, $labels['taxVatLabel'], $tax ) );
 		}
 
 		if ( ! empty( $flags['enableOrderPaidByCustomer'] ) ) {
