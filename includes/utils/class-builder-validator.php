@@ -8,6 +8,7 @@
 namespace WINV\Includes\Utils;
 
 use WINV\Includes\Documents\DocumentRegistry;
+use WINV\Includes\Integrations\WowSubscription\Settings as WowSubscriptionSettings;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -146,6 +147,7 @@ final class BuilderValidator {
 			'itemAfterDiscountLabel',
 			'itemDepositAmountLabel',
 			'itemQuantityLabel',
+			'itemTotalExcludeTaxLabel',
 			'itemTaxLabel',
 			'itemTaxAmountLabel',
 			'itemTotalLabel',
@@ -218,6 +220,7 @@ final class BuilderValidator {
 			'enableDiscount',
 			'enableItemPriceExcludeTax',
 			'enableItemPriceAfterDiscount',
+			'enableItemTotalExcludeTax',
 			'enableItemTotalTax',
 			'enableItemTaxAmount',
 			'enableDepositAmount',
@@ -264,6 +267,7 @@ final class BuilderValidator {
 			'pattern' => '^$|^#[a-fA-F0-9]{3}([a-fA-F0-9]{3})?$',
 		);
 		$fields['paidWatermarkColor']                = $fields['brandColor'];
+		$fields                                      = array_merge( $fields, self::wowsubscription_fields() );
 		$ranges                                      = array(
 			'version'               => array( 1, 2147483647 ),
 			'fontSize'              => array( 0.8, 1.5 ),
@@ -406,6 +410,35 @@ final class BuilderValidator {
 			'additionalProperties' => false,
 		);
 		return apply_filters( 'winv_builder_data_schema', $schema );
+	}
+
+	/**
+	 * Schema for the WowSubscription customization settings.
+	 *
+	 * Text settings accept only their own `{{placeholders}}`.
+	 *
+	 * @return array
+	 */
+	private static function wowsubscription_fields() {
+		$fields = array();
+		foreach ( array_keys( WowSubscriptionSettings::TOGGLES ) as $key ) {
+			$fields[ $key ] = array( 'type' => 'boolean' );
+		}
+		foreach ( array_keys( WowSubscriptionSettings::TEXTS ) as $key ) {
+			$aliases        = WowSubscriptionSettings::LEGACY_PLACEHOLDERS[ $key ] ?? array();
+			$names          = array_merge( array_keys( $aliases ), array_values( $aliases ) );
+			$placeholder    = empty( $names ) ? '' : '|\\{\\{(?:' . implode( '|', $names ) . ')\\}\\}';
+			$fields[ $key ] = array(
+				'type'      => 'string',
+				'maxLength' => 120,
+				'pattern'   => '^(?:[^{]|\\{(?!\\{)' . $placeholder . ')*$',
+			);
+		}
+		$fields['wowsubBillingPeriodFormat'] = array(
+			'type' => 'string',
+			'enum' => array_merge( array( '' ), DateTimeFormatter::get_date_presets() ),
+		);
+		return $fields;
 	}
 
 	/**

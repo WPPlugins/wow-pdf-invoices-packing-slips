@@ -8,6 +8,7 @@
 namespace WINV\Includes\Rest;
 
 use WINV\Includes\DB;
+use WINV\Includes\Documents\DocumentService;
 use WINV\Includes\Utils\BuilderValidator;
 use WP_Error;
 use WP_REST_Response;
@@ -128,6 +129,12 @@ class BuilderRest extends BaseRest {
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
 					),
+					'enableGenerateForFreeOrder' => array(
+						'type' => 'boolean',
+					),
+					'enableGenerateForOldOrder' => array(
+						'type' => 'boolean',
+					),
 				),
 			),
 
@@ -245,12 +252,26 @@ class BuilderRest extends BaseRest {
 			);
 		}
 
-		return rest_ensure_response(
-			array(
-				'success' => true,
-				'data'    => OrderHelper::get_preview_data( $order, $doc_type ),
-			)
+		$preview = \WINV\Includes\Integrations\WowSubscription\Integration::prepare_preview(
+			$order,
+			(string) $doc_type,
+			static function () use ( $order, $doc_type ) {
+				return OrderHelper::get_preview_data( $order, $doc_type );
+			}
 		);
+		$settings = array_filter(
+			array(
+				'enableGenerateForFreeOrder' => $request->get_param( 'enableGenerateForFreeOrder' ),
+				'enableGenerateForOldOrder'  => $request->get_param( 'enableGenerateForOldOrder' ),
+			),
+			'is_bool'
+		);
+		$notice = DocumentService::invoice_preview_notice( $order, $doc_type, $settings );
+		if ( '' !== $notice ) {
+			$preview['invoicePreviewNotice'] = $notice;
+		}
+
+		return rest_ensure_response( array( 'success' => true, 'data' => $preview ) );
 	}
 
 	/**

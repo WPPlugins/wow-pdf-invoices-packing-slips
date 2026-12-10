@@ -83,6 +83,7 @@ class Init {
 		add_action( 'init', array( OAuthBridge::class, 'register' ), 0 );
 		add_action( 'rest_api_init', array( AdminRest::class, 'register' ) );
 		add_action( 'winv_mcp_cleanup', array( Activity::class, 'cleanup' ) );
+		\WINV\Includes\Integrations\WowSubscription\Integration::hooks();
 		new EmailAttachments();
 		new EmailDownloadButton();
 		new EmailPlaceholders();

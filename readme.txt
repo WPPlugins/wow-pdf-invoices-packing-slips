@@ -2,9 +2,9 @@
 Contributors: wpxpo
 Tags: invoices, packing slips, pdf invoice, woocommerce pdf invoices, woocommerce packing slip
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -153,6 +153,16 @@ Readable JavaScript, styles, PHP source, and build configuration are available i
 * **Tutorials.** Clicking a tutorial's play button loads YouTube, which receives the video ID, your IP address and browser details and may use cookies. [Privacy](https://policies.google.com/privacy)
 
 == Changelog ==
+
+= 1.2.10 - 10 Dec 2026 =
+* New: Line total excl. tax column in invoice items; "Unit price" label renamed.
+* New: Footer image option in store settings.
+* New: Invoice preview notice for orders not eligible for invoice generation.
+* New: Settings to control invoice generation for free and old orders.
+* Improvement: Item variant details are easier to read in templates.
+* Improvement: Checkbox settings in invoice and packing slip sidebars are easier to use.
+* Fix: PDF table line-height now matches the builder preview.
+* Fix: WooCommerce placeholder image is used when a product has no featured image.
 
 = 1.2.9 - 8 Dec 2026 =
 * Fix: Tax rate names in invoice totals.

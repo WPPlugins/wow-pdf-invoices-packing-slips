@@ -5,6 +5,7 @@ namespace WINV\Includes\Templates\Raw;
 use WINV\Includes\Documents\DocumentRegistry;
 use WINV\Includes\Templates\BaseTemplate;
 use WINV\Includes\Templates\CssHelper;
+use WINV\Includes\Templates\ItemGroupPartials;
 use WINV\Includes\Utils\Flags;
 
 defined( 'ABSPATH' ) || exit;
@@ -222,7 +223,7 @@ class Inv1 extends BaseTemplate {
 			<table style="  width: 100%;border-collapse: collapse;">
 				<thead>
 					<tr style="vertical-align: top;" class="winv-left">
-						<?php foreach ( $product_columns as $column ) : ?>
+						<?php foreach ( $product_columns as $col_index => $column ) : ?>
 							<th style="
 								width: <?php echo esc_attr( $column['width'] ); ?>; 
 								padding: 0 4px 11px 4px; 
@@ -231,8 +232,8 @@ class Inv1 extends BaseTemplate {
 									color: #2a2a2a; 
 									line-height: 1; 
 									border-bottom: 1px solid #d7d7d7; 
-									<?php echo 'description' === $column['key'] ? 'padding-left: 0;' : ''; ?>
-									<?php echo 'total' === $column['key'] ? 'padding-right: 0;' : ''; ?>
+									<?php echo array_key_first( $product_columns ) === $col_index ? 'padding-left: 8px;' : ''; ?>
+									<?php echo array_key_last( $product_columns ) === $col_index ? 'padding-right: 8px;' : ''; ?>
 									<?php echo 'taxAmount' === $column['key'] ? 'text-wrap-mode: nowrap;' : ''; ?>
 								" class="winv-left fs-body-small">
 								<?php echo esc_html( $column['label'] ); ?>
@@ -242,23 +243,26 @@ class Inv1 extends BaseTemplate {
 				</thead>
 				<tbody>
 					<?php
-					$all_items = $items;
-					if ( ! empty( $flags['enableFreeLineItems'] ) && ! empty( $free_line_items ) ) {
-						$all_items = array_merge( $items, $free_line_items );
-					}
+					list( $all_items, $group_starts ) = ItemGroupPartials::layout(
+						$prepared,
+						(array) $items,
+						(array) $free_line_items,
+						! empty( $flags['enableFreeLineItems'] )
+					);
 					?>
 					<?php if ( ! empty( $all_items ) ) : ?>
-						<?php foreach ( $all_items as $item ) : ?>
+						<?php foreach ( $all_items as $item_index => $item ) : ?>
+							<?php ItemGroupPartials::group_header_row( $group_starts, $item_index, count( $product_columns ), '8px' ); ?>
 							<tr style="vertical-align: top;">
-								<?php foreach ( $product_columns as $column ) : ?>
+								<?php foreach ( $product_columns as $col_index => $column ) : ?>
 									<td style="
 										padding: 11px 4px; 
 										vertical-align: middle; 
 										color: #555555; 
 										line-height: 1.2; 
 										border-bottom: 1px solid #dddddd; 
-										<?php echo 'description' === $column['key'] ? 'padding-left: 0;' : ''; ?>
-										<?php echo 'total' === $column['key'] ? 'padding-right: 0;' : ''; ?>
+										<?php echo array_key_first( $product_columns ) === $col_index ? 'padding-left: 8px;' : ''; ?>
+										<?php echo array_key_last( $product_columns ) === $col_index ? 'padding-right: 8px;' : ''; ?>
 										<?php echo 'taxAmount' === $column['key'] ? 'white-space: nowrap;' : ''; ?>
 									" class="
 									<?php
@@ -278,17 +282,18 @@ class Inv1 extends BaseTemplate {
 										<?php elseif ( 'description' === $column['key'] ) : ?>
 											<table style="width: 100%;border-collapse: collapse;">
 												<tr>
-													<td style="padding: 0 0 5px 0; color: #2a2a2a; line-height: 1.2;" class="fs-body-small">
+													<td style="padding: 0; color: #2a2a2a; line-height: 1.65;" class="fs-body-small">
 														<?php echo esc_html( $item['name'] ); ?>
 													</td>
 												</tr>
 												<?php if ( '' !== $item['variation'] ) : ?>
 													<tr>
-														<td style="padding: 0; color: #6f6f6f; line-height: 1.2;" class="fs-body-small">
-															<?php echo esc_html( $item['variation'] ); ?>
+														<td style="padding: 0; color: #6f6f6f; line-height: 1.65;" class="fs-body-small">
+													<?php echo nl2br( esc_html( $item['variation'] ) ); ?>
 														</td>
 													</tr>
 												<?php endif; ?>
+												<?php ItemGroupPartials::subscription_meta( $item['subscription_meta'] ?? array(), 'padding: 0; color: #6f6f6f; line-height: 1.65;', 'fs-body-small' ); ?>
 											</table>
 										<?php elseif ( 'sku' === $column['key'] ) : ?>
 											<?php echo esc_html( $item['sku'] ); ?>
@@ -300,6 +305,8 @@ class Inv1 extends BaseTemplate {
 											<?php echo wp_kses( $item['after_discount'], self::price_allowed_html() ); ?>
 										<?php elseif ( 'qty' === $column['key'] ) : ?>
 											<?php echo esc_html( $item['qty_display'] ); ?>
+										<?php elseif ( 'totalExcludeTax' === $column['key'] ) : ?>
+											<?php echo wp_kses( ( $item['total_exclude_tax'] ?? '' ), self::price_allowed_html() ); ?>
 										<?php else : ?>
 											<?php echo wp_kses( $item['total'] ?? '', self::price_allowed_html() ); ?>
 										<?php endif; ?>

@@ -509,28 +509,29 @@ class OrderHelper {
 			$item,
 			array(
 				'echo'      => false,
-				'separator' => ', ',
+				'separator' => "\n",
 			)
 		);
 
 		$variation = str_replace( "\u{00A0}", ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $variation_html ), ENT_QUOTES | ENT_HTML5, get_bloginfo( 'charset' ) ) ) );
 
 		return array(
-			'name'             => method_exists( $item, 'get_name' ) ? (string) $item->get_name() : '',
-			'variation'        => $variation,
-			'sku'              => ( $product && method_exists( $product, 'get_sku' ) ) ? (string) $product->get_sku() : '',
-			'product'          => $product,
-			'image_url'        => self::get_product_image_url( $product ),
-			'amount'           => self::format_money( $unit_amount, $order, true ),
-			'discount_percent' => self::format_percent( $discount_percentage ),
-			'after_discount'   => self::format_money( $after_discount, $order, true ),
-			'deposit_amount'   => $deposit_amount > 0 ? self::format_money( $deposit_amount, $order, true ) : '',
-			'qty_display'      => self::format_quantity( $qty ),
-			'tax_percent'      => $tax_percent_display,
-			'tax_amount'       => self::format_money( $line_tax, $order, true ),
-			'total'            => self::format_money( $line_total + $line_tax, $order, true ),
-			'weight'           => self::get_product_weight_display( $product ),
-			'dimensions'       => self::get_product_dimensions_display( $product ),
+			'name'              => method_exists( $item, 'get_name' ) ? (string) $item->get_name() : '',
+			'variation'         => $variation,
+			'sku'               => ( $product && method_exists( $product, 'get_sku' ) ) ? (string) $product->get_sku() : '',
+			'product'           => $product,
+			'image_url'         => self::get_product_image_url( $product ),
+			'amount'            => self::format_money( $unit_amount, $order, true ),
+			'discount_percent'  => self::format_percent( $discount_percentage ),
+			'after_discount'    => self::format_money( $after_discount, $order, true ),
+			'deposit_amount'    => $deposit_amount > 0 ? self::format_money( $deposit_amount, $order, true ) : '',
+			'qty_display'       => self::format_quantity( $qty ),
+			'tax_percent'       => $tax_percent_display,
+			'tax_amount'        => self::format_money( $line_tax, $order, true ),
+			'total_exclude_tax' => self::format_money( $line_total, $order, true ),
+			'total'             => self::format_money( $line_total + $line_tax, $order, true ),
+			'weight'            => self::get_product_weight_display( $product ),
+			'dimensions'        => self::get_product_dimensions_display( $product ),
 		);
 	}
 
@@ -552,8 +553,9 @@ class OrderHelper {
 
 		$image_id = (int) $product->get_image_id();
 
+		// No featured image: use the same WooCommerce placeholder the builder preview shows.
 		if ( $image_id <= 0 ) {
-			return '';
+			return function_exists( 'wc_placeholder_img_src' ) ? esc_url_raw( (string) wc_placeholder_img_src() ) : '';
 		}
 
 		$url = wp_get_attachment_image_url( $image_id, $size );
@@ -966,20 +968,22 @@ class OrderHelper {
 
 			$item_data       = self::get_document_line_item_data( $item, $order, $document_type );
 			$preview_items[] = array(
-				'name'          => $item_data['name'],
-				'variant'       => $item_data['variation'],
-				'sku'           => $item_data['sku'],
-				'imageUrl'      => $item_data['image_url'],
-				'amount'        => $item_data['amount'],
-				'discount'      => $item_data['discount_percent'],
-				'afterDiscount' => $item_data['after_discount'],
-				'depositAmount' => $item_data['deposit_amount'],
-				'qty'           => $item_data['qty_display'],
-				'taxRate'       => $item_data['tax_percent'],
-				'taxAmount'     => $item_data['tax_amount'],
-				'total'         => $item_data['total'],
-				'weight'        => $item_data['weight'],
-				'dimensions'    => $item_data['dimensions'],
+				'orderItemId'     => (int) $item->get_id(),
+				'name'            => $item_data['name'],
+				'variant'         => $item_data['variation'],
+				'sku'             => $item_data['sku'],
+				'imageUrl'        => $item_data['image_url'],
+				'amount'          => $item_data['amount'],
+				'discount'        => $item_data['discount_percent'],
+				'afterDiscount'   => $item_data['after_discount'],
+				'depositAmount'   => $item_data['deposit_amount'],
+				'qty'             => $item_data['qty_display'],
+				'taxRate'         => $item_data['tax_percent'],
+				'taxAmount'       => $item_data['tax_amount'],
+				'totalExcludeTax' => $item_data['total_exclude_tax'] ?? '',
+				'total'           => $item_data['total'],
+				'weight'          => $item_data['weight'],
+				'dimensions'      => $item_data['dimensions'],
 			);
 		}
 
@@ -1021,20 +1025,22 @@ class OrderHelper {
 
 			$item_data    = self::get_document_line_item_data( $item, $order, $document_type );
 			$free_items[] = array(
-				'name'          => $item_data['name'],
-				'variant'       => $item_data['variation'],
-				'sku'           => $item_data['sku'],
-				'imageUrl'      => $item_data['image_url'],
-				'amount'        => $item_data['amount'],
-				'discount'      => $item_data['discount_percent'],
-				'afterDiscount' => $item_data['after_discount'],
-				'depositAmount' => $item_data['deposit_amount'],
-				'qty'           => $item_data['qty_display'],
-				'taxRate'       => $item_data['tax_percent'],
-				'taxAmount'     => $item_data['tax_amount'],
-				'total'         => $item_data['total'],
-				'weight'        => $item_data['weight'],
-				'dimensions'    => $item_data['dimensions'],
+				'orderItemId'     => (int) $item->get_id(),
+				'name'            => $item_data['name'],
+				'variant'         => $item_data['variation'],
+				'sku'             => $item_data['sku'],
+				'imageUrl'        => $item_data['image_url'],
+				'amount'          => $item_data['amount'],
+				'discount'        => $item_data['discount_percent'],
+				'afterDiscount'   => $item_data['after_discount'],
+				'depositAmount'   => $item_data['deposit_amount'],
+				'qty'             => $item_data['qty_display'],
+				'taxRate'         => $item_data['tax_percent'],
+				'taxAmount'       => $item_data['tax_amount'],
+				'totalExcludeTax' => $item_data['total_exclude_tax'] ?? '',
+				'total'           => $item_data['total'],
+				'weight'          => $item_data['weight'],
+				'dimensions'      => $item_data['dimensions'],
 			);
 		}
 

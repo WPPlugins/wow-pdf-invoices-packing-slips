@@ -11,6 +11,7 @@ use WINV\Includes\Filesystem\TempDirs;
 use WINV\Includes\Filesystem\PrivateStorageException;
 use WINV\Includes\Utils\Flags;
 use WINV_Vendor\Mpdf\Config\FontVariables;
+use WINV_Vendor\Mpdf\HTMLParserMode;
 use WINV_Vendor\Mpdf\Mpdf;
 use WINV_Vendor\Mpdf\WatermarkText;
 
@@ -110,6 +111,12 @@ final class MpdfMaker implements PdfMakerInterface {
 
 			if ( $this->has_symbol_font( $options ) ) {
 				$html = $this->wrap_currency_symbols( $html );
+			}
+
+			// mPDF's default stylesheet forces `table { line-height: 1.2 }`, which overrides the
+			// body line-height the templates declare. Re-apply it so PDFs match the builder preview.
+			if ( preg_match( '/<body[^>]*line-height:\s*([0-9.]+)/i', $html, $line_height_match ) ) {
+				$mpdf->WriteHTML( 'table { line-height: ' . $line_height_match[1] . '; }', HTMLParserMode::HEADER_CSS );
 			}
 
 			$mpdf->WriteHTML( $html );

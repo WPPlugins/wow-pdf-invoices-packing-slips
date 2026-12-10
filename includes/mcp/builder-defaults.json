@@ -67,6 +67,8 @@
 		"enableDiscount": false,
 		"enableItemPriceExcludeTax": false,
 		"enableItemPriceAfterDiscount": false,
+		"enableItemTotalExcludeTax": false,
+		"enableProductTotal": true,
 		"enableOrderDiscount": true,
 		"enableOrderSubtotal": true,
 		"enableOrderTaxVat": true,
@@ -128,7 +130,7 @@
 			"domain": "wow-pdf-invoices-packing-slips"
 		},
 		"itemAmountLabel": {
-			"label": "Amount (EXCL. Tax)",
+			"label": "Unit Price (excl. tax)",
 			"domain": "wow-pdf-invoices-packing-slips"
 		},
 		"itemDiscountLabel": {
@@ -141,6 +143,10 @@
 		},
 		"itemQuantityLabel": {
 			"label": "Qty",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"itemTotalExcludeTaxLabel": {
+			"label": "Total (excl. tax)",
 			"domain": "wow-pdf-invoices-packing-slips"
 		},
 		"itemTotalLabel": {
@@ -177,6 +183,31 @@
 		},
 		"orderNoteLabel": {
 			"label": "Order Note",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubGroupTitle": {
+			"label": "Subscription {{subscription_number}}",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubShowInterval": true,
+		"wowsubOneTimeTitle": {
+			"label": "One-time Purchase",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubShowBillingPeriod": true,
+		"wowsubBillingPeriodFormat": "MMM D, YYYY",
+		"wowsubShowSignupFee": true,
+		"wowsubSignupFeeLabel": {
+			"label": "Sign-up fee (One-time): {{signup_fee}}",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubShowInstallment": true,
+		"wowsubInstallmentLabel": {
+			"label": "Installment {{installment_number}} of {{installment_count}}",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubDownPaymentTitle": {
+			"label": "Down payment",
 			"domain": "wow-pdf-invoices-packing-slips"
 		}
 	},
@@ -287,6 +318,22 @@
 		},
 		"orderNoteLabel": {
 			"label": "Order Note",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubGroupTitle": {
+			"label": "Subscription {{subscription_number}}",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubShowInterval": true,
+		"wowsubOneTimeTitle": {
+			"label": "One-time Purchase",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubShowBillingPeriod": true,
+		"wowsubBillingPeriodFormat": "MMM D, YYYY",
+		"wowsubShowDelivery": true,
+		"wowsubDeliveryLabel": {
+			"label": "Delivery {{delivery_number}} of {{delivery_count}}",
 			"domain": "wow-pdf-invoices-packing-slips"
 		}
 	},
@@ -416,6 +463,22 @@
 		},
 		"signatureLabel": {
 			"label": "Signature",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubGroupTitle": {
+			"label": "Subscription {{subscription_number}}",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubShowInterval": true,
+		"wowsubOneTimeTitle": {
+			"label": "One-time Purchase",
+			"domain": "wow-pdf-invoices-packing-slips"
+		},
+		"wowsubShowBillingPeriod": true,
+		"wowsubBillingPeriodFormat": "MMM D, YYYY",
+		"wowsubShowDelivery": true,
+		"wowsubDeliveryLabel": {
+			"label": "Delivery {{delivery_number}} of {{delivery_count}}",
 			"domain": "wow-pdf-invoices-packing-slips"
 		}
 	}

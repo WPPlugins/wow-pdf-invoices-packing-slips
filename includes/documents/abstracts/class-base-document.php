@@ -198,7 +198,21 @@ abstract class BaseDocument implements Document {
 	 * @return bool
 	 */
 	public function should_generate(): bool {
-		return ! $this->is_removed();
+		if ( $this->is_removed() ) {
+			return false;
+		}
+
+		/**
+		 * Filter whether a document may be generated for an order.
+		 *
+		 * Runs before document-specific checks such as the zero-total setting,
+		 * which can still refuse a document this filter allows.
+		 *
+		 * @param bool                     $should Whether the document may be generated.
+		 * @param string                   $type   Document type, such as inv, pi, ps or dn.
+		 * @param WC_Order|WC_Order_Refund $order  Order the document is for.
+		 */
+		return (bool) apply_filters( 'winv_should_generate_document', true, $this->get_type(), $this->order );
 	}
 
 	/**

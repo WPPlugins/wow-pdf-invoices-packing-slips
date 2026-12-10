@@ -35,7 +35,14 @@ class TemplateDataPreparer {
 			return array();
 		}
 
-		$prepared = static::prepare_document_data( $data, $order, $type );
+		$prepared = \WINV\Includes\Integrations\WowSubscription\Integration::prepare_document(
+			$order,
+			$type,
+			$data,
+			static function () use ( $data, $order, $type ) {
+				return static::prepare_document_data( $data, $order, $type );
+			}
+		);
 
 		/**
 		 * Filter the complete display data after calculations and row filters.
@@ -222,11 +229,12 @@ class TemplateDataPreparer {
 			'itemPriceLabel'           => static::get_label( $data, 'itemPriceLabel' ),
 			'itemWeightLabel'          => static::get_label( $data, 'itemWeightLabel' ),
 			'itemDimensionsLabel'      => static::get_label( $data, 'itemDimensionsLabel' ),
-			'itemAmountLabel'          => static::get_label( $data, 'itemAmountLabel' ),
+			'itemAmountLabel'          => static::get_label( $data, 'itemAmountLabel', __( 'Unit Price (excl. tax)', 'wow-pdf-invoices-packing-slips' ) ),
 			'itemDiscountLabel'        => static::get_label( $data, 'itemDiscountLabel' ),
 			'itemAfterDiscountLabel'   => static::get_label( $data, 'itemAfterDiscountLabel' ),
 			'itemDepositAmountLabel'   => static::get_label( $data, 'itemDepositAmountLabel', __( 'Deposit Amount', 'wow-pdf-invoices-packing-slips' ) ),
 			'itemQuantityLabel'        => static::get_label( $data, 'itemQuantityLabel' ),
+			'itemTotalExcludeTaxLabel' => static::get_label( $data, 'itemTotalExcludeTaxLabel', __( 'Total (excl. tax)', 'wow-pdf-invoices-packing-slips' ) ),
 			'itemTaxLabel'             => static::get_label( $data, 'itemTaxLabel' ),
 			'itemTaxAmountLabel'       => static::get_label( $data, 'itemTaxAmountLabel', __( 'Tax Amount', 'wow-pdf-invoices-packing-slips' ) ),
 			'itemTotalLabel'           => static::get_label( $data, 'itemTotalLabel' ),
@@ -576,27 +584,29 @@ class TemplateDataPreparer {
 	 */
 	protected static function build_product_columns( $doc_type, array $flags, array $labels, array $items = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Preserve the extension signature; Pro overrides inspect items for deposit columns.
 		$column_weights = array(
-			'image'         => 8,
-			'description'   => 30,
-			'sku'           => 14,
-			'weight'        => 14,
-			'dimensions'    => 18,
-			'amount'        => 14,
-			'discount'      => 10,
-			'afterDiscount' => 14,
-			'depositAmount' => 14,
-			'qty'           => 8,
-			'tax'           => 10,
-			'taxAmount'     => 12,
-			'total'         => 14,
+			'image'           => 8,
+			'description'     => 30,
+			'sku'             => 14,
+			'weight'          => 14,
+			'dimensions'      => 18,
+			'amount'          => 14,
+			'discount'        => 10,
+			'afterDiscount'   => 14,
+			'depositAmount'   => 14,
+			'qty'             => 8,
+			'totalExcludeTax' => 14,
+			'tax'             => 10,
+			'taxAmount'       => 12,
+			'total'           => 14,
 		);
 
-		// Product total column is always shown except for Packing Slip and Delivery notes.
-		// Total column in hidden in Pick lists.
+		// Pick lists hide line totals, and packing slips and delivery notes opt in.
 		$show_product_total = 'pl' !== $doc_type;
 
 		if ( in_array( $doc_type, array( 'ps', 'dn' ), true ) ) {
 			$show_product_total = ! empty( $flags['enableProductTotal'] );
+		} elseif ( in_array( $doc_type, array( 'inv', 'pi', 'cn' ), true ) ) {
+			$show_product_total = $flags['enableProductTotal'] ?? true;
 		}
 
 		$product_columns = array();
@@ -666,6 +676,13 @@ class TemplateDataPreparer {
 			'key'   => 'qty',
 			'label' => $labels['itemQuantityLabel'],
 		);
+
+		if ( ! empty( $flags['enableItemTotalExcludeTax'] ) && in_array( $doc_type, array( 'inv', 'pi', 'cn' ), true ) ) {
+			$product_columns[] = array(
+				'key'   => 'totalExcludeTax',
+				'label' => $labels['itemTotalExcludeTaxLabel'],
+			);
+		}
 
 		if ( $show_product_total ) {
 			$product_columns[] = array(
@@ -792,22 +809,23 @@ class TemplateDataPreparer {
 			$product_image_url = $item_data['image_url'];
 
 			$prepared_items[] = array(
-				'order_item_id'    => (int) $item->get_id(),
-				'after_discount'   => $item_data['after_discount'],
-				'amount'           => $item_data['amount'],
-				'discount_percent' => $item_data['discount_percent'],
-				'dimensions'       => static::get_product_dimensions_display( $product ),
-				'image_url'        => $product_image_url,
-				'name'             => $item_data['name'],
-				'qty_display'      => $item_data['qty_display'],
-				'sku'              => $item_data['sku'],
-				'tax_percent'      => $is_credit_note ? '' : $item_data['tax_percent'],
-				'tax_amount'       => $item_data['tax_amount'],
-				'total'            => $item_data['total'],
-				'deposit_amount'   => $item_data['deposit_amount'],
-				'variation'        => $item_data['variation'],
-				'weight'           => static::get_product_weight_display( $product ),
-				'show_image_badge' => empty( $product_image_url ) && ! empty( $flags['enableProductImage'] ),
+				'order_item_id'     => (int) $item->get_id(),
+				'after_discount'    => $item_data['after_discount'],
+				'amount'            => $item_data['amount'],
+				'discount_percent'  => $item_data['discount_percent'],
+				'dimensions'        => static::get_product_dimensions_display( $product ),
+				'image_url'         => $product_image_url,
+				'name'              => $item_data['name'],
+				'qty_display'       => $item_data['qty_display'],
+				'sku'               => $item_data['sku'],
+				'tax_percent'       => $is_credit_note ? '' : $item_data['tax_percent'],
+				'tax_amount'        => $item_data['tax_amount'],
+				'total_exclude_tax' => $item_data['total_exclude_tax'] ?? '',
+				'total'             => $item_data['total'],
+				'deposit_amount'    => $item_data['deposit_amount'],
+				'variation'         => $item_data['variation'],
+				'weight'            => static::get_product_weight_display( $product ),
+				'show_image_badge'  => empty( $product_image_url ) && ! empty( $flags['enableProductImage'] ),
 			);
 		}
 
@@ -845,21 +863,22 @@ class TemplateDataPreparer {
 			$product_image_url = $item_data['image_url'];
 
 			$prepared_items[] = array(
-				'order_item_id'    => (int) $item->get_id(),
-				'after_discount'   => $item_data['after_discount'],
-				'amount'           => $item_data['amount'],
-				'discount_percent' => $item_data['discount_percent'],
-				'dimensions'       => static::get_product_dimensions_display( $product ),
-				'image_url'        => $product_image_url,
-				'name'             => $item_data['name'],
-				'qty_display'      => $item_data['qty_display'],
-				'sku'              => $item_data['sku'],
-				'tax_percent'      => $is_credit_note ? '' : $item_data['tax_percent'],
-				'tax_amount'       => $item_data['tax_amount'],
-				'total'            => $item_data['total'],
-				'variation'        => $item_data['variation'],
-				'weight'           => static::get_product_weight_display( $product ),
-				'show_image_badge' => empty( $product_image_url ) && ! empty( $flags['enableProductImage'] ),
+				'order_item_id'     => (int) $item->get_id(),
+				'after_discount'    => $item_data['after_discount'],
+				'amount'            => $item_data['amount'],
+				'discount_percent'  => $item_data['discount_percent'],
+				'dimensions'        => static::get_product_dimensions_display( $product ),
+				'image_url'         => $product_image_url,
+				'name'              => $item_data['name'],
+				'qty_display'       => $item_data['qty_display'],
+				'sku'               => $item_data['sku'],
+				'tax_percent'       => $is_credit_note ? '' : $item_data['tax_percent'],
+				'tax_amount'        => $item_data['tax_amount'],
+				'total_exclude_tax' => $item_data['total_exclude_tax'] ?? '',
+				'total'             => $item_data['total'],
+				'variation'         => $item_data['variation'],
+				'weight'            => static::get_product_weight_display( $product ),
+				'show_image_badge'  => empty( $product_image_url ) && ! empty( $flags['enableProductImage'] ),
 			);
 		}
 

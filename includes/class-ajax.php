@@ -221,6 +221,11 @@ final class Ajax {
 		$builder_data = BuilderValidator::without_unknown_document_fields( $builder_data );
 		$builder_data = Sanitizer::sanitize_document_data( $builder_data, $doc );
 
+		$notice = DocumentService::invoice_preview_notice( $order, $doc, $builder_data );
+		if ( '' !== $notice ) {
+			wp_die( esc_html( $notice ), esc_html__( 'The selected order can’t be invoiced.', 'wow-pdf-invoices-packing-slips' ), array( 'response' => 422 ) );
+		}
+
 		Flags::mark_current_req_as_preview();
 
 		$this->render_and_stream_document( $order_id, $doc, $builder_data, true );

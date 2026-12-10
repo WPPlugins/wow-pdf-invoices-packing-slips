@@ -143,6 +143,27 @@ class DateTimeFormatter {
 	}
 
 	/**
+	 * Get the supported date presets, such as `MMM D, YYYY`.
+	 *
+	 * @return string[]
+	 */
+	public static function get_date_presets() {
+		return self::DATE_FORMATS;
+	}
+
+	/**
+	 * Convert a supported date preset to a PHP date format.
+	 *
+	 * @param string $preset   Date preset.
+	 * @param string $fallback Preset used when the value is not supported.
+	 * @return string
+	 */
+	public static function preset_to_php_format( $preset, $fallback = self::DEFAULT_DATE_FORMAT ) {
+		$preset = in_array( (string) $preset, self::DATE_FORMATS, true ) ? (string) $preset : $fallback;
+		return self::to_wp_format( $preset );
+	}
+
+	/**
 	 * Resolve a configured format value.
 	 *
 	 * @param string $key Setting key.

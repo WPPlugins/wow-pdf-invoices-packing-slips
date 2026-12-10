@@ -275,6 +275,29 @@ final class DocumentService {
 	}
 
 	/**
+	 * Explain when the selected order is ineligible for an invoice preview.
+	 *
+	 * @param WC_Order $order             Selected order.
+	 * @param string   $doc_type          Selected document type.
+	 * @param array    $settings_override Draft invoice settings.
+	 * @return string Empty for an eligible invoice or another document type.
+	 */
+	public static function invoice_preview_notice( $order, $doc_type, array $settings_override = array() ): string {
+		if ( 'inv' !== $doc_type || ! $order instanceof WC_Order ) {
+			return '';
+		}
+
+		$invoice = self::instantiate_document( $order, $doc_type, false, $settings_override, true );
+		if ( $invoice && $invoice->should_generate() ) {
+			return '';
+		}
+
+		return (float) $order->get_total() <= 0.0
+			? __( 'This order has no billable amount.', 'wow-pdf-invoices-packing-slips' )
+			: __( 'The current invoice rules prevent printing for this order.', 'wow-pdf-invoices-packing-slips' );
+	}
+
+	/**
 	 * Skip action with doc type for a order
 	 *
 	 * @param WC_Order|WC_Order_Refund $order The WooCommerce order object.
